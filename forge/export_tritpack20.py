@@ -26,12 +26,18 @@ import math
 import struct
 import sys
 from pathlib import Path
+from typing import TYPE_CHECKING
 
 import numpy as np
 import torch
 
-from atomic_io import atomic_binary_writer
-from imc_model import Attention, FeedForward, ImcConfig, ImcTransformer
+try:
+    from .atomic_io import atomic_binary_writer
+except ImportError:
+    from atomic_io import atomic_binary_writer
+
+if TYPE_CHECKING:
+    from imc_model import ImcTransformer
 
 MANIFEST_FORMAT = "ilaria.tritpack20.export.v1"
 MAGIC = b"TRITPK20"
@@ -111,7 +117,22 @@ def encode_snapshot(in_dim: int, out_dim: int, weight_scale: np.float32, payload
     return prefix + digest + payload
 
 
+def _require_imc_model():
+    try:
+        from .imc_model import Attention, FeedForward, ImcConfig, ImcTransformer
+    except ImportError:
+        try:
+            from imc_model import Attention, FeedForward, ImcConfig, ImcTransformer
+        except ImportError as exc:
+            raise RuntimeError(
+                "checkpoint loading requires internal module 'imc_model' from Swypik-Tehnology/ilaria; "
+                "standalone mode supports TritPack20 quantization, bit-packing, and snapshot verification"
+            ) from exc
+    return Attention, FeedForward, ImcConfig, ImcTransformer
+
+
 def projections(model: ImcTransformer) -> dict[str, torch.Tensor]:
+    Attention, FeedForward, _, _ = _require_imc_model()
     out = {}
     for prefix, module in model.named_modules():
         if isinstance(module, (Attention, FeedForward)):
@@ -130,6 +151,7 @@ def file_sha256(path: Path) -> str:
 
 
 def load_checkpoint(path: Path) -> ImcTransformer:
+    _, _, ImcConfig, ImcTransformer = _require_imc_model()
     data = torch.load(path, map_location="cpu", weights_only=True, mmap=True)
     if not isinstance(data, dict) or data.get("format") != "imc-v1":
         raise ValueError("not an imc-v1 file")

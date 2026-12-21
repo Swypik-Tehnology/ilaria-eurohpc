@@ -1,23 +1,42 @@
-Ilaria MicroCortex (IMC) — EuroHPC Open Recipes, Evaluation Harnesses & Results
+Ilaria MicroCortex (IMC) — EuroHPC Open Recipes, Evaluation Utilities & Results
 Copyright 2025-2026 THERAPIUM GROUP S.R.L. (Swypik-Tehnology, Romania)
 
-This repository publishes under Apache License, Version 2.0 the EuroHPC
-multi-node training and qualification recipes, provenance and PII/toxicity
-filtering modules, standardized capability/fairness/PII/energy evaluation
-harnesses, TritPack20 1.58-bit ternary packing utilities, the EU AI Act
-Article 53 transparency Model Card, and audited EuroHPC Final Reports and
-run/energy receipts.
+This repository distributes under the Apache License, Version 2.0:
+  - EuroHPC multi-node Slurm/container launch, preflight, staging, and
+    qualification recipes (forge/eurohpc/);
+  - 9-language PII scrubbing and word-list toxicity filtering modules and
+    pipeline configuration (forge/pii_scrub.py, forge/toxicity_filter.py,
+    forge/config/pretrain_pipeline_v2.json);
+  - Standardized capability, fairness, PII-shaped output, and energy evaluation
+    utilities (forge/general_suite.py, forge/eurohpc_compliance_eval.py,
+    forge/devicecortex_eval.py, forge/config/general_suite_v1.json);
+  - The frozen DeviceCortex-v2 benchmark suite (benchmarks/devicecortex-eval-v2/),
+    explicitly including its OBD-II, CAN/DBC, Linux/OS multiple-choice tracks
+    and its 16 training + 24 held-out Swyp verification contract JSON tasks and
+    reference Swyp solutions (listed in pretrain_pipeline_v2.json decontamination
+    eval_sets to prevent future crawl contamination);
+  - TritPack20 ternary packing codec and format specification (1.60 bits/trit
+    stored, ~2.49 bits/parameter full bundle; forge/export_tritpack20.py,
+    docs/architecture/TRITPACK20_V1.md);
+  - The EU AI Act Article 53 transparency Model Card (docs/MODEL_CARD_IMC_1B.md)
+    and internally verified, Slurm-reconciled EuroHPC Final Report and JSON
+    run/energy receipts (docs/records/).
 
-Commercial post-trained Myriad domain specialist weights, BTX sparse-MoE
-commercial weights, internal proprietary datasets, and enterprise Swypik /
-SwypikOS products remain proprietary intellectual property of
-THERAPIUM GROUP S.R.L.
+Exclusions (not included in and not licensed by this repository):
+  Core neural model/trainer/runtime implementations (imc_model.py,
+  train_ilaria.py, hf_tokenizer.py, cmd/ilaria-infer, cmd/myriad-net), trained
+  Genesis and S7 foundation checkpoints (note: S7 checkpoints were initialized
+  from genesis-1b-predecay cc826580 and inherit 436.2B tokens of Genesis weight
+  exposure, as disclosed in docs/MODEL_CARD_IMC_1B.md Section 3.1), commercial
+  post-trained Myriad domain specialist weights, BTX sparse-MoE weights,
+  internal datasets, and enterprise Swypik / SwypikOS products remain
+  proprietary intellectual property of THERAPIUM GROUP S.R.L.
 
 Acknowledgements:
-We acknowledge the EuroHPC Joint Undertaking for awarding this project
-access to the EuroHPC supercomputers MareNostrum 5 ACC hosted by the
-Barcelona Supercomputing Center (BSC-CNS, allocations EHPC-AIF-2026FL01-1157
-and EHPC-AIF-2026LS21-082), MeluXina GPU hosted by LuxProvide
-(EHPC-AIF-2026FL01-1346), JUPITER Booster hosted by Jülich Supercomputing
-Centre (JSC, EHPC-BEN-2026B11-130), and LUMI-G hosted by CSC
-(EHPC-AIF-2026PG01-2467).
+  We acknowledge the EuroHPC Joint Undertaking for awarding this project
+  access to the EuroHPC supercomputers MareNostrum 5 ACC hosted by the
+  Barcelona Supercomputing Center (BSC-CNS, allocations EHPC-AIF-2026FL01-1157
+  and EHPC-AIF-2026LS21-082), MeluXina GPU hosted by LuxProvide
+  (EHPC-AIF-2026FL01-1346), JUPITER Booster hosted by Jülich Supercomputing
+  Centre (JSC, EHPC-BEN-2026B11-130), and LUMI-G hosted by CSC
+  (EHPC-AIF-2026PG01-2467).

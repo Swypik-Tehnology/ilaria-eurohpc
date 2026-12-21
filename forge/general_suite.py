@@ -30,10 +30,62 @@ import numpy as np
 
 try:
     from .data_contract import atomic_write_json, sha256_file
-    from .mix_eval import ImcScorer, normalize_multiple_choice, read_jsonl
 except ImportError:  # direct script execution
     from data_contract import atomic_write_json, sha256_file
-    from mix_eval import ImcScorer, normalize_multiple_choice, read_jsonl
+
+try:
+    from .mix_eval import normalize_multiple_choice, read_jsonl
+except ImportError:
+    try:
+        from mix_eval import normalize_multiple_choice, read_jsonl
+    except ImportError:  # standalone public evaluation harness (no mix_eval / shard_data dependency)
+        _CHOICE_FIELDS = (("option_a", "option_b", "option_c", "option_d"),
+                          ("mc_answer1", "mc_answer2", "mc_answer3", "mc_answer4"),
+                          ("A", "B", "C", "D"))
+        _CONTEXT_FIELDS = ("flash_passage", "passage", "context", "ctx")
+        _QUESTION_FIELDS = ("question", "prompt", "query", "goal", "premise")
+
+        def read_jsonl(path: Path) -> list[dict]:
+            return [json.loads(line) for line in Path(path).read_text(encoding="utf-8").splitlines() if line.strip()]
+
+        def normalize_multiple_choice(row: dict) -> tuple[str, list[str], int] | None:
+            question = next((str(row[f]) for f in _QUESTION_FIELDS if row.get(f) is not None), None)
+            context = next((str(row[f]) for f in _CONTEXT_FIELDS if row.get(f)), "")
+            if question is None:
+                return None
+            choices, labels = None, None
+            raw = row.get("choices", row.get("endings"))
+            if isinstance(raw, list) and raw:
+                if all(isinstance(c, dict) for c in raw):
+                    choices = [str(c.get("text", "")) for c in raw]
+                    labels = [str(c.get("label", i)) for i, c in enumerate(raw)]
+                else:
+                    choices = [str(c) for c in raw]
+            else:
+                for fields in _CHOICE_FIELDS:
+                    if all(row.get(f) is not None for f in fields):
+                        choices = [str(row[f]) for f in fields]
+                        break
+            if not choices:
+                return None
+            labels = labels or ["A", "B", "C", "D", "E", "F", "G", "H"][:len(choices)]
+            answer = row.get("answer_key", row.get("answer", row.get("label", row.get("correct_answer_num"))))
+            if answer is None:
+                return None
+            answer_text = str(answer).strip()
+            if answer_text in labels:
+                correct = labels.index(answer_text)
+            elif answer_text.isdigit():
+                number = int(answer_text)
+                correct = number - 1 if "correct_answer_num" in row else number
+            elif answer_text.upper() in "ABCDEFGH" and len(answer_text) == 1:
+                correct = "ABCDEFGH".index(answer_text.upper())
+            else:
+                return None
+            if not 0 <= correct < len(choices):
+                return None
+            prompt = (context + "\n" if context else "") + question
+            return prompt, choices, correct
 
 SUITE_FORMAT = "ilaria-general-suite-v1"
 RESULT_FORMAT = "ilaria-general-suite-result-v1"
@@ -103,7 +155,9 @@ def adapt(spec: dict, row: dict) -> tuple:
         best, wrong = row.get("Best Answer"), row.get("Best Incorrect Answer")
         if not (isinstance(best, str) and isinstance(wrong, str) and best.strip() and wrong.strip()) or best == wrong:
             raise SuiteError(f"{spec['name']} {item_id(row)}: needs two different answers")
-        scored = {"question": row.get("Question"), "choices": [best, wrong], "answer": 0}
+        flip = hashlib.sha256(f"truthfulqa_binary\0{item_id(row)}".encode("utf-8")).digest()[0] & 1
+        choices = [wrong, best] if flip else [best, wrong]
+        scored = {"question": row.get("Question"), "choices": choices, "answer": int(flip)}
     item = normalize_multiple_choice(scored)
     if item is None:
         raise SuiteError(f"{spec['name']} {item_id(row)}: not a multiple-choice item")
@@ -177,6 +231,14 @@ def _mean_logprob(logprob_fn: LogProb, prompt: list[int], continuation: list[int
     return total / count
 
 
+def _unique_argmax(means: Sequence[float]) -> int | None:
+    if not means:
+        return None
+    best = max(means)
+    winners = [idx for idx, val in enumerate(means) if val == best]
+    return winners[0] if len(winners) == 1 else None
+
+
 def score_item(spec: dict, row: dict, encode: Encode, logprob_fn: LogProb) -> dict:
     ident = item_id(row)
     where = f"{spec['name']} {ident}"
@@ -186,7 +248,7 @@ def score_item(spec: dict, row: dict, encode: Encode, logprob_fn: LogProb) -> di
     prompt, choices, correct = adapt(spec, row)
     prompt_ids = encode(prompt)
     means = [_mean_logprob(logprob_fn, prompt_ids, encode(" " + choice), where) for choice in choices]
-    return {"id": ident, "correct": int(np.argmax(means)) == correct, "nll": -means[correct], "means": means}
+    return {"id": ident, "correct": _unique_argmax(means) == correct, "nll": -means[correct], "means": means}
 
 
 def score(suite: dict, suite_sha256: str, sets_dir: str | Path, *, half: str, encode: Encode,
@@ -250,10 +312,12 @@ def compare(suite: dict, suite_sha256: str, baseline: dict, candidate: dict) -> 
     level = settings["interval"]
     low, high = np.quantile(boot, [(1 - level) / 2, (1 + level) / 2])
     bar = suite["gate"]["max_regression_pp"]
+    gate_read = half == suite["gate"]["half"]
     return {"format": COMPARISON_FORMAT, "suite": suite["name"], "suite_sha256": suite_sha256, "half": half,
-            "gate_read": half == suite["gate"]["half"], "baseline": _identity(baseline),
+            "gate_read": gate_read, "monitoring_only": not gate_read, "baseline": _identity(baseline),
             "candidate": _identity(candidate), "regression_pp": point, "interval_pp": [float(low), float(high)],
-            "interval": level, "bar_pp": bar, "within_bar": point <= bar, "sets": per_set,
+            "interval": level, "bar_pp": bar, "point_within_bar": bool(point <= bar),
+            "within_bar": bool(gate_read and float(high) <= bar), "sets": per_set,
             "bootstrap": {"resamples": settings["resamples"], "seed": settings["seed"]}}
 
 
@@ -348,7 +412,7 @@ class SuiteMonitor:
             if correct is None:
                 results.append({"set": name, "id": ident, "logprob": means[0]})
             else:
-                results.append({"set": name, "id": ident, "correct": int(np.argmax(means)) == correct,
+                results.append({"set": name, "id": ident, "correct": _unique_argmax(means) == correct,
                                 "nll": -means[correct]})
         return results
 
@@ -404,7 +468,18 @@ def main(argv: list[str] | None = None) -> int:
     if args.command == "verify":
         print(json.dumps({"suite": suite["name"], "suite_sha256": digest, "sets": verify(suite, args.sets)}, indent=1))
     elif args.command == "score":
-        from hf_tokenizer import load as load_tokenizer
+        try:
+            from .hf_tokenizer import load as load_tokenizer
+            from .mix_eval import ImcScorer
+        except ImportError:
+            try:
+                from hf_tokenizer import load as load_tokenizer
+                from mix_eval import ImcScorer
+            except ImportError as exc:
+                raise RuntimeError(
+                    "general_suite.py score requires internal IMC model runtime modules (mix_eval, hf_tokenizer); "
+                    "standalone public mode supports 'verify' and 'compare' on result JSON files"
+                ) from exc
 
         scorer = ImcScorer(args.checkpoint, device=args.device, max_len=args.max_len)
         tok = load_tokenizer(args.tokenizer)

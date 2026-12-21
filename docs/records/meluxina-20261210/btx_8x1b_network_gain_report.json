@@ -1,0 +1,424 @@
+{
+  "format": "ilaria-btx-8x1b-network-gain-v1",
+  "in8_domains": [
+    "general",
+    "code",
+    "math",
+    "ro",
+    "reasoning",
+    "legal-eu",
+    "fiscal-eu",
+    "science"
+  ],
+  "network_gain_in8_nats_vs_530b": 0.06553,
+  "network_gain_all18_nats_vs_530b": 0.03074,
+  "btx_beats_530b_in8": true,
+  "btx_beats_530b_all18": true,
+  "models": {
+    "trunk-530b": {
+      "params": 1000555520,
+      "active_params": 1000555520,
+      "elapsed_s": 107.8,
+      "domains": {
+        "general-val": {
+          "val_loss": 2.11937,
+          "ppl": 8.326
+        },
+        "general": {
+          "val_loss": 2.47611,
+          "ppl": 11.895
+        },
+        "ro": {
+          "val_loss": 2.2974,
+          "ppl": 9.948
+        },
+        "code": {
+          "val_loss": 1.7415,
+          "ppl": 5.706
+        },
+        "math": {
+          "val_loss": 2.12661,
+          "ppl": 8.386
+        },
+        "de": {
+          "val_loss": 2.30291,
+          "ppl": 10.003
+        },
+        "fr": {
+          "val_loss": 2.26471,
+          "ppl": 9.628
+        },
+        "es": {
+          "val_loss": 2.37275,
+          "ppl": 10.727
+        },
+        "it": {
+          "val_loss": 2.29132,
+          "ppl": 9.888
+        },
+        "nl": {
+          "val_loss": 2.36107,
+          "ppl": 10.602
+        },
+        "pl": {
+          "val_loss": 2.23549,
+          "ppl": 9.351
+        },
+        "pt": {
+          "val_loss": 2.23012,
+          "ppl": 9.301
+        },
+        "edu": {
+          "val_loss": 2.33398,
+          "ppl": 10.319
+        },
+        "med": {
+          "val_loss": 2.00213,
+          "ppl": 7.405
+        },
+        "science": {
+          "val_loss": 2.15222,
+          "ppl": 8.604
+        },
+        "legal-eu": {
+          "val_loss": 1.88547,
+          "ppl": 6.589
+        },
+        "fiscal-eu": {
+          "val_loss": 1.9456,
+          "ppl": 6.998
+        },
+        "reasoning": {
+          "val_loss": 2.01313,
+          "ppl": 7.487
+        }
+      },
+      "mean_loss_all18": 2.1751,
+      "mean_loss_in8": 2.07976
+    },
+    "trunk-530b-8k-kd": {
+      "params": 1000555520,
+      "active_params": 1000555520,
+      "elapsed_s": 99.4,
+      "domains": {
+        "general-val": {
+          "val_loss": 2.10532,
+          "ppl": 8.21
+        },
+        "general": {
+          "val_loss": 2.46523,
+          "ppl": 11.766
+        },
+        "ro": {
+          "val_loss": 2.28301,
+          "ppl": 9.806
+        },
+        "code": {
+          "val_loss": 1.73102,
+          "ppl": 5.646
+        },
+        "math": {
+          "val_loss": 2.10974,
+          "ppl": 8.246
+        },
+        "de": {
+          "val_loss": 2.28609,
+          "ppl": 9.836
+        },
+        "fr": {
+          "val_loss": 2.2465,
+          "ppl": 9.455
+        },
+        "es": {
+          "val_loss": 2.35823,
+          "ppl": 10.572
+        },
+        "it": {
+          "val_loss": 2.27528,
+          "ppl": 9.731
+        },
+        "nl": {
+          "val_loss": 2.34398,
+          "ppl": 10.423
+        },
+        "pl": {
+          "val_loss": 2.22077,
+          "ppl": 9.214
+        },
+        "pt": {
+          "val_loss": 2.21419,
+          "ppl": 9.154
+        },
+        "edu": {
+          "val_loss": 2.32458,
+          "ppl": 10.222
+        },
+        "med": {
+          "val_loss": 1.98821,
+          "ppl": 7.302
+        },
+        "science": {
+          "val_loss": 2.13551,
+          "ppl": 8.461
+        },
+        "legal-eu": {
+          "val_loss": 1.86813,
+          "ppl": 6.476
+        },
+        "fiscal-eu": {
+          "val_loss": 1.93107,
+          "ppl": 6.897
+        },
+        "reasoning": {
+          "val_loss": 2.00202,
+          "ppl": 7.404
+        }
+      },
+      "mean_loss_all18": 2.16049,
+      "mean_loss_in8": 2.06572
+    },
+    "general-spec": {
+      "params": 1000555520,
+      "active_params": 1000555520,
+      "elapsed_s": 99.3,
+      "domains": {
+        "general-val": {
+          "val_loss": 2.11719,
+          "ppl": 8.308
+        },
+        "general": {
+          "val_loss": 2.47352,
+          "ppl": 11.864
+        },
+        "ro": {
+          "val_loss": 2.3021,
+          "ppl": 9.995
+        },
+        "code": {
+          "val_loss": 1.74884,
+          "ppl": 5.748
+        },
+        "math": {
+          "val_loss": 2.12902,
+          "ppl": 8.407
+        },
+        "de": {
+          "val_loss": 2.30063,
+          "ppl": 9.981
+        },
+        "fr": {
+          "val_loss": 2.26013,
+          "ppl": 9.584
+        },
+        "es": {
+          "val_loss": 2.37166,
+          "ppl": 10.715
+        },
+        "it": {
+          "val_loss": 2.29221,
+          "ppl": 9.897
+        },
+        "nl": {
+          "val_loss": 2.36212,
+          "ppl": 10.613
+        },
+        "pl": {
+          "val_loss": 2.23294,
+          "ppl": 9.327
+        },
+        "pt": {
+          "val_loss": 2.22711,
+          "ppl": 9.273
+        },
+        "edu": {
+          "val_loss": 2.33655,
+          "ppl": 10.345
+        },
+        "med": {
+          "val_loss": 2.0031,
+          "ppl": 7.412
+        },
+        "science": {
+          "val_loss": 2.14987,
+          "ppl": 8.584
+        },
+        "legal-eu": {
+          "val_loss": 1.88354,
+          "ppl": 6.577
+        },
+        "fiscal-eu": {
+          "val_loss": 1.94738,
+          "ppl": 7.01
+        },
+        "reasoning": {
+          "val_loss": 2.01406,
+          "ppl": 7.494
+        }
+      },
+      "mean_loss_all18": 2.17511,
+      "mean_loss_in8": 2.08104
+    },
+    "btx-8x1b-init": {
+      "params": 5890074624,
+      "active_params": 1699282944,
+      "elapsed_s": 253.0,
+      "domains": {
+        "general-val": {
+          "val_loss": 2.15779,
+          "ppl": 8.652
+        },
+        "general": {
+          "val_loss": 2.55133,
+          "ppl": 12.824
+        },
+        "ro": {
+          "val_loss": 2.36192,
+          "ppl": 10.611
+        },
+        "code": {
+          "val_loss": 1.70242,
+          "ppl": 5.487
+        },
+        "math": {
+          "val_loss": 2.13017,
+          "ppl": 8.416
+        },
+        "de": {
+          "val_loss": 2.39488,
+          "ppl": 10.967
+        },
+        "fr": {
+          "val_loss": 2.38343,
+          "ppl": 10.842
+        },
+        "es": {
+          "val_loss": 2.44102,
+          "ppl": 11.485
+        },
+        "it": {
+          "val_loss": 2.36275,
+          "ppl": 10.62
+        },
+        "nl": {
+          "val_loss": 2.50552,
+          "ppl": 12.25
+        },
+        "pl": {
+          "val_loss": 2.31166,
+          "ppl": 10.091
+        },
+        "pt": {
+          "val_loss": 2.28924,
+          "ppl": 9.867
+        },
+        "edu": {
+          "val_loss": 2.39464,
+          "ppl": 10.964
+        },
+        "med": {
+          "val_loss": 2.03855,
+          "ppl": 7.679
+        },
+        "science": {
+          "val_loss": 2.15498,
+          "ppl": 8.628
+        },
+        "legal-eu": {
+          "val_loss": 1.75627,
+          "ppl": 5.791
+        },
+        "fiscal-eu": {
+          "val_loss": 1.82471,
+          "ppl": 6.201
+        },
+        "reasoning": {
+          "val_loss": 2.0169,
+          "ppl": 7.515
+        }
+      },
+      "mean_loss_all18": 2.2099,
+      "mean_loss_in8": 2.06234
+    },
+    "btx-8x1b-router": {
+      "params": 5890074624,
+      "active_params": 1699282944,
+      "elapsed_s": 252.2,
+      "domains": {
+        "general-val": {
+          "val_loss": 2.10111,
+          "ppl": 8.175
+        },
+        "general": {
+          "val_loss": 2.4713,
+          "ppl": 11.838
+        },
+        "ro": {
+          "val_loss": 2.27281,
+          "ppl": 9.707
+        },
+        "code": {
+          "val_loss": 1.67462,
+          "ppl": 5.337
+        },
+        "math": {
+          "val_loss": 2.07111,
+          "ppl": 7.934
+        },
+        "de": {
+          "val_loss": 2.30629,
+          "ppl": 10.037
+        },
+        "fr": {
+          "val_loss": 2.26256,
+          "ppl": 9.608
+        },
+        "es": {
+          "val_loss": 2.37199,
+          "ppl": 10.719
+        },
+        "it": {
+          "val_loss": 2.29211,
+          "ppl": 9.896
+        },
+        "nl": {
+          "val_loss": 2.36439,
+          "ppl": 10.638
+        },
+        "pl": {
+          "val_loss": 2.23647,
+          "ppl": 9.36
+        },
+        "pt": {
+          "val_loss": 2.22563,
+          "ppl": 9.259
+        },
+        "edu": {
+          "val_loss": 2.33304,
+          "ppl": 10.309
+        },
+        "med": {
+          "val_loss": 1.99104,
+          "ppl": 7.323
+        },
+        "science": {
+          "val_loss": 2.10364,
+          "ppl": 8.196
+        },
+        "legal-eu": {
+          "val_loss": 1.75746,
+          "ppl": 5.798
+        },
+        "fiscal-eu": {
+          "val_loss": 1.82067,
+          "ppl": 6.176
+        },
+        "reasoning": {
+          "val_loss": 1.94219,
+          "ppl": 6.974
+        }
+      },
+      "mean_loss_all18": 2.14436,
+      "mean_loss_in8": 2.01423
+    }
+  }
+}

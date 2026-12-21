@@ -25,17 +25,45 @@ from __future__ import annotations
 
 from collections import Counter
 from pathlib import Path
+import re
+import unicodedata
+
+try:
+    from .data_contract import sha256_file
+except ImportError:  # direct script execution
+    from data_contract import sha256_file
 
 try:
     from .data_audit import word_tokens
-    from .data_contract import sha256_file
+except ImportError:
+    try:
+        from data_audit import word_tokens
+    except ImportError:  # standalone public release fallback
+        _WORD = re.compile(r"\w+", re.UNICODE)
+        _ROMANIAN_CEDILLA_FOLD = str.maketrans({"ş": "ș", "ţ": "ț", "Ş": "Ș", "Ţ": "Ț"})
+
+        def word_tokens(text: str) -> list[str]:
+            norm = " ".join(unicodedata.normalize("NFKC", text).casefold().split())
+            if "ş" in norm or "ţ" in norm or "Ş" in norm or "Ţ" in norm:
+                norm = norm.translate(_ROMANIAN_CEDILLA_FOLD)
+            return _WORD.findall(norm)
+
+try:
     from .pretrain_config import CONFIG_DIR
+except ImportError:
+    try:
+        from pretrain_config import CONFIG_DIR
+    except ImportError:
+        CONFIG_DIR = Path(__file__).resolve().parent / "config"
+
+try:
     from .quality_classifier import load_scorer
-except ImportError:  # direct script execution
-    from data_audit import word_tokens
-    from data_contract import sha256_file
-    from pretrain_config import CONFIG_DIR
-    from quality_classifier import load_scorer
+except ImportError:
+    try:
+        from quality_classifier import load_scorer
+    except ImportError:
+        def load_scorer(name: str, cfg: dict):
+            return None, {"status": "UNAVAILABLE", "reason": "quality_classifier module not present"}
 
 
 def load_wordlist(path: Path) -> tuple[frozenset, int]:
@@ -185,10 +213,13 @@ class ToxicityStage:
         classifier = config.get("classifier") or {}
         if scorer is not None:
             self.scorer, self.classifier_status = scorer, {"status": "INJECTED"}
+            self.classifier_unavailable = False
         elif not classifier.get("enabled", False):
             self.scorer, self.classifier_status = None, {"status": "DISABLED"}
+            self.classifier_unavailable = False
         else:
             self.scorer, self.classifier_status = loader("toxicity", {"classifiers": {"toxicity": classifier}})
+            self.classifier_unavailable = self.scorer is None
             if self.scorer is None and config["on_unavailable"] == "fail":
                 raise RuntimeError(f"toxicity classifier unavailable: {self.classifier_status.get('reason')}")
 
@@ -235,6 +266,13 @@ class ToxicityStage:
                     out = dict(rows[i])
                     out["annotations"] = {**rows[i].get("annotations", {}), "toxicity_score": round(float(score), 4)}
                     results[i] = (out, "kept")
+        elif pending and self.classifier_unavailable:
+            for i in pending:
+                lang = rows[i].get("language", "")
+                self.unchecked[lang] += 1
+                out = dict(rows[i])
+                out["annotations"] = {**rows[i].get("annotations", {}), "toxicity_classifier": "unchecked"}
+                results[i] = (out, "kept-unchecked")
         else:
             for i in pending:
                 results[i] = (rows[i], "kept")

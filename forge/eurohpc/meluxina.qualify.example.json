@@ -4,7 +4,7 @@
   "run_id": "meluxina-qualify",
   "kind": "qualify",
   "scheduler": {
-    "account": "p201673",
+    "account": "UNRESOLVED_ACCOUNT_FROM_myquota",
     "qos": "short",
     "partition": "gpu",
     "nodes": 2,
@@ -21,7 +21,7 @@
     "modules": [
       "env/release/2025.1"
     ],
-    "image": "/project/home/p201673/imc/containers/ilaria-forge-torch2.14.0-cu126-ib.sif",
+    "image": "/project/home/UNRESOLVED_PROJECT/imc/containers/ilaria-forge-torch2.14.0-cu126-ib.sif",
     "image_sha256": "UNRESOLVED_IMAGE_SHA256",
     "gpu_name": "A100",
     "python": "3.12.10",
@@ -29,16 +29,16 @@
     "cuda": "UNRESOLVED_CUDA_FROM_PREFLIGHT",
     "nccl": "UNRESOLVED_NCCL_FROM_PREFLIGHT",
     "binds": [
-      "/project/home/p201673"
+      "/project/home/UNRESOLVED_PROJECT"
     ]
   },
   "paths": {
-    "project_root": "/project/home/p201673/imc",
-    "config": "/project/home/p201673/imc/configs/meluxina-qualify.launch.json",
-    "code_dir": "/project/home/p201673/imc/code/ilaria/forge",
-    "run_dir": "/project/home/p201673/imc/runs/meluxina-qualify",
-    "log_dir": "/project/home/p201673/imc/logs",
-    "hf_home": "/project/home/p201673/imc/hf-cache",
+    "project_root": "/project/home/UNRESOLVED_PROJECT/imc",
+    "config": "/project/home/UNRESOLVED_PROJECT/imc/configs/meluxina-qualify.launch.json",
+    "code_dir": "/project/home/UNRESOLVED_PROJECT/imc/code/ilaria/forge",
+    "run_dir": "/project/home/UNRESOLVED_PROJECT/imc/runs/meluxina-qualify",
+    "log_dir": "/project/home/UNRESOLVED_PROJECT/imc/logs",
+    "hf_home": "/project/home/UNRESOLVED_PROJECT/imc/hf-cache",
     "data_index": null,
     "val_index": null,
     "tokenizer": null,
@@ -123,8 +123,8 @@
     "reserved_gpu_h": null,
     "per_job_gpu_h": null,
     "per_chain_gpu_h": null,
-    "balance_evidence": "myquota_login01_p201673_2026-11-29T1049Z_3940nh-nov_12500nh-total",
-    "balance_reviewed_utc": "2026-11-29T10:49:27Z"
+    "balance_evidence": "UNRESOLVED_myquota_OR_PORTAL_RECORD",
+    "balance_reviewed_utc": "UNRESOLVED_TIMESTAMP"
   },
   "limits": {
     "max_log_bytes": 67108864

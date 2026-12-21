@@ -1,0 +1,472 @@
+{
+  "baseline_unigram_signature": {
+    "mean_oracle_loss": 2.02359,
+    "mean_routed_loss": 2.1322,
+    "mean_trunk_530b_loss": 2.17849,
+    "ms_per_request": 0.2221,
+    "network_gain_vs_530b_nats": 0.04629,
+    "oracle_headroom_captured_pct": 29.88,
+    "overall_top1_routing_acc": 0.4329,
+    "per_domain": {
+      "code": {
+        "gain_vs_530b_nats": 0.07341,
+        "oracle_loss": 1.57327,
+        "regret_nats": 0.09522,
+        "routed_loss": 1.66849,
+        "top1_routing_acc": 0.5156,
+        "trunk_530b_loss": 1.7419
+      },
+      "de": {
+        "gain_vs_530b_nats": 0.10433,
+        "oracle_loss": 2.12584,
+        "regret_nats": 0.07292,
+        "routed_loss": 2.19876,
+        "top1_routing_acc": 0.7031,
+        "trunk_530b_loss": 2.30309
+      },
+      "edu": {
+        "gain_vs_530b_nats": -0.02361,
+        "oracle_loss": 2.31268,
+        "regret_nats": 0.04451,
+        "routed_loss": 2.35719,
+        "top1_routing_acc": 0.375,
+        "trunk_530b_loss": 2.33358
+      },
+      "es": {
+        "gain_vs_530b_nats": 0.04936,
+        "oracle_loss": 2.25408,
+        "regret_nats": 0.06939,
+        "routed_loss": 2.32347,
+        "top1_routing_acc": 0.5938,
+        "trunk_530b_loss": 2.37282
+      },
+      "fiscal-eu": {
+        "gain_vs_530b_nats": 0.0886,
+        "oracle_loss": 1.5078,
+        "regret_nats": 0.34927,
+        "routed_loss": 1.85707,
+        "top1_routing_acc": 0.2656,
+        "trunk_530b_loss": 1.94567
+      },
+      "fr": {
+        "gain_vs_530b_nats": 0.04565,
+        "oracle_loss": 2.14066,
+        "regret_nats": 0.0782,
+        "routed_loss": 2.21886,
+        "top1_routing_acc": 0.5625,
+        "trunk_530b_loss": 2.26452
+      },
+      "general": {
+        "gain_vs_530b_nats": -0.04719,
+        "oracle_loss": 2.47368,
+        "regret_nats": 0.05,
+        "routed_loss": 2.52368,
+        "top1_routing_acc": 0.0,
+        "trunk_530b_loss": 2.47649
+      },
+      "it": {
+        "gain_vs_530b_nats": 0.059,
+        "oracle_loss": 2.16737,
+        "regret_nats": 0.06477,
+        "routed_loss": 2.23215,
+        "top1_routing_acc": 0.625,
+        "trunk_530b_loss": 2.29115
+      },
+      "legal-eu": {
+        "gain_vs_530b_nats": 0.06543,
+        "oracle_loss": 1.36472,
+        "regret_nats": 0.45528,
+        "routed_loss": 1.82,
+        "top1_routing_acc": 0.0469,
+        "trunk_530b_loss": 1.88543
+      },
+      "math": {
+        "gain_vs_530b_nats": 0.02347,
+        "oracle_loss": 2.05132,
+        "regret_nats": 0.05206,
+        "routed_loss": 2.10338,
+        "top1_routing_acc": 0.2656,
+        "trunk_530b_loss": 2.12685
+      },
+      "med": {
+        "gain_vs_530b_nats": 0.03357,
+        "oracle_loss": 1.89774,
+        "regret_nats": 0.07062,
+        "routed_loss": 1.96835,
+        "top1_routing_acc": 0.5,
+        "trunk_530b_loss": 2.00192
+      },
+      "nl": {
+        "gain_vs_530b_nats": 0.10162,
+        "oracle_loss": 2.16427,
+        "regret_nats": 0.09564,
+        "routed_loss": 2.25991,
+        "top1_routing_acc": 0.625,
+        "trunk_530b_loss": 2.36153
+      },
+      "pl": {
+        "gain_vs_530b_nats": 0.08347,
+        "oracle_loss": 2.06332,
+        "regret_nats": 0.08889,
+        "routed_loss": 2.15221,
+        "top1_routing_acc": 0.625,
+        "trunk_530b_loss": 2.23568
+      },
+      "pt": {
+        "gain_vs_530b_nats": 0.05833,
+        "oracle_loss": 2.10466,
+        "regret_nats": 0.06747,
+        "routed_loss": 2.17213,
+        "top1_routing_acc": 0.5781,
+        "trunk_530b_loss": 2.23046
+      },
+      "reasoning": {
+        "gain_vs_530b_nats": 0.03081,
+        "oracle_loss": 1.90156,
+        "regret_nats": 0.08101,
+        "routed_loss": 1.98257,
+        "top1_routing_acc": 0.2344,
+        "trunk_530b_loss": 2.01338
+      },
+      "ro": {
+        "gain_vs_530b_nats": 0.01888,
+        "oracle_loss": 2.22831,
+        "regret_nats": 0.05047,
+        "routed_loss": 2.27877,
+        "top1_routing_acc": 0.625,
+        "trunk_530b_loss": 2.29765
+      },
+      "science": {
+        "gain_vs_530b_nats": 0.02181,
+        "oracle_loss": 2.0697,
+        "regret_nats": 0.06063,
+        "routed_loss": 2.13033,
+        "top1_routing_acc": 0.2188,
+        "trunk_530b_loss": 2.15213
+      }
+    },
+    "routing_regret_nats": 0.10861
+  },
+  "domains": 17,
+  "eval_windows_per_domain": 64,
+  "fallback_gate_tuned_on_val": {
+    "fallback_rate": 0.3755,
+    "mean_nll": 2.124733,
+    "min_confidence": 0.2,
+    "min_margin": 0.0
+  },
+  "format": "ilaria-thalamus-neural-benchmark-v1",
+  "neural_thalamus_confidence_gated": {
+    "mean_oracle_loss": 2.02359,
+    "mean_routed_loss": 2.11591,
+    "mean_trunk_530b_loss": 2.17849,
+    "ms_per_request": 0.0251,
+    "network_gain_vs_530b_nats": 0.06258,
+    "oracle_headroom_captured_pct": 40.4,
+    "overall_top1_routing_acc": 0.3961,
+    "per_domain": {
+      "code": {
+        "gain_vs_530b_nats": 0.06726,
+        "oracle_loss": 1.57327,
+        "regret_nats": 0.10137,
+        "routed_loss": 1.67463,
+        "top1_routing_acc": 0.4531,
+        "trunk_530b_loss": 1.7419
+      },
+      "de": {
+        "gain_vs_530b_nats": 0.1113,
+        "oracle_loss": 2.12584,
+        "regret_nats": 0.06595,
+        "routed_loss": 2.19179,
+        "top1_routing_acc": 0.6719,
+        "trunk_530b_loss": 2.30309
+      },
+      "edu": {
+        "gain_vs_530b_nats": -0.01562,
+        "oracle_loss": 2.31268,
+        "regret_nats": 0.03652,
+        "routed_loss": 2.3492,
+        "top1_routing_acc": 0.0,
+        "trunk_530b_loss": 2.33358
+      },
+      "es": {
+        "gain_vs_530b_nats": 0.0634,
+        "oracle_loss": 2.25408,
+        "regret_nats": 0.05535,
+        "routed_loss": 2.30942,
+        "top1_routing_acc": 0.6094,
+        "trunk_530b_loss": 2.37282
+      },
+      "fiscal-eu": {
+        "gain_vs_530b_nats": 0.17471,
+        "oracle_loss": 1.5078,
+        "regret_nats": 0.26316,
+        "routed_loss": 1.77096,
+        "top1_routing_acc": 0.3906,
+        "trunk_530b_loss": 1.94567
+      },
+      "fr": {
+        "gain_vs_530b_nats": 0.06907,
+        "oracle_loss": 2.14066,
+        "regret_nats": 0.05479,
+        "routed_loss": 2.19545,
+        "top1_routing_acc": 0.625,
+        "trunk_530b_loss": 2.26452
+      },
+      "general": {
+        "gain_vs_530b_nats": -0.01093,
+        "oracle_loss": 2.47368,
+        "regret_nats": 0.01374,
+        "routed_loss": 2.48742,
+        "top1_routing_acc": 0.0,
+        "trunk_530b_loss": 2.47649
+      },
+      "it": {
+        "gain_vs_530b_nats": 0.06923,
+        "oracle_loss": 2.16737,
+        "regret_nats": 0.05454,
+        "routed_loss": 2.22192,
+        "top1_routing_acc": 0.6094,
+        "trunk_530b_loss": 2.29115
+      },
+      "legal-eu": {
+        "gain_vs_530b_nats": 0.11158,
+        "oracle_loss": 1.36472,
+        "regret_nats": 0.40914,
+        "routed_loss": 1.77385,
+        "top1_routing_acc": 0.0469,
+        "trunk_530b_loss": 1.88543
+      },
+      "math": {
+        "gain_vs_530b_nats": 0.00433,
+        "oracle_loss": 2.05132,
+        "regret_nats": 0.0712,
+        "routed_loss": 2.12252,
+        "top1_routing_acc": 0.0,
+        "trunk_530b_loss": 2.12685
+      },
+      "med": {
+        "gain_vs_530b_nats": 0.0562,
+        "oracle_loss": 1.89774,
+        "regret_nats": 0.04799,
+        "routed_loss": 1.94573,
+        "top1_routing_acc": 0.5938,
+        "trunk_530b_loss": 2.00192
+      },
+      "nl": {
+        "gain_vs_530b_nats": 0.12254,
+        "oracle_loss": 2.16427,
+        "regret_nats": 0.07472,
+        "routed_loss": 2.239,
+        "top1_routing_acc": 0.6562,
+        "trunk_530b_loss": 2.36153
+      },
+      "pl": {
+        "gain_vs_530b_nats": 0.10047,
+        "oracle_loss": 2.06332,
+        "regret_nats": 0.07189,
+        "routed_loss": 2.13521,
+        "top1_routing_acc": 0.6406,
+        "trunk_530b_loss": 2.23568
+      },
+      "pt": {
+        "gain_vs_530b_nats": 0.06762,
+        "oracle_loss": 2.10466,
+        "regret_nats": 0.05819,
+        "routed_loss": 2.16285,
+        "top1_routing_acc": 0.5781,
+        "trunk_530b_loss": 2.23046
+      },
+      "reasoning": {
+        "gain_vs_530b_nats": 0.02508,
+        "oracle_loss": 1.90156,
+        "regret_nats": 0.08674,
+        "routed_loss": 1.9883,
+        "top1_routing_acc": 0.0469,
+        "trunk_530b_loss": 2.01338
+      },
+      "ro": {
+        "gain_vs_530b_nats": 0.0347,
+        "oracle_loss": 2.22831,
+        "regret_nats": 0.03464,
+        "routed_loss": 2.26295,
+        "top1_routing_acc": 0.625,
+        "trunk_530b_loss": 2.29765
+      },
+      "science": {
+        "gain_vs_530b_nats": 0.01295,
+        "oracle_loss": 2.0697,
+        "regret_nats": 0.06949,
+        "routed_loss": 2.13919,
+        "top1_routing_acc": 0.1875,
+        "trunk_530b_loss": 2.15213
+      }
+    },
+    "routing_regret_nats": 0.09232
+  },
+  "neural_thalamus_top1": {
+    "mean_oracle_loss": 2.02359,
+    "mean_routed_loss": 2.11863,
+    "mean_trunk_530b_loss": 2.17849,
+    "ms_per_request": 0.0283,
+    "network_gain_vs_530b_nats": 0.05986,
+    "oracle_headroom_captured_pct": 38.64,
+    "overall_top1_routing_acc": 0.4706,
+    "per_domain": {
+      "code": {
+        "gain_vs_530b_nats": 0.081,
+        "oracle_loss": 1.57327,
+        "regret_nats": 0.08763,
+        "routed_loss": 1.6609,
+        "top1_routing_acc": 0.5938,
+        "trunk_530b_loss": 1.7419
+      },
+      "de": {
+        "gain_vs_530b_nats": 0.09796,
+        "oracle_loss": 2.12584,
+        "regret_nats": 0.07929,
+        "routed_loss": 2.20513,
+        "top1_routing_acc": 0.6719,
+        "trunk_530b_loss": 2.30309
+      },
+      "edu": {
+        "gain_vs_530b_nats": -0.00643,
+        "oracle_loss": 2.31268,
+        "regret_nats": 0.02733,
+        "routed_loss": 2.34001,
+        "top1_routing_acc": 0.6094,
+        "trunk_530b_loss": 2.33358
+      },
+      "es": {
+        "gain_vs_530b_nats": 0.05615,
+        "oracle_loss": 2.25408,
+        "regret_nats": 0.0626,
+        "routed_loss": 2.31668,
+        "top1_routing_acc": 0.625,
+        "trunk_530b_loss": 2.37282
+      },
+      "fiscal-eu": {
+        "gain_vs_530b_nats": 0.16682,
+        "oracle_loss": 1.5078,
+        "regret_nats": 0.27105,
+        "routed_loss": 1.77885,
+        "top1_routing_acc": 0.3906,
+        "trunk_530b_loss": 1.94567
+      },
+      "fr": {
+        "gain_vs_530b_nats": 0.06228,
+        "oracle_loss": 2.14066,
+        "regret_nats": 0.06158,
+        "routed_loss": 2.20224,
+        "top1_routing_acc": 0.625,
+        "trunk_530b_loss": 2.26452
+      },
+      "general": {
+        "gain_vs_530b_nats": -0.04107,
+        "oracle_loss": 2.47368,
+        "regret_nats": 0.04388,
+        "routed_loss": 2.51756,
+        "top1_routing_acc": 0.0156,
+        "trunk_530b_loss": 2.47649
+      },
+      "it": {
+        "gain_vs_530b_nats": 0.06437,
+        "oracle_loss": 2.16737,
+        "regret_nats": 0.0594,
+        "routed_loss": 2.22678,
+        "top1_routing_acc": 0.6406,
+        "trunk_530b_loss": 2.29115
+      },
+      "legal-eu": {
+        "gain_vs_530b_nats": 0.11161,
+        "oracle_loss": 1.36472,
+        "regret_nats": 0.40911,
+        "routed_loss": 1.77383,
+        "top1_routing_acc": 0.0625,
+        "trunk_530b_loss": 1.88543
+      },
+      "math": {
+        "gain_vs_530b_nats": 0.0159,
+        "oracle_loss": 2.05132,
+        "regret_nats": 0.05963,
+        "routed_loss": 2.11095,
+        "top1_routing_acc": 0.1094,
+        "trunk_530b_loss": 2.12685
+      },
+      "med": {
+        "gain_vs_530b_nats": 0.05233,
+        "oracle_loss": 1.89774,
+        "regret_nats": 0.05186,
+        "routed_loss": 1.9496,
+        "top1_routing_acc": 0.6406,
+        "trunk_530b_loss": 2.00192
+      },
+      "nl": {
+        "gain_vs_530b_nats": 0.11434,
+        "oracle_loss": 2.16427,
+        "regret_nats": 0.08292,
+        "routed_loss": 2.2472,
+        "top1_routing_acc": 0.6562,
+        "trunk_530b_loss": 2.36153
+      },
+      "pl": {
+        "gain_vs_530b_nats": 0.09461,
+        "oracle_loss": 2.06332,
+        "regret_nats": 0.07774,
+        "routed_loss": 2.14107,
+        "top1_routing_acc": 0.6562,
+        "trunk_530b_loss": 2.23568
+      },
+      "pt": {
+        "gain_vs_530b_nats": 0.06568,
+        "oracle_loss": 2.10466,
+        "regret_nats": 0.06012,
+        "routed_loss": 2.16478,
+        "top1_routing_acc": 0.5938,
+        "trunk_530b_loss": 2.23046
+      },
+      "reasoning": {
+        "gain_vs_530b_nats": 0.044,
+        "oracle_loss": 1.90156,
+        "regret_nats": 0.06783,
+        "routed_loss": 1.96939,
+        "top1_routing_acc": 0.1406,
+        "trunk_530b_loss": 2.01338
+      },
+      "ro": {
+        "gain_vs_530b_nats": 0.02448,
+        "oracle_loss": 2.22831,
+        "regret_nats": 0.04486,
+        "routed_loss": 2.27317,
+        "top1_routing_acc": 0.6562,
+        "trunk_530b_loss": 2.29765
+      },
+      "science": {
+        "gain_vs_530b_nats": 0.01353,
+        "oracle_loss": 2.0697,
+        "regret_nats": 0.0689,
+        "routed_loss": 2.1386,
+        "top1_routing_acc": 0.3125,
+        "trunk_530b_loss": 2.15213
+      }
+    },
+    "routing_regret_nats": 0.09504
+  },
+  "train_metrics": {
+    "best_raw_val_nll": 2.08641,
+    "best_val_acc_pre_cal": 0.4366,
+    "calibrated_temperature": 1.0047,
+    "calibrated_val_nll": 2.0864,
+    "downweighted_replay_windows": 12,
+    "epochs": 25,
+    "num_groups": 17,
+    "param_count": 5398673,
+    "train_seconds": 15.28,
+    "train_windows": 8704,
+    "val_top1_acc": 0.4366,
+    "val_windows": 2176
+  },
+  "train_windows_per_domain": 512,
+  "val_windows_per_domain": 128,
+  "window_len": 512
+}

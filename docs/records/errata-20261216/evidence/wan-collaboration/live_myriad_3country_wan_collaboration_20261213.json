@@ -1,0 +1,690 @@
+{
+  "format": "ilaria-live-3country-wan-myriad-collaboration-report-v1",
+  "timestamp_utc": "2026-12-13T16:24:16Z",
+  "countries_and_networks": {
+    "germany_aws_eu_central_1": {
+      "region": "eu-central-1",
+      "az": "eu-central-1a",
+      "instance_type": "c7i.large",
+      "instance_id": "i-019d332fc6131578e",
+      "public_ip": "<wan-node-de>",
+      "role": "myriad-net WAN coordinator + FiscalCortexEU (297.35 MiB)"
+    },
+    "sweden_aws_eu_north_1": {
+      "region": "eu-north-1",
+      "az": "eu-north-1a",
+      "instance_type": "c7i.large",
+      "instance_id": "i-0f04e9f199b784610",
+      "public_ip": "<wan-node-se>",
+      "role": "CodeCortexSwypRFT (297.35 MiB)"
+    },
+    "romania_local_workstation": {
+      "country": "RO",
+      "public_ip": "<wan-node-ro>",
+      "role": "RoCortex (297.35 MiB) + DeviceCortex (297.35 MiB) on local Windows CPU"
+    }
+  },
+  "cell_authority_public_key": "09ef2bf590c02bd829c70baac6577ee76fc4ad5946693ea4f899bf82001062d0",
+  "verifier_public_key": "46e1e9280ada8fa7a61368167904bee34e45dc8ea90927853d894e2f5d7dad92",
+  "privacy_firewall_http_status": 403,
+  "registered_wan_peers": [
+    {
+      "expert_id": "FiscalCortexEU",
+      "endpoint": "http://127.0.0.1:19101",
+      "network_zone": "wan-de-frankfurt-eu-central-1",
+      "specialty": "fiscal-eu",
+      "weights_hash": "3ad09f0452757281c5198e86a73797bda4a0eb1f1fb3bf4947cfa61e2ae5641f",
+      "context_policy": "ctx8192",
+      "signer_key_id": "cell-authority-v1",
+      "signer_public_key": "09ef2bf590c02bd829c70baac6577ee76fc4ad5946693ea4f899bf82001062d0",
+      "dynamic": true,
+      "ping_micros": 382,
+      "registered_unix_ms": 1797179003022,
+      "genome": {
+        "expert_id": "FiscalCortexEU",
+        "architecture_version": "imc-v1",
+        "parameter_count": 1000555520,
+        "tokenizer_hash": "527f2d30d673f368a83dfefcdc33c57a07848f4880bc60805a03bcce85941397",
+        "genesis_checkpoint_hash": "cc826580f0745d2a793334e8bc96dc2a3e8999923d46750a8a3501c581e4309d",
+        "weights_hash": "3ad09f0452757281c5198e86a73797bda4a0eb1f1fb3bf4947cfa61e2ae5641f",
+        "genesis_seed": 7,
+        "specialty_ontology_id": "fiscal-eu",
+        "curriculum_manifest_hash": "",
+        "training_recipe_hash": "",
+        "synaptic_growth_policy": "frozen",
+        "context_policy": "ctx8192",
+        "protocol_version": 1,
+        "trust_role": "specialist",
+        "parent_expert_ids": [
+          "Trunk530B"
+        ]
+      }
+    },
+    {
+      "expert_id": "RoCortex",
+      "endpoint": "http://127.0.0.1:29104",
+      "network_zone": "wan-ro-romania-workstation",
+      "specialty": "ro",
+      "weights_hash": "b951950b6d61521637db9aa3d67d1bb27ad23df0ad91f211a3890a170d1f789e",
+      "context_policy": "ctx8192",
+      "signer_key_id": "cell-authority-v1",
+      "signer_public_key": "09ef2bf590c02bd829c70baac6577ee76fc4ad5946693ea4f899bf82001062d0",
+      "dynamic": true,
+      "ping_micros": 80617,
+      "registered_unix_ms": 1797179025180,
+      "genome": {
+        "expert_id": "RoCortex",
+        "architecture_version": "imc-v1",
+        "parameter_count": 1000555520,
+        "tokenizer_hash": "527f2d30d673f368a83dfefcdc33c57a07848f4880bc60805a03bcce85941397",
+        "genesis_checkpoint_hash": "cc826580f0745d2a793334e8bc96dc2a3e8999923d46750a8a3501c581e4309d",
+        "weights_hash": "b951950b6d61521637db9aa3d67d1bb27ad23df0ad91f211a3890a170d1f789e",
+        "genesis_seed": 7,
+        "specialty_ontology_id": "ro",
+        "curriculum_manifest_hash": "",
+        "training_recipe_hash": "",
+        "synaptic_growth_policy": "frozen",
+        "context_policy": "ctx8192",
+        "protocol_version": 1,
+        "trust_role": "specialist",
+        "parent_expert_ids": [
+          "Trunk530B"
+        ]
+      }
+    },
+    {
+      "expert_id": "DeviceCortex",
+      "endpoint": "http://127.0.0.1:29102",
+      "network_zone": "wan-ro-romania-workstation-edge",
+      "specialty": "devicecortex",
+      "weights_hash": "041d8a4b35892e382ace67a1a295e590fdebab63343bea5e2fc419c6cf5e07a7",
+      "context_policy": "ctx8192",
+      "signer_key_id": "cell-authority-v1",
+      "signer_public_key": "09ef2bf590c02bd829c70baac6577ee76fc4ad5946693ea4f899bf82001062d0",
+      "dynamic": true,
+      "ping_micros": 137143,
+      "registered_unix_ms": 1797179039121,
+      "genome": {
+        "expert_id": "DeviceCortex",
+        "architecture_version": "imc-v1",
+        "parameter_count": 1000555520,
+        "tokenizer_hash": "527f2d30d673f368a83dfefcdc33c57a07848f4880bc60805a03bcce85941397",
+        "genesis_checkpoint_hash": "cc826580f0745d2a793334e8bc96dc2a3e8999923d46750a8a3501c581e4309d",
+        "weights_hash": "041d8a4b35892e382ace67a1a295e590fdebab63343bea5e2fc419c6cf5e07a7",
+        "genesis_seed": 7,
+        "specialty_ontology_id": "devicecortex",
+        "curriculum_manifest_hash": "",
+        "training_recipe_hash": "",
+        "synaptic_growth_policy": "frozen",
+        "context_policy": "ctx8192",
+        "protocol_version": 1,
+        "trust_role": "specialist",
+        "parent_expert_ids": [
+          "Trunk530B"
+        ]
+      }
+    },
+    {
+      "expert_id": "CodeCortexSwypRFT",
+      "endpoint": "http://<wan-node-se>:19103",
+      "network_zone": "wan-se-stockholm-eu-north-1",
+      "specialty": "code",
+      "weights_hash": "0e7d534ea48c6d2a83158ac4bf13194cb858d1c51a61e6fb06317867f4090b7a",
+      "context_policy": "ctx8192",
+      "signer_key_id": "cell-authority-v1",
+      "signer_public_key": "09ef2bf590c02bd829c70baac6577ee76fc4ad5946693ea4f899bf82001062d0",
+      "dynamic": true,
+      "ping_micros": 46856,
+      "registered_unix_ms": 1797179010667,
+      "genome": {
+        "expert_id": "CodeCortexSwypRFT",
+        "architecture_version": "imc-v1",
+        "parameter_count": 1000555520,
+        "tokenizer_hash": "527f2d30d673f368a83dfefcdc33c57a07848f4880bc60805a03bcce85941397",
+        "genesis_checkpoint_hash": "cc826580f0745d2a793334e8bc96dc2a3e8999923d46750a8a3501c581e4309d",
+        "weights_hash": "0e7d534ea48c6d2a83158ac4bf13194cb858d1c51a61e6fb06317867f4090b7a",
+        "genesis_seed": 7,
+        "specialty_ontology_id": "code",
+        "curriculum_manifest_hash": "",
+        "training_recipe_hash": "",
+        "synaptic_growth_policy": "frozen",
+        "context_policy": "ctx8192",
+        "protocol_version": 1,
+        "trust_role": "specialist",
+        "parent_expert_ids": [
+          "CodeCortex"
+        ]
+      }
+    }
+  ],
+  "wan_task1_de_se_ro": {
+    "format": "ilaria.myriad.collaboration-v1",
+    "protocol_version": 1,
+    "task_id": "wan-3country-de-se-ro-1",
+    "hops": [
+      {
+        "hop_index": 1,
+        "source_id": "ThalamusRouter",
+        "expert_id": "FiscalCortexEU",
+        "expert_version": "3ad09f0452757281c5198e86a73797bda4a0eb1f1fb3bf4947cfa61e2ae5641f",
+        "domain": "fiscal-eu",
+        "specialty": "fiscal-eu",
+        "network_zone": "wan-de-frankfurt-eu-central-1",
+        "endpoint": "http://127.0.0.1:19101",
+        "used_connectome": false,
+        "route_score": 0,
+        "hypothesis": "\n\n‘Reverse charge shall be applied to the following transactions:\n\n(a)\n\ntransactions between taxable persons acting as such;\n\n(b)\n\ntransactions between",
+        "confidence_ppm": 567965,
+        "next_expert_suggestions": [
+          "legal-eu"
+        ],
+        "compute_cost": 40,
+        "round_trip_micros": 1784527
+      },
+      {
+        "hop_index": 2,
+        "source_id": "FiscalCortexEU",
+        "expert_id": "CodeCortexSwypRFT",
+        "expert_version": "0e7d534ea48c6d2a83158ac4bf13194cb858d1c51a61e6fb06317867f4090b7a",
+        "domain": "code",
+        "specialty": "code",
+        "network_zone": "wan-se-stockholm-eu-north-1",
+        "endpoint": "http://<wan-node-se>:19103",
+        "used_connectome": false,
+        "route_score": 0,
+        "hypothesis": "\nreturn amount * rate_ppm * 1000",
+        "confidence_ppm": 638073,
+        "next_expert_suggestions": [
+          "fiscal-eu"
+        ],
+        "compute_cost": 14,
+        "round_trip_micros": 1819434
+      },
+      {
+        "hop_index": 3,
+        "source_id": "CodeCortexSwypRFT",
+        "expert_id": "RoCortex",
+        "expert_version": "b951950b6d61521637db9aa3d67d1bb27ad23df0ad91f211a3890a170d1f789e",
+        "domain": "ro",
+        "specialty": "ro",
+        "network_zone": "wan-ro-romania-workstation",
+        "endpoint": "http://127.0.0.1:29104",
+        "used_connectome": false,
+        "route_score": 0,
+        "hypothesis": ", în cazul în care o persoană impozabilă din România achiziționează bunuri și servicii de la o persoană impozabilă din alt stat membru, persoana impozabilă din România va aplica regimul de taxare inversă",
+        "confidence_ppm": 508586,
+        "next_expert_suggestions": null,
+        "compute_cost": 40,
+        "round_trip_micros": 1655474
+      }
+    ],
+    "distinct_networks_traversed": [
+      "wan-de-frankfurt-eu-central-1",
+      "wan-se-stockholm-eu-north-1",
+      "wan-ro-romania-workstation"
+    ],
+    "cross_network_collaboration": true,
+    "final_synthesis": "[FiscalCortexEU (fiscal-eu @ wan-de-frankfurt-eu-central-1)]:\n‘Reverse charge shall be applied to the following transactions:\n\n(a)\n\ntransactions between taxable persons acting as such;\n\n(b)\n\ntransactions between\n\n---\n\n[CodeCortexSwypRFT (code @ wan-se-stockholm-eu-north-1)]:\nreturn amount * rate_ppm * 1000\n\n---\n\n[RoCortex (ro @ wan-ro-romania-workstation)]:\n, în cazul în care o persoană impozabilă din România achiziționează bunuri și servicii de la o persoană impozabilă din alt stat membru, persoana impozabilă din România va aplica regimul de taxare inversă",
+    "verified": true,
+    "verification_reason": "verified 3-hop collaboration across RoCortex",
+    "evidence_sha256": "5b55d656549b8d191c045a82ebbf5cf43b2602bdf6fc7194d8fe380ba0a837f7",
+    "attested_edges": [
+      {
+        "protocol_version": 1,
+        "source_expert_id": "ThalamusRouter",
+        "target_expert_id": "FiscalCortexEU",
+        "domain_signature": "fiscal-eu",
+        "successful_handoffs": 1,
+        "failed_handoffs": 0,
+        "verified_gain_ppm": 567965,
+        "latency_micros": 1784527,
+        "compute_cost": 40,
+        "last_expert_version": "3ad09f0452757281c5198e86a73797bda4a0eb1f1fb3bf4947cfa61e2ae5641f",
+        "trust_ppm": 1000000
+      },
+      {
+        "protocol_version": 1,
+        "source_expert_id": "FiscalCortexEU",
+        "target_expert_id": "CodeCortexSwypRFT",
+        "domain_signature": "code",
+        "successful_handoffs": 1,
+        "failed_handoffs": 0,
+        "verified_gain_ppm": 638073,
+        "latency_micros": 1819434,
+        "compute_cost": 14,
+        "last_expert_version": "0e7d534ea48c6d2a83158ac4bf13194cb858d1c51a61e6fb06317867f4090b7a",
+        "trust_ppm": 1000000
+      },
+      {
+        "protocol_version": 1,
+        "source_expert_id": "CodeCortexSwypRFT",
+        "target_expert_id": "RoCortex",
+        "domain_signature": "ro",
+        "successful_handoffs": 1,
+        "failed_handoffs": 0,
+        "verified_gain_ppm": 508586,
+        "latency_micros": 1655474,
+        "compute_cost": 40,
+        "last_expert_version": "b951950b6d61521637db9aa3d67d1bb27ad23df0ad91f211a3890a170d1f789e",
+        "trust_ppm": 1000000
+      }
+    ],
+    "experience_capsule": {
+      "protocol_version": 1,
+      "capsule_id": "cap-wan-3country-de-se-ro-1",
+      "source_cell_id": "ThalamusRouter",
+      "source_expert_id": "RoCortex",
+      "ancestry_hash": "cc826580f0745d2a793334e8bc96dc2a3e8999923d46750a8a3501c581e4309d",
+      "domain": "ro",
+      "observation_schema": "myriad-collaboration-v1",
+      "world_event_hash": "85caf02cf0609d9927e2b42440ef743c6cf5c15f0d0c92e52ae5fb9c7636ecce",
+      "abstract_state": "Cross-border EU B2B VAT reverse charge analysis, Swyp predicate, and Romanian summary.",
+      "action_or_hypothesis": "[FiscalCortexEU (fiscal-eu @ wan-de-frankfurt-eu-central-1)]:\n‘Reverse charge shall be applied to the following transactions:\n\n(a)\n\ntransactions between taxable persons acting as such;\n\n(b)\n\ntransactions between\n\n---\n\n[CodeCortexSwypRFT (code @ wan-se-stockholm-eu-north-1)]:\nreturn amount * rate_ppm * 1000\n\n---\n\n[RoCortex (ro @ wan-ro-romania-workstation)]:\n, în cazul în care o persoană impozabilă din România achiziționează bunuri și servicii de la o persoană impozabilă din alt stat membru, persoana impozabilă din România va aplica regimul de taxare inversă",
+      "result": "verified 3-hop collaboration across RoCortex",
+      "reward_ppm": 571541,
+      "verifier_type": "myriad-collab-verifier-v1",
+      "verifier_evidence_hash": "5b55d656549b8d191c045a82ebbf5cf43b2602bdf6fc7194d8fe380ba0a837f7",
+      "privacy_class": "CURATED",
+      "provenance_refs": [
+        "peer:FiscalCortexEU@wan-de-frankfurt-eu-central-1",
+        "peer:CodeCortexSwypRFT@wan-se-stockholm-eu-north-1",
+        "peer:RoCortex@wan-ro-romania-workstation"
+      ],
+      "replay_recipe": "pce-supervised-v1",
+      "parameter_delta_hash": "",
+      "created_unix_ms": 1797179045071,
+      "signer_key_id": "verifier:myriad-mesh-v1",
+      "signature": "UgxvzSZ9C9rPHOzCQPzFuGMnk0dTUEA0sqiUSlqscmPqn5BIEGjIgFRTgkGgfMPNwH+6eZ2h2VGxb4rFFucKBQ"
+    },
+    "capsule_sha256": "60a7cae4142531025bdd28a1633f317629f5a0b351b36ce64ac5e0e860b8c338",
+    "total_elapsed_micros": 5260482
+  },
+  "wan_task2_ro_se_de": {
+    "format": "ilaria.myriad.collaboration-v1",
+    "protocol_version": 1,
+    "task_id": "wan-3country-ro-se-de-2",
+    "hops": [
+      {
+        "hop_index": 1,
+        "source_id": "ThalamusRouter",
+        "expert_id": "DeviceCortex",
+        "expert_version": "041d8a4b35892e382ace67a1a295e590fdebab63343bea5e2fc419c6cf5e07a7",
+        "domain": "devicecortex",
+        "specialty": "devicecortex",
+        "network_zone": "wan-ro-romania-workstation-edge",
+        "endpoint": "http://127.0.0.1:29102",
+        "used_connectome": false,
+        "route_score": 0,
+        "hypothesis": " the hardware it needs to access.\n\n## Hardware capabilities\n\nThe following hardware capabilities are supported by the telemetry driver:\n\n- **Hardware capabilities**: The",
+        "confidence_ppm": 307219,
+        "next_expert_suggestions": [
+          "code"
+        ],
+        "compute_cost": 36,
+        "round_trip_micros": 860316
+      },
+      {
+        "hop_index": 2,
+        "source_id": "DeviceCortex",
+        "expert_id": "CodeCortexSwypRFT",
+        "expert_version": "0e7d534ea48c6d2a83158ac4bf13194cb858d1c51a61e6fb06317867f4090b7a",
+        "domain": "code",
+        "specialty": "code",
+        "network_zone": "wan-se-stockholm-eu-north-1",
+        "endpoint": "http://<wan-node-se>:19103",
+        "used_connectome": false,
+        "route_score": 0,
+        "hypothesis": "\nreturn (hi - lo) \\u003e 1\n}\n\n- **Hardware capabilities**: The\n\nRead a Swyp predicate checking sensor reading",
+        "confidence_ppm": 611132,
+        "next_expert_suggestions": [
+          "devicecortex"
+        ],
+        "compute_cost": 36,
+        "round_trip_micros": 2572479
+      },
+      {
+        "hop_index": 3,
+        "source_id": "CodeCortexSwypRFT",
+        "expert_id": "FiscalCortexEU",
+        "expert_version": "3ad09f0452757281c5198e86a73797bda4a0eb1f1fb3bf4947cfa61e2ae5641f",
+        "domain": "fiscal-eu",
+        "specialty": "fiscal-eu",
+        "network_zone": "wan-de-frankfurt-eu-central-1",
+        "endpoint": "http://127.0.0.1:19101",
+        "used_connectome": false,
+        "route_score": 0,
+        "hypothesis": " the following information:\n\n- **Hardware capabilities**: The\n\n[CodeCortex (code @ wan-se-stockholm-eu-north-1)",
+        "confidence_ppm": 696263,
+        "next_expert_suggestions": [
+          "code",
+          "devicecortex"
+        ],
+        "compute_cost": 36,
+        "round_trip_micros": 3293885
+      }
+    ],
+    "distinct_networks_traversed": [
+      "wan-ro-romania-workstation-edge",
+      "wan-se-stockholm-eu-north-1",
+      "wan-de-frankfurt-eu-central-1"
+    ],
+    "cross_network_collaboration": true,
+    "final_synthesis": "[DeviceCortex (devicecortex @ wan-ro-romania-workstation-edge)]:\nthe hardware it needs to access.\n\n## Hardware capabilities\n\nThe following hardware capabilities are supported by the telemetry driver:\n\n- **Hardware capabilities**: The\n\n---\n\n[CodeCortexSwypRFT (code @ wan-se-stockholm-eu-north-1)]:\nreturn (hi - lo) \\u003e 1\n}\n\n- **Hardware capabilities**: The\n\nRead a Swyp predicate checking sensor reading\n\n---\n\n[FiscalCortexEU (fiscal-eu @ wan-de-frankfurt-eu-central-1)]:\nthe following information:\n\n- **Hardware capabilities**: The\n\n[CodeCortex (code @ wan-se-stockholm-eu-north-1)",
+    "verified": true,
+    "verification_reason": "verified 3-hop collaboration across FiscalCortexEU",
+    "evidence_sha256": "9c0067f86949e4fe44ee84ebb669fd5070c3d6476ab9bfc02bc80d84543c2b8c",
+    "attested_edges": [
+      {
+        "protocol_version": 1,
+        "source_expert_id": "ThalamusRouter",
+        "target_expert_id": "DeviceCortex",
+        "domain_signature": "devicecortex",
+        "successful_handoffs": 1,
+        "failed_handoffs": 0,
+        "verified_gain_ppm": 307219,
+        "latency_micros": 860316,
+        "compute_cost": 36,
+        "last_expert_version": "041d8a4b35892e382ace67a1a295e590fdebab63343bea5e2fc419c6cf5e07a7",
+        "trust_ppm": 1000000
+      },
+      {
+        "protocol_version": 1,
+        "source_expert_id": "DeviceCortex",
+        "target_expert_id": "CodeCortexSwypRFT",
+        "domain_signature": "code",
+        "successful_handoffs": 1,
+        "failed_handoffs": 0,
+        "verified_gain_ppm": 611132,
+        "latency_micros": 2572479,
+        "compute_cost": 36,
+        "last_expert_version": "0e7d534ea48c6d2a83158ac4bf13194cb858d1c51a61e6fb06317867f4090b7a",
+        "trust_ppm": 1000000
+      },
+      {
+        "protocol_version": 1,
+        "source_expert_id": "CodeCortexSwypRFT",
+        "target_expert_id": "FiscalCortexEU",
+        "domain_signature": "fiscal-eu",
+        "successful_handoffs": 1,
+        "failed_handoffs": 0,
+        "verified_gain_ppm": 696263,
+        "latency_micros": 3293885,
+        "compute_cost": 36,
+        "last_expert_version": "3ad09f0452757281c5198e86a73797bda4a0eb1f1fb3bf4947cfa61e2ae5641f",
+        "trust_ppm": 1000000
+      }
+    ],
+    "experience_capsule": {
+      "protocol_version": 1,
+      "capsule_id": "cap-wan-3country-ro-se-de-2",
+      "source_cell_id": "ThalamusRouter",
+      "source_expert_id": "FiscalCortexEU",
+      "ancestry_hash": "cc826580f0745d2a793334e8bc96dc2a3e8999923d46750a8a3501c581e4309d",
+      "domain": "fiscal-eu",
+      "observation_schema": "myriad-collaboration-v1",
+      "world_event_hash": "335e38fc28de0c07b6b5f27f8b09a6bd5a61ca26635bec66f282c33ebceab004",
+      "abstract_state": "SwypikOS hardware telemetry bounds check, Swyp contract, and EU compliance note.",
+      "action_or_hypothesis": "[DeviceCortex (devicecortex @ wan-ro-romania-workstation-edge)]:\nthe hardware it needs to access.\n\n## Hardware capabilities\n\nThe following hardware capabilities are supported by the telemetry driver:\n\n- **Hardware capabilities**: The\n\n---\n\n[CodeCortexSwypRFT (code @ wan-se-stockholm-eu-north-1)]:\nreturn (hi - lo) \\u003e 1\n}\n\n- **Hardware capabilities**: The\n\nRead a Swyp predicate checking sensor reading\n\n---\n\n[FiscalCortexEU (fiscal-eu @ wan-de-frankfurt-eu-central-1)]:\nthe following information:\n\n- **Hardware capabilities**: The\n\n[CodeCortex (code @ wan-se-stockholm-eu-north-1)",
+      "result": "verified 3-hop collaboration across FiscalCortexEU",
+      "reward_ppm": 538204,
+      "verifier_type": "myriad-collab-verifier-v1",
+      "verifier_evidence_hash": "9c0067f86949e4fe44ee84ebb669fd5070c3d6476ab9bfc02bc80d84543c2b8c",
+      "privacy_class": "DEVICE_NONPERSONAL",
+      "provenance_refs": [
+        "peer:DeviceCortex@wan-ro-romania-workstation-edge",
+        "peer:CodeCortexSwypRFT@wan-se-stockholm-eu-north-1",
+        "peer:FiscalCortexEU@wan-de-frankfurt-eu-central-1"
+      ],
+      "replay_recipe": "pce-supervised-v1",
+      "parameter_delta_hash": "",
+      "created_unix_ms": 1797179051919,
+      "signer_key_id": "verifier:myriad-mesh-v1",
+      "signature": "q5jrW/uTnEtWMtDal1ISMt2rUvrDF/WQN/temlXhMLgv3RbUCgK1TWax6eGJNnE8P6uckYK7lBY+vd4x6pHfDA"
+    },
+    "capsule_sha256": "bd3ab8a0b75016947d67fd1327c4c6357989076cedbd1b5fa2696a91afd6dfc3",
+    "total_elapsed_micros": 6727585
+  },
+  "wan_task3_learned_connectome": {
+    "format": "ilaria.myriad.collaboration-v1",
+    "protocol_version": 1,
+    "task_id": "wan-3country-learned-connectome-3",
+    "hops": [
+      {
+        "hop_index": 1,
+        "source_id": "ThalamusRouter",
+        "expert_id": "FiscalCortexEU",
+        "expert_version": "3ad09f0452757281c5198e86a73797bda4a0eb1f1fb3bf4947cfa61e2ae5641f",
+        "domain": "fiscal-eu",
+        "specialty": "fiscal-eu",
+        "network_zone": "wan-de-frankfurt-eu-central-1",
+        "endpoint": "http://127.0.0.1:19101",
+        "used_connectome": true,
+        "route_score": 817332,
+        "hypothesis": " to the taxable person who supplies the services to the other party.\n\n(2)\n\nThe VAT Directive",
+        "confidence_ppm": 294092,
+        "next_expert_suggestions": [
+          "legal-eu"
+        ],
+        "compute_cost": 24,
+        "round_trip_micros": 1105409
+      },
+      {
+        "hop_index": 2,
+        "source_id": "FiscalCortexEU",
+        "expert_id": "CodeCortexSwypRFT",
+        "expert_version": "0e7d534ea48c6d2a83158ac4bf13194cb858d1c51a61e6fb06317867f4090b7a",
+        "domain": "code",
+        "specialty": "code",
+        "network_zone": "wan-se-stockholm-eu-north-1",
+        "endpoint": "http://<wan-node-se>:19103",
+        "used_connectome": true,
+        "route_score": 847798,
+        "hypothesis": "\nreturn (net + vat) == gross\n}\n\nfn invoice_total_ok(net: i",
+        "proposed_swyp_plan": "return (net + vat) == gross\n}\n\nfn invoice_total_ok(net: i",
+        "confidence_ppm": 548375,
+        "next_expert_suggestions": [
+          "fiscal-eu"
+        ],
+        "compute_cost": 24,
+        "round_trip_micros": 1859252
+      },
+      {
+        "hop_index": 3,
+        "source_id": "CodeCortexSwypRFT",
+        "expert_id": "RoCortex",
+        "expert_version": "b951950b6d61521637db9aa3d67d1bb27ad23df0ad91f211a3890a170d1f789e",
+        "domain": "ro",
+        "specialty": "ro",
+        "network_zone": "wan-ro-romania-workstation",
+        "endpoint": "http://127.0.0.1:29104",
+        "used_connectome": true,
+        "route_score": 794010,
+        "hypothesis": " fiscală este documentul care atestă că o tranzacție comercială a avut loc între două părți.\n\n(3)",
+        "confidence_ppm": 338576,
+        "next_expert_suggestions": [
+          "fiscal-eu"
+        ],
+        "compute_cost": 24,
+        "round_trip_micros": 1196201
+      }
+    ],
+    "distinct_networks_traversed": [
+      "wan-de-frankfurt-eu-central-1",
+      "wan-se-stockholm-eu-north-1",
+      "wan-ro-romania-workstation"
+    ],
+    "cross_network_collaboration": true,
+    "final_synthesis": "[FiscalCortexEU (fiscal-eu @ wan-de-frankfurt-eu-central-1)]:\nto the taxable person who supplies the services to the other party.\n\n(2)\n\nThe VAT Directive\n\n---\n\n[CodeCortexSwypRFT (code @ wan-se-stockholm-eu-north-1)]:\nreturn (net + vat) == gross\n}\n\nfn invoice_total_ok(net: i\n\n---\n\n[RoCortex (ro @ wan-ro-romania-workstation)]:\nfiscală este documentul care atestă că o tranzacție comercială a avut loc între două părți.\n\n(3)",
+    "proposed_swyp_plan": "return (net + vat) == gross\n}\n\nfn invoice_total_ok(net: i",
+    "verified": true,
+    "verification_reason": "verified 3-hop collaboration across RoCortex",
+    "evidence_sha256": "a6034985485e8b2e040ceea101783e5d1d1e28357a3d2d830989f4288619c31e",
+    "attested_edges": [
+      {
+        "protocol_version": 1,
+        "source_expert_id": "ThalamusRouter",
+        "target_expert_id": "FiscalCortexEU",
+        "domain_signature": "fiscal-eu",
+        "successful_handoffs": 2,
+        "failed_handoffs": 0,
+        "verified_gain_ppm": 431029,
+        "latency_micros": 1444968,
+        "compute_cost": 32,
+        "last_expert_version": "3ad09f0452757281c5198e86a73797bda4a0eb1f1fb3bf4947cfa61e2ae5641f",
+        "trust_ppm": 1000000
+      },
+      {
+        "protocol_version": 1,
+        "source_expert_id": "FiscalCortexEU",
+        "target_expert_id": "CodeCortexSwypRFT",
+        "domain_signature": "code",
+        "successful_handoffs": 2,
+        "failed_handoffs": 0,
+        "verified_gain_ppm": 593224,
+        "latency_micros": 1839343,
+        "compute_cost": 19,
+        "last_expert_version": "0e7d534ea48c6d2a83158ac4bf13194cb858d1c51a61e6fb06317867f4090b7a",
+        "trust_ppm": 1000000
+      },
+      {
+        "protocol_version": 1,
+        "source_expert_id": "CodeCortexSwypRFT",
+        "target_expert_id": "RoCortex",
+        "domain_signature": "ro",
+        "successful_handoffs": 2,
+        "failed_handoffs": 0,
+        "verified_gain_ppm": 423581,
+        "latency_micros": 1425838,
+        "compute_cost": 32,
+        "last_expert_version": "b951950b6d61521637db9aa3d67d1bb27ad23df0ad91f211a3890a170d1f789e",
+        "trust_ppm": 1000000
+      }
+    ],
+    "experience_capsule": {
+      "protocol_version": 1,
+      "capsule_id": "cap-wan-3country-learned-connectome-3",
+      "source_cell_id": "ThalamusRouter",
+      "source_expert_id": "RoCortex",
+      "ancestry_hash": "cc826580f0745d2a793334e8bc96dc2a3e8999923d46750a8a3501c581e4309d",
+      "domain": "ro",
+      "observation_schema": "myriad-collaboration-v1",
+      "world_event_hash": "8e73d80cbf17e98368b1ebd17c45d83aa17430fd34e7297a7eeedef079ddd96c",
+      "abstract_state": "Second cross-border VAT verification using learned international Connectome synapses.",
+      "action_or_hypothesis": "[FiscalCortexEU (fiscal-eu @ wan-de-frankfurt-eu-central-1)]:\nto the taxable person who supplies the services to the other party.\n\n(2)\n\nThe VAT Directive\n\n---\n\n[CodeCortexSwypRFT (code @ wan-se-stockholm-eu-north-1)]:\nreturn (net + vat) == gross\n}\n\nfn invoice_total_ok(net: i\n\n---\n\n[RoCortex (ro @ wan-ro-romania-workstation)]:\nfiscală este documentul care atestă că o tranzacție comercială a avut loc între două părți.\n\n(3)",
+      "result": "verified 3-hop collaboration across RoCortex",
+      "reward_ppm": 393681,
+      "verifier_type": "myriad-collab-verifier-v1",
+      "verifier_evidence_hash": "a6034985485e8b2e040ceea101783e5d1d1e28357a3d2d830989f4288619c31e",
+      "privacy_class": "CURATED",
+      "provenance_refs": [
+        "peer:FiscalCortexEU@wan-de-frankfurt-eu-central-1",
+        "peer:CodeCortexSwypRFT@wan-se-stockholm-eu-north-1",
+        "peer:RoCortex@wan-ro-romania-workstation"
+      ],
+      "replay_recipe": "pce-supervised-v1",
+      "parameter_delta_hash": "",
+      "created_unix_ms": 1797179056243,
+      "signer_key_id": "verifier:myriad-mesh-v1",
+      "signature": "H0Ti+yC2uUi6xhuzyu7lCIqfHzF8ZG+t79zrTavby1le04PA0+p3X3+yOPsMrw76epM3Bm15YEzMVQ1mPmxOBw"
+    },
+    "capsule_sha256": "eebd1c0e07c0d00df336c58607d9a704d773bfde4fec4915519808973c6703aa",
+    "total_elapsed_micros": 4161689
+  },
+  "learned_international_connectome_edges": [
+    {
+      "protocol_version": 1,
+      "source_expert_id": "CodeCortexSwypRFT",
+      "target_expert_id": "FiscalCortexEU",
+      "domain_signature": "fiscal-eu",
+      "successful_handoffs": 1,
+      "failed_handoffs": 0,
+      "verified_gain_ppm": 696263,
+      "latency_micros": 3293885,
+      "compute_cost": 36,
+      "last_expert_version": "3ad09f0452757281c5198e86a73797bda4a0eb1f1fb3bf4947cfa61e2ae5641f",
+      "trust_ppm": 1000000
+    },
+    {
+      "protocol_version": 1,
+      "source_expert_id": "CodeCortexSwypRFT",
+      "target_expert_id": "RoCortex",
+      "domain_signature": "ro",
+      "successful_handoffs": 2,
+      "failed_handoffs": 0,
+      "verified_gain_ppm": 423581,
+      "latency_micros": 1425838,
+      "compute_cost": 32,
+      "last_expert_version": "b951950b6d61521637db9aa3d67d1bb27ad23df0ad91f211a3890a170d1f789e",
+      "trust_ppm": 1000000
+    },
+    {
+      "protocol_version": 1,
+      "source_expert_id": "DeviceCortex",
+      "target_expert_id": "CodeCortexSwypRFT",
+      "domain_signature": "code",
+      "successful_handoffs": 1,
+      "failed_handoffs": 0,
+      "verified_gain_ppm": 611132,
+      "latency_micros": 2572479,
+      "compute_cost": 36,
+      "last_expert_version": "0e7d534ea48c6d2a83158ac4bf13194cb858d1c51a61e6fb06317867f4090b7a",
+      "trust_ppm": 1000000
+    },
+    {
+      "protocol_version": 1,
+      "source_expert_id": "FiscalCortexEU",
+      "target_expert_id": "CodeCortexSwypRFT",
+      "domain_signature": "code",
+      "successful_handoffs": 2,
+      "failed_handoffs": 0,
+      "verified_gain_ppm": 593224,
+      "latency_micros": 1839343,
+      "compute_cost": 19,
+      "last_expert_version": "0e7d534ea48c6d2a83158ac4bf13194cb858d1c51a61e6fb06317867f4090b7a",
+      "trust_ppm": 1000000
+    },
+    {
+      "protocol_version": 1,
+      "source_expert_id": "ThalamusRouter",
+      "target_expert_id": "DeviceCortex",
+      "domain_signature": "devicecortex",
+      "successful_handoffs": 1,
+      "failed_handoffs": 0,
+      "verified_gain_ppm": 307219,
+      "latency_micros": 860316,
+      "compute_cost": 36,
+      "last_expert_version": "041d8a4b35892e382ace67a1a295e590fdebab63343bea5e2fc419c6cf5e07a7",
+      "trust_ppm": 1000000
+    },
+    {
+      "protocol_version": 1,
+      "source_expert_id": "ThalamusRouter",
+      "target_expert_id": "FiscalCortexEU",
+      "domain_signature": "fiscal-eu",
+      "successful_handoffs": 2,
+      "failed_handoffs": 0,
+      "verified_gain_ppm": 431029,
+      "latency_micros": 1444968,
+      "compute_cost": 32,
+      "last_expert_version": "3ad09f0452757281c5198e86a73797bda4a0eb1f1fb3bf4947cfa61e2ae5641f",
+      "trust_ppm": 1000000
+    }
+  ],
+  "aws_teardown_verification": {
+    "eu-north-1": {
+      "terminated_instance_id": "i-0f04e9f199b784610",
+      "deleted_sg_id": "sg-06a08a27107f9d410",
+      "deleted_key_name": "ilaria-wan-key-20261213162232",
+      "remaining_active_or_stopped_instances": 0,
+      "remaining_ebs_volumes": 0
+    },
+    "eu-central-1": {
+      "terminated_instance_id": "i-019d332fc6131578e",
+      "deleted_sg_id": "sg-066bb6b15a132a1b4",
+      "deleted_key_name": "ilaria-wan-key-20261213162232",
+      "remaining_active_or_stopped_instances": 0,
+      "remaining_ebs_volumes": 0
+    }
+  },
+  "total_wall_clock_s": 129.52
+}

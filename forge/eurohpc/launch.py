@@ -28,9 +28,7 @@ receipt, a production shard-layout dataset manifest that
 freeze file that are exactly the ones it binds, only sources the config's export
 policy admits (optional ``data_policy`` = ``{export_tiers, owner_decision}``,
 ``dataset_manifest.resolve_export_policy``: absent means rights tiers A/B; a tier
-beyond A/B needs a recorded owner decision that authorizes it for MN5 and scopes
-it to source patterns, e.g. Genesis-1B: A,B,C under
-``genesis_owner_decisions_20261007.json#D5``, tier C = ``nemotron_cc_math_*``),
+beyond A/B needs an explicit site-scoped dataset policy authorization),
 a bound train exposure ledger, a token target of exactly one
 pass of the packed shards (it must reach through the main and anneal phases and
 must not exceed one pass + one step: the exposure ledger counts one pass),
@@ -1049,9 +1047,11 @@ def render_qualify(config: dict) -> str:
                  " reference -> receipt.")
     lines += _environment(config)
     lines += [f"QDIR={_q(qdir)}", "mkdir -p \"$QDIR\"",
-              "rm -rf \"$QDIR/smoke\" \"$QDIR/resume\" \"$QDIR/resume-ref\" \"$QDIR/ref-unsplit\" \"$QDIR/ref-1gpu\"",
+              "rm -rf \"$QDIR/preflight\" \"$QDIR/smoke\" \"$QDIR/resume\" \"$QDIR/resume-ref\" \"$QDIR/ref-unsplit\" \"$QDIR/ref-1gpu\"",
+              "rm -f \"$QDIR/mn5-preflight.json\" \"$QDIR/allreduce.json\" \"$QDIR/resume-paused.state.json\" \"$QDIR/mn5-qualification.json\"",
               # The report parses these logs: never let a previous ladder's lines stand in for this one's.
               "rm -f \"$LOG_DIR\"/qualification-*.log \"$LOG_DIR\"/qualification-*.log.1",
+              "LADDER_STARTED_UTC=$(date -u +%Y-%m-%dT%H:%M:%SZ)",
               "# Q0: per-node hardware/software receipt (inside the container) and merge.",
               f"srun --ntasks={nodes} --ntasks-per-node=1 \"${{CONTAINER[@]}}\" python -m eurohpc.preflight node --out-dir \"$QDIR/preflight\" "
               f"--expect-gpus {gpn} --expect-name {_q(config['software']['gpu_name'])} "
@@ -1100,7 +1100,7 @@ def render_qualify(config: dict) -> str:
               "--checkpoint-on-signal --auto-resume --out \"$QDIR/resume\" > >(blog qualification-resume.log) 2>&1 || true",
               "# Receipt: PASS only if every rung passed.",
               "\"${CONTAINER[@]}\" python -m eurohpc.qualify report --dir \"$QDIR\" --config \"$CONFIG\" "
-              "--out \"$QDIR/mn5-qualification.json\"", ""]
+              "--started-utc \"$LADDER_STARTED_UTC\" --out \"$QDIR/mn5-qualification.json\"", ""]
     return "\n".join(lines)
 
 

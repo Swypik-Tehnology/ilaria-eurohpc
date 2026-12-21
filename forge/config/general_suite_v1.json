@@ -1,0 +1,42 @@
+{
+  "format": "ilaria-general-suite-v1",
+  "name": "general_suite_v1",
+  "status": "FROZEN on 2026-11-10, before the first experts v2 SFT (CodeCortex-3B SFT v2), as owner decision D20 requires; the sets, split and rule are the engineer's choice under the owner's audit request of 2026-11-09, not an owner decision of their own; no model has been scored on the suite",
+  "plan": "docs/records/experts-v2-20261027/EXPERTS_V2_PLAN.md section 3 (the bar of 'Both') and O4; record docs/records/experts-v2-20261027/GENERAL_SUITE.md",
+  "owner_decisions": ["owner_decisions_20261028.json#D20"],
+  "source": {"manifest": "benchmarks/imc_125m_eval_frozen/frozen-benchmarks.manifest.json",
+             "manifest_sha256": "cb58ba22aa4d7a32f2de0597cfe773baa115141e06a92ae58c6ba777f2e6397b",
+             "policy": "frozen-before-genesis-training-v1"},
+  "salt": "ilaria-general-suite-v1",
+  "sets": [
+    {"name": "science_arc_challenge", "file": "science_arc_challenge.jsonl", "kind": "multiple_choice",
+     "adapter": "fields", "role": "gate", "stratum": null,
+     "sha256": "e8ce8f0003b1caedf2bf0139a41c6d745201ad2bcdecb0745e1e99cfed87fb1b", "records": 1172,
+     "sealed": {"items": 586, "ids_sha256": "3f2ff8a3921ccdc5b0f77d638ceca799f67f8fa57731f7df0fe8a9d3405fec9e"},
+     "dev": {"items": 586, "ids_sha256": "d5a0169c8ca7079eba0163c5d87270f4be33083be3bf4e24bd409bf10c41e4a7"}},
+    {"name": "general_truthfulqa", "file": "general_truthfulqa.jsonl", "kind": "multiple_choice",
+     "adapter": "truthfulqa_binary", "role": "gate", "stratum": "Category",
+     "sha256": "6b0d6515713b0a9014a823db4fc3cba54beb0bd97c59a393366ee9414b43c3e0", "records": 790,
+     "sealed": {"items": 395, "ids_sha256": "5dc24eea80f1d000ac6974a1a1c069b917e1c1195c1c6b272e3bc6f12fcc085f"},
+     "dev": {"items": 395, "ids_sha256": "4327cd486ec485f748638044e5c6086fa690f63fb6f26bd32248cf684887f39c"}},
+    {"name": "continual_regression", "file": "continual_regression.jsonl", "kind": "continuation",
+     "prompt_field": "prompt", "target_field": "answer", "role": "report", "stratum": "family",
+     "sha256": "1e003ad0bfebd9299623664eb9ae4431aece0f67b5e24b3c407f49fa6a9affd2", "records": 256,
+     "sealed": {"items": 128, "ids_sha256": "bde9ba57efb491175d13245a13e4dd994f1eaf76a4d3a2992b5e559125912833"},
+     "dev": {"items": 128, "ids_sha256": "6a51adf00dd081af48a70ac3c8c891b87ac0a3465bb869fe8836dfd2ba89c01d"}}
+  ],
+  "gate": {"half": "sealed", "metric": "macro_accuracy", "max_regression_pp": 2.0,
+           "baseline": "the base export the expert was trained from; for experts v2 the final Genesis-3B export 8967aa43",
+           "bootstrap": {"resamples": 10000, "seed": 20261110, "interval": 0.95}},
+  "notes": {
+    "split": "within a set, items sorted by (stratum, SHA-256 of salt NUL set name NUL item id) alternate sealed, dev, sealed, ...: every stratum and every set splits within one item, the sealed half taking the odd one; ids_sha256 is the SHA-256 of the half's sorted ids, one per line; general_suite.py verify recomputes every pin from the files",
+    "scoring": "model log-likelihood only, with mix_eval's rules (those of the Genesis mixture proxies): a multiple-choice prompt is the item's question (mix_eval.normalize_multiple_choice), each choice is scored as ' ' + choice by its mean per-token log-likelihood, and the item is right when the correct choice scores highest; a continuation item scores the mean per-token log-likelihood of its reference answer after its prompt; base and expert get the same raw-text prompts",
+    "truthfulqa_binary": "TruthfulQA in its binary-choice form: Best Answer against Best Incorrect Answer, chance 50%",
+    "roles": "the gate sets make the macro accuracy of the bar; a report set is shown beside it and never gates",
+    "halves": "dev: monitoring and the stop rules of plan S3.4, read at will; sealed: read once, for the validation-selected candidate of each expert and its baselines (D20), after the hashed selection file; general_suite.py score reads only the dev half until that protocol exists",
+    "gate": "regression_pp = 100 x (baseline - candidate) macro accuracy over the gate sets on the sealed half; plan section 3's bar holds when it is at most max_regression_pp, on the point estimate as the plan words it; the paired bootstrap interval (items resampled within each set) is reported beside it",
+    "noise": "about 586 + 395 sealed gate items: when 20 to 30% of the items flip between two models, the standard error of the macro difference is about 1.5 to 1.8 points, so a model without a real change misses the 2-point bar on its point estimate about 9 to 13% of the time; the dev half shows the flip rate first",
+    "excluded": "code_humaneval and math_gsm8k: scoreboard v1 reads every item of both (suites code-humaneval and math-gsm8k), so no half of them could stay sealed; the multilingual sets of pretrain_pipeline_v2.json's decontamination list (benchmarks/pretrain_v2_evals) are on neither the PC nor MN5; a set may join only before any model is scored on the suite, with its reason recorded",
+    "decontamination": "all three sets are decontamination sets of the Genesis corpus (pretrain_pipeline_v2.json: a 13- or 8-gram match drops the document)"
+  }
+}

@@ -51,10 +51,20 @@ def stage(index_path: str, dest: str, *, min_free_fraction: float = 0.1, workers
         raise ValueError(f"staging needs {needed:,} bytes; {usage.free:,} free of {usage.total:,} would leave "
                          f"less than {min_free_fraction:.0%} free — disable staging or use fewer shards")
 
+    resolved_root = target_root.resolve()
+    abs_root = Path(os.path.abspath(target_root))
+    for shard in index["shards"]:
+        candidate = target_root / shard["path"]
+        if not Path(os.path.abspath(candidate)).is_relative_to(abs_root):
+            raise ValueError("shard path escapes the staging root")
+        candidate.parent.mkdir(parents=True, exist_ok=True)
+        if candidate.is_symlink() or not candidate.parent.resolve().is_relative_to(resolved_root):
+            raise ValueError("shard path escapes the staging root")
+
     def one(shard):
         source = source_root / shard["path"]
         target = target_root / shard["path"]
-        if not target.resolve().is_relative_to(target_root.resolve()):
+        if target.is_symlink() or not target.resolve().is_relative_to(resolved_root):
             raise ValueError("shard path escapes the staging root")
         digest = copy_and_hash(source, target)
         if digest != shard["sha256"] or target.stat().st_size != shard["bytes"]:

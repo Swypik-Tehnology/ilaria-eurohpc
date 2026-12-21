@@ -177,11 +177,31 @@ def _bench_collective(op: str, sizes_mb, *, iters: int, warmup: int, world: int,
     return correct, results
 
 
+def _fallback_slurm_distributed_env() -> tuple[int, int, int]:
+    try:
+        world = int(os.environ["SLURM_NTASKS"])
+        rank = int(os.environ["SLURM_PROCID"])
+        local_rank = int(os.environ.get("SLURM_LOCALID", "0"))
+    except (KeyError, ValueError) as exc:
+        raise RuntimeError("Slurm distributed mode requires integer SLURM_NTASKS and SLURM_PROCID") from exc
+    return world, rank, local_rank
+
+
+def _fallback_distributed_env() -> tuple[int, int, int]:
+    world = int(os.environ.get("WORLD_SIZE", "1"))
+    rank = int(os.environ.get("RANK", "0"))
+    local_rank = int(os.environ.get("LOCAL_RANK", "0"))
+    return world, rank, local_rank
+
+
 def allreduce(out: str, *, sizes_mb=(1, 8, 64, 256, 1024), iters: int = 20, warmup: int = 5,
               dist_env: str = "slurm", collectives: tuple[str, ...] = ("all_reduce",)) -> dict | None:
     import torch
     import torch.distributed as dist
-    from train_ilaria import distributed_env, slurm_distributed_env
+    try:
+        from train_ilaria import distributed_env, slurm_distributed_env
+    except ImportError:
+        distributed_env, slurm_distributed_env = _fallback_distributed_env, _fallback_slurm_distributed_env
 
     ops = tuple(dict.fromkeys(collectives))
     if "all_reduce" not in ops:
@@ -214,7 +234,8 @@ def allreduce(out: str, *, sizes_mb=(1, 8, 64, 256, 1024), iters: int = 20, warm
         return None
     nodes = int(os.environ.get("SLURM_NNODES", os.environ.get("SLURM_JOB_NUM_NODES", "1")))
     ar = per_op["all_reduce"]
-    record = {"format": ALLREDUCE_FORMAT, "created_utc": _now(), "backend": backend, "world_size": world,
+    record = {"format": ALLREDUCE_FORMAT, "created_utc": _now(),
+              "slurm_job_id": os.environ.get("SLURM_JOB_ID"), "backend": backend, "world_size": world,
               "nodes": nodes, "correct": all(v["correct"] for v in per_op.values()),
               "results": ar["results"], "max_busbw_gbps": ar["max_busbw_gbps"]}
     if len(per_op) > 1:
@@ -385,7 +406,36 @@ def code_sha256(code_dir: Path) -> dict:
     return {name: (_sha256(code_dir / name) if (code_dir / name).is_file() else None) for name in REQUIRED_CODE}
 
 
-def report(qdir: str, config_path: str, out: str) -> dict:
+MAX_RUNG_ARTIFACT_AGE_SECONDS = 86400
+
+
+def _check_artifact_freshness(artifact: dict | None, *, started_utc: str | None,
+                              slurm_job_id: str | None, now_utc: str) -> list[str]:
+    if not artifact:
+        return ["missing"]
+    issues: list[str] = []
+    created = artifact.get("created_utc")
+    if started_utc is not None:
+        if not isinstance(created, str) or not created:
+            issues.append("missing_created_utc")
+        elif created < started_utc:
+            issues.append(f"stale_before_ladder_start:{created}<{started_utc}")
+    elif isinstance(created, str) and created:
+        try:
+            t_art = datetime.strptime(created, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
+            t_now = datetime.strptime(now_utc, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
+            if (t_now - t_art).total_seconds() > MAX_RUNG_ARTIFACT_AGE_SECONDS:
+                issues.append(f"stale_artifact_older_than_24h:{created}")
+        except ValueError:
+            issues.append(f"invalid_created_utc:{created!r}")
+    art_job = artifact.get("slurm_job_id")
+    if slurm_job_id:
+        if art_job != slurm_job_id:
+            issues.append(f"slurm_job_id_mismatch:{art_job!r}!={slurm_job_id!r}")
+    return issues
+
+
+def report(qdir: str, config_path: str, out: str, *, started_utc: str | None = None) -> dict:
     from eurohpc.contract import loads
     from eurohpc.launch import qualified_training_shape, qualify_accum
 
@@ -393,10 +443,15 @@ def report(qdir: str, config_path: str, out: str) -> dict:
     config = loads(Path(config_path).read_bytes())
     s, sw, p = config["scheduler"], config["software"], config["paths"]
     log_dir = Path(p["log_dir"])
+    now_utc = _now()
+    cur_job_id = os.environ.get("SLURM_JOB_ID")
     rungs, failures = {}, []
     preflight = _read(q / "mn5-preflight.json")
-    rungs["preflight"] = {"passed": bool(preflight and preflight.get("ready")),
-                          "blockers": (preflight or {}).get("blockers", ["missing"]),
+    pf_fresh_issues = _check_artifact_freshness(preflight, started_utc=started_utc,
+                                                slurm_job_id=cur_job_id, now_utc=now_utc)
+    pf_blockers = list((preflight or {}).get("blockers", ["missing"])) + [i for i in pf_fresh_issues if i != "missing"]
+    rungs["preflight"] = {"passed": bool(preflight and preflight.get("ready") and not pf_fresh_issues),
+                          "blockers": pf_blockers,
                           "internet_reachable": (preflight or {}).get("internet_reachable")}
     smoke_state = _read(q / "smoke" / "run.state.json")
     log = log_dir / "qualification-smoke.log"
@@ -405,23 +460,33 @@ def report(qdir: str, config_path: str, out: str) -> dict:
                       **(throughput or {"tokens_per_second_per_gpu": None, "mfu": None})}
     rungs["parity"] = check_parity(log_dir)
     ar = _read(q / "allreduce.json")
-    rungs["allreduce"] = {"passed": bool(ar and ar.get("correct") and ar.get("nodes", 0) >= 2
-                                         and ar.get("world_size") == ar.get("nodes", 0) * s["gpus_per_node"]),
+    ar_fresh_issues = _check_artifact_freshness(ar, started_utc=started_utc,
+                                                slurm_job_id=cur_job_id, now_utc=now_utc)
+    ar_ok = bool(ar and not ar_fresh_issues and ar.get("correct") and ar.get("nodes", 0) >= 2
+                 and ar.get("world_size") == ar.get("nodes", 0) * s["gpus_per_node"])
+    rungs["allreduce"] = {"passed": ar_ok,
                           "max_busbw_gbps": (ar or {}).get("max_busbw_gbps"),
-                          "nodes": (ar or {}).get("nodes"), "world_size": (ar or {}).get("world_size")}
+                          "nodes": (ar or {}).get("nodes"), "world_size": (ar or {}).get("world_size"),
+                          **({"failures": ar_fresh_issues} if ar_fresh_issues else {})}
+    if not cur_job_id and preflight and ar:
+        pf_j, ar_j = preflight.get("slurm_job_id"), ar.get("slurm_job_id")
+        if pf_j and ar_j and pf_j != ar_j:
+            rungs["preflight"]["passed"] = False
+            rungs["allreduce"]["passed"] = False
     rungs["resume"] = check_resume(q, log_dir)
     for name, rung in rungs.items():
         if not rung["passed"]:
             failures.append(name)
     code = code_sha256(Path(p["code_dir"]))
     image = Path(sw["image"])
-    record = {"format": QUALIFICATION_FORMAT, "created_utc": _now(),
+    record = {"format": QUALIFICATION_FORMAT, "created_utc": now_utc,
+              "started_utc": started_utc,
               "status": "PASS" if not failures else "FAIL", "failed_rungs": failures,
               "nodes": (ar or {}).get("nodes"), "gpus_per_node": s["gpus_per_node"],
               "image_sha256": _sha256(image) if image.is_file() else None,
               "trainer_sha256": code.get("train_ilaria.py"), "code_sha256": code,
               "training": qualified_training_shape(config, accum=qualify_accum(config)),
-              "slurm_job_id": os.environ.get("SLURM_JOB_ID"),
+              "slurm_job_id": cur_job_id,
               "smoke": rungs["smoke"], "parity": rungs["parity"], "allreduce": rungs["allreduce"],
               "resume": rungs["resume"], "preflight": rungs["preflight"], "promotable": False,
               "allocation_authorized": False}
@@ -452,6 +517,7 @@ def main(argv=None) -> int:
     rp.add_argument("--dir", required=True)
     rp.add_argument("--config", required=True)
     rp.add_argument("--out", required=True)
+    rp.add_argument("--started-utc", default=None, help="ISO-8601 UTC timestamp recorded before rung Q0")
     args = parser.parse_args(argv)
     if args.command == "synth":
         print(json.dumps(synth(args.out, shards=args.shards, tokens_per_shard=args.tokens_per_shard,
@@ -466,7 +532,7 @@ def main(argv=None) -> int:
         if result is not None:
             print(json.dumps(result))
         return 0
-    record = report(args.dir, args.config, args.out)
+    record = report(args.dir, args.config, args.out, started_utc=args.started_utc)
     print(json.dumps(record, indent=2, sort_keys=True))
     return 0 if record["status"] == "PASS" else 2
 
