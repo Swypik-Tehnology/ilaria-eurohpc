@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ilaria-eurohpc"
+version = "2026.12.21"
+description = "EuroHPC multi-node Slurm recipes, 9-language PII/toxicity filters, evaluation gates, TritPack20 codec, and reconciled Final Reports for Ilaria MicroCortex (IMC)"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.11"
+authors = [
+  { name = "Swypik-Tehnology (THERAPIUM GROUP S.R.L.)" }
+]
+dependencies = [
+  "numpy>=1.26.4,<3.0",
+  "torch>=2.5.1,<3.0"
+]
+
+[project.optional-dependencies]
+test = [
+  "pytest>=8.2.0,<10.0"
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["forge*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"

@@ -1,0 +1,66 @@
+{
+ "format": "ilaria-chat-eval-v1",
+ "model": "$MELUXINA_PROJECT_HOME/imc/runs/mlx-btx-8x1b-8k-chat-s7-v2/imc.pt",
+ "decoding": {},
+ "max_new": 160,
+ "device": "cuda",
+ "minutes": 13.3,
+ "scores": {
+  "ALL": {
+   "task": 0.812,
+   "language": 0.912,
+   "ended": 1.0,
+   "no_loop": 1.0,
+   "pass": 0.724,
+   "n": 170
+  },
+  "arith": {
+   "task": 0.425,
+   "language": 1.0,
+   "ended": 1.0,
+   "no_loop": 1.0,
+   "pass": 0.425,
+   "n": 40
+  },
+  "capital": {
+   "task": 0.95,
+   "language": 1.0,
+   "ended": 1.0,
+   "no_loop": 1.0,
+   "pass": 0.95,
+   "n": 40
+  },
+  "count": {
+   "task": 1.0,
+   "language": 1.0,
+   "ended": 1.0,
+   "no_loop": 1.0,
+   "pass": 1.0,
+   "n": 30
+  },
+  "grammar": {
+   "task": 0.7,
+   "language": 1.0,
+   "ended": 1.0,
+   "no_loop": 1.0,
+   "pass": 0.7,
+   "n": 10
+  },
+  "mult": {
+   "task": 0.95,
+   "language": 1.0,
+   "ended": 1.0,
+   "no_loop": 1.0,
+   "pass": 0.95,
+   "n": 20
+  },
+  "percent": {
+   "task": 0.9,
+   "language": 0.5,
+   "ended": 1.0,
+   "no_loop": 1.0,
+   "pass": 0.4,
+   "n": 30
+  }
+ }
+}

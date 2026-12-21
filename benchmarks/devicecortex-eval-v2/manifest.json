@@ -15,16 +15,16 @@
   "seed": 42018,
   "tracks": {
     "device-can-dbc-v1": {
-      "bytes": 40304,
+      "bytes": 40296,
       "filename": "device-can-dbc-v1.jsonl",
       "records": 80,
-      "sha256": "acc8ffc18b9561d04178d6235a86e3fc318813f0d1dda0cbe61613e6c02b5be5"
+      "sha256": "51dd3b4401ffebd2eee9538c31429c935b09cc294c232d8186aa0b32c3accd77"
     },
     "device-obd-v1": {
-      "bytes": 48520,
+      "bytes": 48505,
       "filename": "device-obd-v1.jsonl",
       "records": 100,
-      "sha256": "61e4a947d42201a776a7bc09a90ec2051ac42d0202d0b85091e405ea22242936"
+      "sha256": "0ef1bf71da3a0bc0d0efb7e440f835deffeaa864504e35284d3c3f098ca06029"
     },
     "device-os-v2": {
       "bytes": 70940,

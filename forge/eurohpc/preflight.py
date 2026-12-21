@@ -63,8 +63,8 @@ def node_receipt(*, paths: list[str], expect_gpus: int, expect_name: str, min_vr
             blockers.append(f"filesystem_unreadable:{fs['path']}")
     memories = [d["total_memory_bytes"] for d in gpu.get("devices", []) if isinstance(d.get("total_memory_bytes"), int)]
     return {
-        "format": PREFLIGHT_FORMAT, "created_utc": _now(), "ready": not blockers,
-        "blockers": blockers, "warnings": warnings,
+        "format": PREFLIGHT_FORMAT, "created_utc": _now(), "slurm_job_id": os.environ.get("SLURM_JOB_ID"),
+        "ready": not blockers, "blockers": blockers, "warnings": warnings,
         "expected": {"gpus": expect_gpus, "name": expect_name, "min_vram_gib": min_vram_gib,
                      "min_compute_major": min_compute_major},
         "gpu": gpu, "platform": platform,
@@ -103,7 +103,15 @@ def merge_receipts(receipts: list[dict], *, expected_nodes: int | None = None) -
     vram = [r["suggested_config"]["min_vram_gib"] for r in receipts
             if r["suggested_config"].get("min_vram_gib") is not None]
     merged_suggested["min_vram_gib"] = min(vram) if vram else None
-    return {"format": MERGED_FORMAT, "created_utc": _now(), "ready": not blockers, "blockers": blockers,
+    job_ids = {r.get("slurm_job_id") for r in receipts if r.get("slurm_job_id") is not None}
+    if len(job_ids) > 1:
+        blockers.append("inconsistent_across_nodes:slurm_job_id")
+    cur_job = os.environ.get("SLURM_JOB_ID")
+    if cur_job and job_ids and job_ids != {cur_job}:
+        blockers.append(f"slurm_job_id_mismatch:{sorted(job_ids)}!={cur_job}")
+    return {"format": MERGED_FORMAT, "created_utc": _now(),
+            "slurm_job_id": cur_job or (next(iter(job_ids)) if len(job_ids) == 1 else None),
+            "ready": not blockers, "blockers": blockers,
             "nodes": sorted(nodes), "node_count": len(receipts),
             "warnings": sorted({w for r in receipts for w in r["warnings"]}),
             "internet_reachable": any(r["platform"]["internet"].get("reachable") for r in receipts),

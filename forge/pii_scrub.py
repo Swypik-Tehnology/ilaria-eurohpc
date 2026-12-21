@@ -30,13 +30,13 @@ import re
 from collections import Counter
 from typing import Callable, Iterator
 
-try:
-    from .prepare_corpus import _EMAIL, _IBAN
-except ImportError:  # direct script execution
-    from prepare_corpus import _EMAIL, _IBAN
-
-_CNP = re.compile(r"(?<!\d)[1-9]\d{12}(?!\d)")
-_CARD = re.compile(r"(?<![\d-])(?:\d[ -]?){12,18}\d(?![\d-])")
+_EMAIL = re.compile(r"\b[\w.+-]+@[\w-]+(?:\.[\w-]+)+\b")
+_IBAN = re.compile(
+    r"(?:(?<![A-Za-z0-9])[A-Za-z]{2}|(?<=[a-z])[A-Z]{2})\d{2}"
+    r"(?:[ -]?[A-Za-z0-9]{4}){2,7}(?:[ -]?[A-Za-z0-9]{1,4})?(?![A-Za-z0-9])"
+)
+_CNP = re.compile(r"(?<!\d)(?<!\.\d)[1-9](?:[ .-]?\d){12}(?!\d|\.\d)")
+_CARD = re.compile(r"(?<![\d-])(?<!\.\d)(?:\d[ .-]?){12,18}\d(?![\d-]|\.\d)")
 _OCTET = r"(?:25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)"
 _SMALL_QUAD = r"(?:\d\d?\.){3}\d\d?(?!\d)"
 # Neither a part of a longer dotted number, nor an enzyme (EC 3.4.21.4), nor a version (Version("1.0.0.0")). Four numbers
@@ -61,6 +61,7 @@ _CNP_COUNTIES = {f"{n:02d}" for n in range(1, 49)} | {"51", "52", "70"}
 
 
 def valid_cnp(value: str) -> bool:
+    value = re.sub(r"[ .-]", "", value)
     if len(value) != 13 or not value.isdigit() or value[0] == "0":
         return False
     year = _CNP_CENTURY[value[0]] + int(value[1:3])
@@ -87,13 +88,13 @@ def luhn_valid(digits: str) -> bool:
 
 
 def valid_card(match: str) -> bool:
-    digits = re.sub(r"[ -]", "", match)
+    digits = re.sub(r"[ .-]", "", match)
     return 13 <= len(digits) <= 19 and digits[0] in "23456" and luhn_valid(digits)
 
 
 def valid_iban(match: str) -> bool:
-    compact = match.replace(" ", "")
-    if not 15 <= len(compact) <= 34:
+    compact = re.sub(r"[ -]", "", match).upper()
+    if not (15 <= len(compact) <= 34 and compact[:2].isalpha() and compact[2:4].isdigit()):
         return False
     rearranged = compact[4:] + compact[:4]
     try:
@@ -111,7 +112,10 @@ def valid_pl_account(match: str) -> bool:
 
 
 def valid_ipv6(match: str) -> bool:
-    if sum(1 for group in match.split(":") if group) < 3:
+    groups = [group for group in match.split(":") if group]
+    if len(groups) < 2:
+        return False
+    if len(groups) == 2 and not (len(groups[0]) == 4 or any(c in "abcdefABCDEF" for g in groups for c in g)):
         return False
     try:
         ipaddress.IPv6Address(match)
@@ -147,9 +151,12 @@ _PHONE_FORMS = (
     r"0[1-9]\d{7,9}",
     # an area code in brackets without a 0: (11) 95555-0123, (22) 555 01 23
     rf"\([1-9]\d\) ?(?:9 ?)?(?:\d{{4}}{_SEP}\d{{4}}|\d{{3}}{_SEP}\d\d{_SEP}\d\d)",
-    # Poland and Spain, not as a part of a row of numbers: 22 555 01 23, 910 55 01 23, 601-555-012
+    # Poland, Spain, Portugal and Italian mobiles, not as a part of a row of numbers or decimal amount:
+    # 22 555 01 23, 21 123 4567, 910 55 01 23, 612 345 678, 601-555-012, 612345678, 347 123 4567, 3471234567
     r"(?<!\d[ /-])(?:[1-9]\d (?:\d{3} \d\d \d\d|\d{3}-\d\d-\d\d)"
-    r"|[6-9]\d\d(?: \d\d \d\d \d\d|\.\d\d\.\d\d\.\d\d|-\d\d-\d\d-\d\d|-\d{3}-\d{3}))(?![ /-]\d)",
+    r"|2[1-9] \d{3}[ -]\d{4}"
+    r"|[4-9]\d\d(?: \d\d \d\d \d\d|\.\d\d\.\d\d\.\d\d|-\d\d-\d\d-\d\d| \d{3} \d{3}|-\d{3}-\d{3}|\.\d{3}\.\d{3}|\d{6})"
+    r"|3[1-9]\d(?: \d{3} \d{3,4}|-\d{3}-\d{3,4}|\.\d{3}\.\d{3,4}| \d\d \d\d \d{2,3}| \d{6,7}|\d{6,7}))(?![ /-]\d|,\d)",
 )
 # Not inside a word, a decimal, an identifier (DMS-0312345), a path, a DOI, an ISBN or an Italian VAT number, nor a file name.
 _PHONE = re.compile(
@@ -179,7 +186,7 @@ def valid_phone(match: str) -> bool:
         return False
     if match.startswith(("+", "00")):
         return 8 <= len(digits) - 2 * match.startswith("00") - ("(0)" in match) <= 15
-    if not 9 <= len(digits) <= 13 or len(set(digits)) <= 2 or digits in "01234567890123456789":
+    if not 9 <= len(digits) <= 13 or len(set(digits)) <= 2 or digits in "01234567890123456789" or digits.endswith("000000"):
         return False
     if len(groups) == 2 and (len(groups[0]) == len(groups[1]) and groups[1][0] == "0" or re.fullmatch(r"0\d{4}-\d{4}", match)):
         return False  # pages 01234-01245, the ZIP code 02139-4307
@@ -237,10 +244,10 @@ PRECHECKS: dict[str, Callable[[str], bool]] = {
     "email": lambda text: "@" in text,
     "ipv6": _searcher(r":[0-9A-Fa-f]{0,4}:"),
     "ipv4": _searcher(r"\.\d{1,3}\.\d{1,3}\.\d"),
-    "iban": _searcher(r"[A-Z]{2}\d{2}"),
+    "iban": _searcher(r"[A-Za-z]{2}\d{2}"),
     "pl_account": _searcher(r"\d\d(?:[ -]?\d{4}){6}"),
-    "ro_cnp": _searcher(r"\d{13}"),
-    "credit_card": _searcher(r"(?:\d[ -]?){12}\d"),
+    "ro_cnp": _searcher(r"\d(?:[ .-]?\d){12}"),
+    "credit_card": _searcher(r"(?:\d[ .-]?){12}\d"),
     "phone": _searcher(r"\d(?:[ ()./‐‑–-]{0,4}\d){7}"),
     "phone_nanp": _searcher(r"\d{3}[ .-]\d{4}"),
     "phone_labeled": lambda text: _has_six_digits(text) and _has_label(text),

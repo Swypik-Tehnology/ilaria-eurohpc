@@ -4,7 +4,7 @@
   "run_id": "genesis-1b-v3-seed7",
   "kind": "train",
   "scheduler": {
-    "account": "p201673",
+    "account": "UNRESOLVED_ACCOUNT_FROM_myquota",
     "qos": "default",
     "partition": "gpu",
     "nodes": 16,
@@ -21,7 +21,7 @@
     "modules": [
       "env/release/2025.1"
     ],
-    "image": "/project/home/p201673/imc/containers/ilaria-forge-torch2.14.0-cu126-ib.sif",
+    "image": "/project/home/UNRESOLVED_PROJECT/imc/containers/ilaria-forge-torch2.14.0-cu126-ib.sif",
     "image_sha256": "UNRESOLVED_IMAGE_SHA256",
     "gpu_name": "A100",
     "python": "3.12.10",
@@ -29,21 +29,21 @@
     "cuda": "UNRESOLVED_CUDA_FROM_PREFLIGHT",
     "nccl": "UNRESOLVED_NCCL_FROM_PREFLIGHT",
     "binds": [
-      "/project/home/p201673"
+      "/project/home/UNRESOLVED_PROJECT"
     ]
   },
   "paths": {
-    "project_root": "/project/home/p201673/imc",
-    "config": "/project/home/p201673/imc/configs/genesis-1b-v3-seed7.launch.json",
-    "code_dir": "/project/home/p201673/imc/code/ilaria/forge",
-    "run_dir": "/project/home/p201673/imc/runs/genesis-1b-v3-seed7",
-    "log_dir": "/project/home/p201673/imc/logs",
-    "hf_home": "/project/home/p201673/imc/hf-cache",
-    "data_index": "/project/home/p201673/imc/data/imc-genesis-1b-v3/imc-genesis-1b-v3-train.shards.json",
-    "val_index": "/project/home/p201673/imc/data/imc-genesis-1b-v3/imc-genesis-1b-v3-validation.shards.json",
-    "tokenizer": "/project/home/p201673/imc/data/imc-genesis-1b-v3/ilarialex-v3.json",
-    "dataset_manifest": "/project/home/p201673/imc/data/imc-genesis-1b-v3/imc-genesis-1b-v3.dataset-manifest.json",
-    "tokenizer_freeze": "/project/home/p201673/imc/tokenizer/ilarialex-v3.freeze.json",
+    "project_root": "/project/home/UNRESOLVED_PROJECT/imc",
+    "config": "/project/home/UNRESOLVED_PROJECT/imc/configs/genesis-1b-v3-seed7.launch.json",
+    "code_dir": "/project/home/UNRESOLVED_PROJECT/imc/code/ilaria/forge",
+    "run_dir": "/project/home/UNRESOLVED_PROJECT/imc/runs/genesis-1b-v3-seed7",
+    "log_dir": "/project/home/UNRESOLVED_PROJECT/imc/logs",
+    "hf_home": "/project/home/UNRESOLVED_PROJECT/imc/hf-cache",
+    "data_index": "/project/home/UNRESOLVED_PROJECT/imc/data/imc-genesis-1b-v3/imc-genesis-1b-v3-train.shards.json",
+    "val_index": "/project/home/UNRESOLVED_PROJECT/imc/data/imc-genesis-1b-v3/imc-genesis-1b-v3-validation.shards.json",
+    "tokenizer": "/project/home/UNRESOLVED_PROJECT/imc/data/imc-genesis-1b-v3/ilarialex-v3.json",
+    "dataset_manifest": "/project/home/UNRESOLVED_PROJECT/imc/data/imc-genesis-1b-v3/imc-genesis-1b-v3.dataset-manifest.json",
+    "tokenizer_freeze": "/project/home/UNRESOLVED_PROJECT/imc/tokenizer/ilarialex-v3.freeze.json",
     "first_party_root": null
   },
   "code_pins": {
@@ -112,9 +112,9 @@
     "first_party_attestations": {}
   },
   "gates": {
-    "preflight_receipt": "/project/home/p201673/imc/runs/meluxina-qualify/qualification/mn5-preflight.json",
-    "qualification_receipt": "/project/home/p201673/imc/runs/meluxina-qualify/qualification/mn5-qualification.json",
-    "contamination_clearance": "/project/home/p201673/imc/data/imc-genesis-1b-v3/contamination-clearance.json",
+    "preflight_receipt": "/project/home/UNRESOLVED_PROJECT/imc/runs/meluxina-qualify/qualification/mn5-preflight.json",
+    "qualification_receipt": "/project/home/UNRESOLVED_PROJECT/imc/runs/meluxina-qualify/qualification/mn5-qualification.json",
+    "contamination_clearance": "/project/home/UNRESOLVED_PROJECT/imc/data/imc-genesis-1b-v3/contamination-clearance.json",
     "max_evidence_age_seconds": 1209600,
     "min_allreduce_busbw_gbps": 0
   },
@@ -123,8 +123,8 @@
     "reserved_gpu_h": null,
     "per_job_gpu_h": null,
     "per_chain_gpu_h": null,
-    "balance_evidence": "myquota_login01_p201673_2026-11-29T1049Z_3940nh-nov_12500nh-total",
-    "balance_reviewed_utc": "2026-11-29T10:49:27Z"
+    "balance_evidence": "UNRESOLVED_myquota_OR_PORTAL_RECORD",
+    "balance_reviewed_utc": "UNRESOLVED_TIMESTAMP"
   },
   "limits": {
     "max_log_bytes": 67108864

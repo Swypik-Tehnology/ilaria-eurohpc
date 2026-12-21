@@ -61,5 +61,6 @@
     "go_version": "go version go1.26.2 windows/amd64",
     "workers": 8
   },
+  "source_checkpoint_sha256": "3c5d0f0e03a047ddc0af7bcfe9894deb9436317741a68b0ce35d7f90d61017ec",
   "tokenizer_sha256": "527f2d30d673f368a83dfefcdc33c57a07848f4880bc60805a03bcce85941397"
 }

@@ -1,0 +1,155 @@
+{
+  "format": "ilaria-long-context-eval-v1",
+  "model": {
+    "path": "imc.pt",
+    "sha256": "93e0149dece09047785b074615c61af8735a866236c9e28de466fd6d476da7e2",
+    "max_seq_len": 8192,
+    "rope_theta": 500000.0
+  },
+  "val_index": {
+    "path": "imc-s7-ctx8192-3b-v1-validation.shards.json",
+    "sha256": "35b71692a8656ac7a5fc74b8d4fb43dc19479a9b85d411c3f445b639b4b1e634"
+  },
+  "tokenizer_sha256": "527f2d30d673f368a83dfefcdc33c57a07848f4880bc60805a03bcce85941397",
+  "ctx": 8192,
+  "seed": 7,
+  "buckets": {
+    "edges": [
+      0,
+      2048,
+      4096,
+      8192
+    ],
+    "documents": 32,
+    "documents_by_domain": {
+      "": 32
+    },
+    "mean_loss": {
+      "all": {
+        "0-2048": 2.14515,
+        "2048-4096": 1.91244,
+        "4096-8192": 1.87935
+      },
+      "": {
+        "0-2048": 2.14515,
+        "2048-4096": 1.91244,
+        "4096-8192": 1.87935
+      }
+    },
+    "gate": {
+      "rule": "mean loss of 4096-8192 <= mean loss of 0-2048",
+      "passed": true
+    }
+  },
+  "passkey": {
+    "lengths": [
+      2048,
+      4096,
+      8000
+    ],
+    "depths": [
+      0.0,
+      0.25,
+      0.5,
+      0.75,
+      1.0
+    ],
+    "cells": [
+      {
+        "length": 2048,
+        "depth": 0.0,
+        "trials": 4,
+        "correct": 4
+      },
+      {
+        "length": 2048,
+        "depth": 0.25,
+        "trials": 4,
+        "correct": 4
+      },
+      {
+        "length": 2048,
+        "depth": 0.5,
+        "trials": 4,
+        "correct": 4
+      },
+      {
+        "length": 2048,
+        "depth": 0.75,
+        "trials": 4,
+        "correct": 4
+      },
+      {
+        "length": 2048,
+        "depth": 1.0,
+        "trials": 4,
+        "correct": 0
+      },
+      {
+        "length": 4096,
+        "depth": 0.0,
+        "trials": 4,
+        "correct": 4
+      },
+      {
+        "length": 4096,
+        "depth": 0.25,
+        "trials": 4,
+        "correct": 4
+      },
+      {
+        "length": 4096,
+        "depth": 0.5,
+        "trials": 4,
+        "correct": 4
+      },
+      {
+        "length": 4096,
+        "depth": 0.75,
+        "trials": 4,
+        "correct": 2
+      },
+      {
+        "length": 4096,
+        "depth": 1.0,
+        "trials": 4,
+        "correct": 0
+      },
+      {
+        "length": 8000,
+        "depth": 0.0,
+        "trials": 4,
+        "correct": 4
+      },
+      {
+        "length": 8000,
+        "depth": 0.25,
+        "trials": 4,
+        "correct": 1
+      },
+      {
+        "length": 8000,
+        "depth": 0.5,
+        "trials": 4,
+        "correct": 1
+      },
+      {
+        "length": 8000,
+        "depth": 0.75,
+        "trials": 4,
+        "correct": 4
+      },
+      {
+        "length": 8000,
+        "depth": 1.0,
+        "trials": 4,
+        "correct": 0
+      }
+    ],
+    "accuracy_by_length": {
+      "2048": 0.8,
+      "4096": 0.7,
+      "8000": 0.5
+    }
+  }
+}

@@ -26,9 +26,10 @@ import hashlib
 import json
 import os
 import random
+import re
 import sys
 from pathlib import Path
-from typing import Callable
+from typing import TYPE_CHECKING, Callable
 
 import torch
 import torch.nn.functional as F
@@ -38,17 +39,45 @@ if _FORGE not in sys.path:
     sys.path.insert(0, _FORGE)
 
 from data_contract import atomic_write_json, sha256_file  # noqa: E402
-from imc_model import ImcTransformer, load_imc, save_imc  # noqa: E402
-from model_lineage import child_lineage  # noqa: E402
-from pce_sleep import IlariaLexCodec, sleep_finetune  # noqa: E402
-from swyp_rft_loop import (  # noqa: E402
-    SwypJudgePool,
-    SwypVerdict,
-    evaluate_swyp_tasks,
-    run_swyp_expert_iteration,
-    signature_from_contract,
-)
-from swyp_rft_runner import _ByteCodec, _build_verified_records, load_disjoint_windows  # noqa: E402
+
+try:
+    from swyp_rft_loop import signature_from_contract  # noqa: E402
+except ImportError:
+    def signature_from_contract(contract: dict) -> tuple[str, str]:
+        entry = str(contract["entry"])
+        params = ", ".join(f"{inp['name']}: {inp['type']}" for inp in contract.get("inputs", []))
+        return entry, f"fn {entry}({params}) -> i64"
+
+if TYPE_CHECKING:
+    from imc_model import ImcTransformer
+
+
+def _require_eval_runtime():
+    try:
+        from imc_model import load_imc, save_imc
+        from pce_sleep import IlariaLexCodec
+        from swyp_rft_loop import SwypJudgePool, SwypVerdict, evaluate_swyp_tasks
+        from swyp_rft_runner import _ByteCodec
+    except ImportError as exc:
+        raise RuntimeError(
+            "checkpoint evaluation requires internal IMC & Swyp RFT runtime modules from Swypik-Tehnology/ilaria; "
+            "standalone public mode supports 'freeze', 'verify-manifest', and promotion-gate verification"
+        ) from exc
+    return load_imc, save_imc, IlariaLexCodec, SwypJudgePool, SwypVerdict, evaluate_swyp_tasks, _ByteCodec
+
+
+def _require_rft_runtime():
+    load_imc, save_imc, IlariaLexCodec, SwypJudgePool, SwypVerdict, evaluate_swyp_tasks, _ByteCodec = _require_eval_runtime()
+    try:
+        from model_lineage import child_lineage
+        from pce_sleep import sleep_finetune
+        from swyp_rft_loop import run_swyp_expert_iteration
+        from swyp_rft_runner import _build_verified_records, load_disjoint_windows
+    except ImportError as exc:
+        raise RuntimeError("DeviceCortex RFT requires internal IMC lineage and sleep consolidation modules") from exc
+    return (load_imc, save_imc, IlariaLexCodec, SwypJudgePool, SwypVerdict, evaluate_swyp_tasks,
+            _ByteCodec, child_lineage, sleep_finetune, run_swyp_expert_iteration,
+            _build_verified_records, load_disjoint_windows)
 
 SUITE_FORMAT = "ilaria-devicecortex-eval-v1"
 SUITE_FORMAT_V2 = "ilaria-devicecortex-eval-v2"
@@ -1342,6 +1371,74 @@ def _write_jsonl(path: Path, rows: list[dict]) -> dict:
     }
 
 
+def _replace_alt_distractors_v2(rows: list[dict]) -> list[dict]:
+    """Replace any fallback 'X (alt-N)' choice in suite v2 with a genuine numeric perturbation of the answer."""
+    num_re = re.compile(r"[-+]?\d+(?:\.\d+)?")
+    out: list[dict] = []
+    for row in rows:
+        choices = [dict(c) for c in row["choices"]]
+        if not any(" (alt-" in c["text"] for c in choices):
+            out.append(row)
+            continue
+        ans_txt = next(c["text"] for c in choices if c["label"] == row["answer_key"])
+        seen = {c["text"] for c in choices if " (alt-" not in c["text"]}
+        offsets = (7, -11, 19, -23, 31, -37, 43)
+        off_idx = 0
+        for c in choices:
+            if " (alt-" not in c["text"]:
+                continue
+            replacement = None
+            m = num_re.search(ans_txt)
+            while off_idx < len(offsets):
+                delta = offsets[off_idx]
+                off_idx += 1
+                if m:
+                    raw = m.group(0)
+                    if "." in raw:
+                        dec = len(raw.split(".", 1)[1])
+                        val = float(raw) + delta * (10 ** -min(dec, 1))
+                        cand_num = f"{val:.{dec}f}"
+                    else:
+                        cand_num = str(int(raw) + delta)
+                    cand = ans_txt[: m.start()] + cand_num + ans_txt[m.end() :]
+                else:
+                    cand = f"Invalid diagnostic frame ({abs(delta)})"
+                if cand not in seen and cand != ans_txt:
+                    replacement = cand
+                    break
+            c["text"] = replacement or f"Out-of-range telemetry value ({off_idx})"
+            seen.add(c["text"])
+        new_row = dict(row)
+        new_row["choices"] = choices
+        out.append(new_row)
+    return out
+
+
+def verify_suite_manifest(suite_dir: Path) -> tuple[dict, str, dict[str, str]]:
+    """Verify every frozen track file's SHA-256 and byte length against ``manifest.json`` (fail-closed)."""
+    suite_dir = Path(suite_dir)
+    manifest_path = suite_dir / "manifest.json"
+    if not manifest_path.is_file():
+        raise ValueError(f"{manifest_path}: missing DeviceCortex suite manifest.json")
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    if manifest.get("format") not in (SUITE_FORMAT, SUITE_FORMAT_V2):
+        raise ValueError(f"{manifest_path}: unsupported manifest format {manifest.get('format')!r}")
+    track_hashes: dict[str, str] = {}
+    for track_name, spec in sorted((manifest.get("tracks") or {}).items()):
+        fpath = suite_dir / spec["filename"]
+        if not fpath.is_file():
+            raise ValueError(f"{fpath}: missing frozen track file required by manifest.json")
+        actual_bytes = fpath.stat().st_size
+        actual_sha = sha256_file(fpath)
+        if actual_bytes != spec.get("bytes") or actual_sha != spec.get("sha256"):
+            raise ValueError(
+                f"{fpath}: integrity mismatch vs manifest.json "
+                f"(got sha256={actual_sha} bytes={actual_bytes}, expected sha256={spec.get('sha256')} bytes={spec.get('bytes')})"
+            )
+        track_hashes[track_name] = actual_sha
+    return manifest, sha256_file(manifest_path), track_hashes
+
+
 def freeze_devicecortex_suite(out_dir: Path, *, seed: int = DEFAULT_SEED, suite_version: int = 1) -> dict:
     """Write all 4 frozen held-out tracks (304 items) + 16 disjoint RFT train contracts to ``out_dir``."""
     if suite_version not in (1, 2):
@@ -1351,6 +1448,9 @@ def freeze_devicecortex_suite(out_dir: Path, *, seed: int = DEFAULT_SEED, suite_
 
     obd_rows = build_obd_track(seed)
     can_rows = build_can_dbc_track(seed)
+    if suite_version == 2:
+        obd_rows = _replace_alt_distractors_v2(obd_rows)
+        can_rows = _replace_alt_distractors_v2(can_rows)
     os_track_name = "device-os-v2" if suite_version == 2 else "device-os-v1"
     os_rows = build_os_track_v2(seed) if suite_version == 2 else build_os_track(seed)
     swyp_eval = list(DEVICE_SWYP_EVAL_TASKS)
@@ -1473,8 +1573,27 @@ def score_multiple_choice_track(
 
 
 def check_promotion_gate(candidate: dict, baselines: dict[str, dict], *, anchor_delta_pp: float | None) -> dict:
-    """Verify DeviceCortex beats every baseline (e.g. trunk-500b and GeneralCortex) on all 4 tracks and keeps the
-    general anchor. ``anchor_delta_pp`` is the measured change of the anchor accuracy; None, not measured, fails."""
+    """Verify DeviceCortex beats every baseline (e.g. trunk-500b and GeneralCortex) on all 4 tracks, keeps the
+    general anchor, and shares a verified real ``swyp-bin`` evaluation and frozen suite manifest."""
+    reasons: list[str] = []
+    cand_mode = candidate.get("verifier_mode")
+    cand_swyp_sha = candidate.get("swyp_bin_sha256")
+    cand_fmt = candidate.get("format")
+    cand_suite_sha = candidate.get("suite_manifest_sha256")
+    if cand_mode != "swyp-bin" or not isinstance(cand_swyp_sha, str) or len(cand_swyp_sha) != 64:
+        reasons.append(f"candidate verifier_mode must be 'swyp-bin' with 64-hex swyp_bin_sha256 (got {cand_mode!r})")
+    if candidate.get("suite_verified") is False:
+        reasons.append("candidate was evaluated with --allow-unverified-suite")
+    for b_name, b_rep in sorted(baselines.items()):
+        if b_rep.get("verifier_mode") != "swyp-bin" or b_rep.get("swyp_bin_sha256") != cand_swyp_sha:
+            reasons.append(f"baseline {b_name!r} verifier_mode/swyp_bin_sha256 does not match candidate 'swyp-bin'")
+        if b_rep.get("suite_verified") is False:
+            reasons.append(f"baseline {b_name!r} was evaluated with --allow-unverified-suite")
+        if cand_fmt and b_rep.get("format") and b_rep.get("format") != cand_fmt:
+            reasons.append(f"baseline {b_name!r} report format {b_rep.get('format')!r} != {cand_fmt!r}")
+        if cand_suite_sha and b_rep.get("suite_manifest_sha256") != cand_suite_sha:
+            reasons.append(f"baseline {b_name!r} suite_manifest_sha256 does not match candidate")
+
     os_track_name = "device-os-v2" if "device-os-v2" in candidate.get("tracks", {}) else "device-os-v1"
     track_names = ("device-obd-v1", "device-can-dbc-v1", os_track_name, "device-swyp-v1")
     track_comparisons: dict[str, dict] = {}
@@ -1492,11 +1611,18 @@ def check_promotion_gate(candidate: dict, baselines: dict[str, dict], *, anchor_
         if not wins_all:
             all_tracks_win = False
     anchor_ok = anchor_delta_pp is not None and anchor_delta_pp >= -PROMOTION_ANCHOR_MAX_REGRESSION_PP
+    if not anchor_ok:
+        reasons.append("anchor_delta_pp missing or below non-regression floor")
+    if not all_tracks_win:
+        reasons.append("candidate did not beat every baseline on all 4 tracks")
+    verifier_ok = not any("verifier_mode" in r or "unverified-suite" in r or "format" in r or "suite_manifest" in r for r in reasons)
     return {
-        "promoted": bool(all_tracks_win and anchor_ok),
+        "promoted": bool(all_tracks_win and anchor_ok and verifier_ok),
+        "verifier_and_suite_ok": verifier_ok,
         "all_4_tracks_beat_baselines": all_tracks_win,
         "anchor_non_regression_ok": anchor_ok,
         "anchor_delta_pp": None if anchor_delta_pp is None else round(anchor_delta_pp, 2),
+        "reasons": reasons,
         "tracks": track_comparisons,
     }
 
@@ -1521,6 +1647,9 @@ def main(argv: list[str] | None = None) -> int:
     p_freeze.add_argument("--seed", type=int, default=DEFAULT_SEED)
     p_freeze.add_argument("--suite-version", type=int, choices=(1, 2), default=1)
 
+    p_ver = sub.add_parser("verify-manifest", help="Verify frozen track SHA-256 and byte counts against manifest.json")
+    p_ver.add_argument("--suite-dir", type=Path, required=True)
+
     p_cert = sub.add_parser("certify-swyp", help="Formally verify all 24 eval + 16 train Swyp contracts via swyp judge")
     p_cert.add_argument("--suite-dir", type=Path, required=True)
     p_cert.add_argument("--swyp-bin", type=str, required=True)
@@ -1530,6 +1659,8 @@ def main(argv: list[str] | None = None) -> int:
     p_eval.add_argument("--checkpoint", type=Path, required=True)
     p_eval.add_argument("--tokenizer", type=Path, default=None, help="Path to ilarialex-v3.json (omit for byte-codec offline tests)")
     _add_verifier(p_eval)
+    p_eval.add_argument("--allow-unverified-suite", action="store_true",
+                        help="tests only: allow trimmed/modified track files and mark suite_verified=false")
     p_eval.add_argument("--out", type=Path, required=True)
     p_eval.add_argument("--device", type=str, default="cuda" if torch.cuda.is_available() else "cpu")
     p_eval.add_argument("--rounds", type=int, default=3)
@@ -1540,6 +1671,8 @@ def main(argv: list[str] | None = None) -> int:
     p_rft.add_argument("--tokenizer", type=Path, default=None)
     p_rft.add_argument("--val-bin", type=Path, default=None)
     _add_verifier(p_rft)
+    p_rft.add_argument("--allow-unverified-suite", action="store_true",
+                       help="tests only: allow trimmed/modified track files")
     p_rft.add_argument("--out", type=Path, required=True)
     p_rft.add_argument("--out-checkpoint", type=Path, required=True)
     p_rft.add_argument("--device", type=str, default="cuda" if torch.cuda.is_available() else "cpu")
@@ -1552,8 +1685,10 @@ def main(argv: list[str] | None = None) -> int:
     p_rft.add_argument("--min-self-records", type=int, default=4)
     p_rft.add_argument("--seed", type=int, default=42)
 
-    def _make_judge(swyp_bin: str | None) -> SwypJudgePool:
-        def _offline_verify(src: str, contract: dict) -> SwypVerdict:
+    def _make_judge(swyp_bin: str | None):
+        _, _, _, SwypJudgePool, SwypVerdict, _, _ = _require_eval_runtime()
+
+        def _offline_verify(src: str, contract: dict):
             entry, _ = signature_from_contract(contract)
             ok = f"fn {entry}(" in src and "return " in src and "{" in src and "}" in src
             return SwypVerdict(
@@ -1569,6 +1704,10 @@ def main(argv: list[str] | None = None) -> int:
         )
 
     args = ap.parse_args(argv)
+    if args.cmd == "verify-manifest":
+        manifest, m_sha, track_hashes = verify_suite_manifest(args.suite_dir)
+        print(json.dumps({"format": manifest["format"], "manifest_sha256": m_sha, "tracks": track_hashes}, indent=2))
+        return 0
     if args.cmd in ("eval", "rft"):
         verifier = {"verifier_mode": "offline-stub" if args.offline_stub else "swyp-bin",
                     "swyp_bin_sha256": None if args.offline_stub else sha256_file(Path(args.swyp_bin))}
@@ -1578,6 +1717,8 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     if args.cmd == "certify-swyp":
+        _, _, _, SwypJudgePool, _, _, _ = _require_eval_runtime()
+        verify_suite_manifest(args.suite_dir)
         pool = SwypJudgePool(swyp_executable=args.swyp_bin, max_workers=4)
         for fname in ("device-swyp-v1.json", "device-swyp-train-v1.json"):
             data = json.loads((args.suite_dir / fname).read_text(encoding="utf-8"))
@@ -1589,10 +1730,19 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     if args.cmd == "eval":
+        load_imc, _, IlariaLexCodec, _, _, evaluate_swyp_tasks, _ByteCodec = _require_eval_runtime()
+        if args.allow_unverified_suite:
+            suite_verified = False
+            manifest_sha = None
+            track_hashes = {}
+            is_v2 = (args.suite_dir / "device-os-v2.jsonl").is_file()
+        else:
+            manifest_obj, manifest_sha, track_hashes = verify_suite_manifest(args.suite_dir)
+            suite_verified = True
+            is_v2 = manifest_obj["format"] == SUITE_FORMAT_V2
         dev = torch.device(args.device)
         model = load_imc(str(args.checkpoint), device=str(dev)).eval()
         codec = IlariaLexCodec(str(args.tokenizer)) if args.tokenizer else _ByteCodec(model.cfg.vocab_size)
-        is_v2 = (args.suite_dir / "device-os-v2.jsonl").is_file()
         os_track_name = "device-os-v2" if is_v2 else "device-os-v1"
         obd = score_multiple_choice_track(model, codec.encode, _load_jsonl(args.suite_dir / "device-obd-v1.jsonl"), dev)
         can = score_multiple_choice_track(model, codec.encode, _load_jsonl(args.suite_dir / "device-can-dbc-v1.jsonl"), dev)
@@ -1614,6 +1764,9 @@ def main(argv: list[str] | None = None) -> int:
             "format": EVAL_REPORT_FORMAT_V2 if is_v2 else EVAL_REPORT_FORMAT,
             "checkpoint": str(args.checkpoint.name),
             "checkpoint_sha256": sha256_file(args.checkpoint),
+            "suite_verified": suite_verified,
+            "suite_manifest_sha256": manifest_sha,
+            "track_sha256": track_hashes,
             **verifier,
             "tracks": {
                 "device-obd-v1": obd,
@@ -1627,6 +1780,11 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     if args.cmd == "rft":
+        (load_imc, save_imc, IlariaLexCodec, _, _, evaluate_swyp_tasks,
+         _ByteCodec, child_lineage, sleep_finetune, run_swyp_expert_iteration,
+         _build_verified_records, load_disjoint_windows) = _require_rft_runtime()
+        if not args.allow_unverified_suite:
+            verify_suite_manifest(args.suite_dir)
         dev_str = str(args.device)
         model = load_imc(str(args.checkpoint), device=dev_str)
         codec = IlariaLexCodec(str(args.tokenizer)) if args.tokenizer else _ByteCodec(model.cfg.vocab_size)

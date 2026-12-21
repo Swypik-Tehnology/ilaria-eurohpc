@@ -1,0 +1,510 @@
+{
+  "all_gates_passed": true,
+  "completed_utc": "2026-12-14T17:55:37Z",
+  "coordinator_hostname": "jpbo-045-45.jupiter.internal",
+  "distinct_computer_hostnames": [
+    "jpbo-045-45.jupiter.internal",
+    "jpbo-045-46.jupiter.internal",
+    "jpbo-045-47.jupiter.internal",
+    "jpbo-045-48.jupiter.internal",
+    "jpbo-046-02.jupiter.internal",
+    "jpbo-046-03.jupiter.internal",
+    "jpbo-046-04.jupiter.internal",
+    "jpbo-046-05.jupiter.internal",
+    "jpbo-046-06.jupiter.internal",
+    "jpbo-046-18.jupiter.internal",
+    "jpbo-046-19.jupiter.internal",
+    "jpbo-046-20.jupiter.internal",
+    "jpbo-046-21.jupiter.internal",
+    "jpbo-046-22.jupiter.internal",
+    "jpbo-046-41.jupiter.internal",
+    "jpbo-046-42.jupiter.internal",
+    "jpbo-046-43.jupiter.internal",
+    "jpbo-046-44.jupiter.internal",
+    "jpbo-046-45.jupiter.internal"
+  ],
+  "format": "ilaria-jupiter-real-myriad-mesh-v1",
+  "phase1_live_18domain_tcp_routing": {
+    "connectome_edges_count": 36,
+    "domains_evaluated": 18,
+    "elapsed_s": 112.232,
+    "eval_seq_len": 2048,
+    "hippocampus_hits": 2,
+    "live_network_gain_nats": 0.17086,
+    "live_ppl_reduction_pct": 15.71,
+    "oracle_gain_captured_pct": 122.54,
+    "oracle_network_gain_nats": 0.13943,
+    "p50_tcp_route_rtt_ms": 87.55,
+    "per_domain": {
+      "code": {
+        "thalamus_gain_nats": 0.18632,
+        "thalamus_routed_nll": 1.47779,
+        "thalamus_top1_acc": 0.25,
+        "true_specialist_gain_nats": 0.18658,
+        "true_specialist_nll": 1.47752,
+        "trunk_nll": 1.6641,
+        "windows": 16
+      },
+      "de": {
+        "thalamus_gain_nats": 0.17752,
+        "thalamus_routed_nll": 2.26944,
+        "thalamus_top1_acc": 0.5,
+        "true_specialist_gain_nats": 0.14526,
+        "true_specialist_nll": 2.3017,
+        "trunk_nll": 2.44696,
+        "windows": 16
+      },
+      "devicecortex": {
+        "thalamus_gain_nats": 0.11325,
+        "thalamus_routed_nll": 1.80637,
+        "thalamus_top1_acc": 0.3125,
+        "true_specialist_gain_nats": 0.13835,
+        "true_specialist_nll": 1.78128,
+        "trunk_nll": 1.91963,
+        "windows": 16
+      },
+      "edu": {
+        "thalamus_gain_nats": 0.05876,
+        "thalamus_routed_nll": 2.18441,
+        "thalamus_top1_acc": 0.0,
+        "true_specialist_gain_nats": 0.02833,
+        "true_specialist_nll": 2.21484,
+        "trunk_nll": 2.24317,
+        "windows": 16
+      },
+      "es": {
+        "thalamus_gain_nats": 0.16406,
+        "thalamus_routed_nll": 2.3336,
+        "thalamus_top1_acc": 0.5625,
+        "true_specialist_gain_nats": 0.12123,
+        "true_specialist_nll": 2.37643,
+        "trunk_nll": 2.49766,
+        "windows": 16
+      },
+      "fiscal-eu": {
+        "thalamus_gain_nats": 0.57805,
+        "thalamus_routed_nll": 1.35223,
+        "thalamus_top1_acc": 0.625,
+        "true_specialist_gain_nats": 0.51184,
+        "true_specialist_nll": 1.41844,
+        "trunk_nll": 1.93028,
+        "windows": 16
+      },
+      "fr": {
+        "thalamus_gain_nats": 0.15046,
+        "thalamus_routed_nll": 2.11875,
+        "thalamus_top1_acc": 0.5,
+        "true_specialist_gain_nats": 0.1047,
+        "true_specialist_nll": 2.16451,
+        "trunk_nll": 2.26921,
+        "windows": 16
+      },
+      "general": {
+        "thalamus_gain_nats": 0.0912,
+        "thalamus_routed_nll": 2.09033,
+        "thalamus_top1_acc": 0.5,
+        "true_specialist_gain_nats": -0.00382,
+        "true_specialist_nll": 2.18535,
+        "trunk_nll": 2.18153,
+        "windows": 16
+      },
+      "it": {
+        "thalamus_gain_nats": 0.11266,
+        "thalamus_routed_nll": 2.26387,
+        "thalamus_top1_acc": 0.5625,
+        "true_specialist_gain_nats": 0.08381,
+        "true_specialist_nll": 2.29272,
+        "trunk_nll": 2.37653,
+        "windows": 16
+      },
+      "legal-eu": {
+        "thalamus_gain_nats": 0.40596,
+        "thalamus_routed_nll": 1.48525,
+        "thalamus_top1_acc": 0.1875,
+        "true_specialist_gain_nats": 0.31898,
+        "true_specialist_nll": 1.57223,
+        "trunk_nll": 1.89121,
+        "windows": 16
+      },
+      "math": {
+        "thalamus_gain_nats": 0.08726,
+        "thalamus_routed_nll": 1.94581,
+        "thalamus_top1_acc": 0.375,
+        "true_specialist_gain_nats": 0.09731,
+        "true_specialist_nll": 1.93576,
+        "trunk_nll": 2.03306,
+        "windows": 16
+      },
+      "med": {
+        "thalamus_gain_nats": 0.10502,
+        "thalamus_routed_nll": 1.98038,
+        "thalamus_top1_acc": 0.625,
+        "true_specialist_gain_nats": 0.09114,
+        "true_specialist_nll": 1.99426,
+        "trunk_nll": 2.0854,
+        "windows": 16
+      },
+      "nl": {
+        "thalamus_gain_nats": 0.20242,
+        "thalamus_routed_nll": 2.19953,
+        "thalamus_top1_acc": 0.5625,
+        "true_specialist_gain_nats": 0.1801,
+        "true_specialist_nll": 2.22184,
+        "trunk_nll": 2.40195,
+        "windows": 16
+      },
+      "pl": {
+        "thalamus_gain_nats": 0.15724,
+        "thalamus_routed_nll": 2.11323,
+        "thalamus_top1_acc": 0.5,
+        "true_specialist_gain_nats": 0.1065,
+        "true_specialist_nll": 2.16397,
+        "trunk_nll": 2.27047,
+        "windows": 16
+      },
+      "pt": {
+        "thalamus_gain_nats": 0.12617,
+        "thalamus_routed_nll": 2.21038,
+        "thalamus_top1_acc": 0.4375,
+        "true_specialist_gain_nats": 0.07591,
+        "true_specialist_nll": 2.26064,
+        "trunk_nll": 2.33655,
+        "windows": 16
+      },
+      "reasoning": {
+        "thalamus_gain_nats": 0.17494,
+        "thalamus_routed_nll": 1.78201,
+        "thalamus_top1_acc": 0.125,
+        "true_specialist_gain_nats": 0.15292,
+        "true_specialist_nll": 1.80403,
+        "trunk_nll": 1.95695,
+        "windows": 16
+      },
+      "ro": {
+        "thalamus_gain_nats": 0.08404,
+        "thalamus_routed_nll": 2.37042,
+        "thalamus_top1_acc": 0.5,
+        "true_specialist_gain_nats": 0.07277,
+        "true_specialist_nll": 2.38168,
+        "trunk_nll": 2.45446,
+        "windows": 16
+      },
+      "science": {
+        "thalamus_gain_nats": 0.10015,
+        "thalamus_routed_nll": 1.71936,
+        "thalamus_top1_acc": 0.1875,
+        "true_specialist_gain_nats": 0.0978,
+        "true_specialist_nll": 1.72171,
+        "trunk_nll": 1.81951,
+        "windows": 16
+      }
+    },
+    "private_canary_leaks": 0,
+    "served_experts_count": 18,
+    "served_hostnames_count": 18,
+    "swyp_judge_accepted": 2,
+    "swyp_judge_calls": 2,
+    "thalamus_routed_mean_nll": 1.98351,
+    "thalamus_top1_accuracy": 0.4062,
+    "total_routed_windows": 288,
+    "true_specialist_oracle_mean_nll": 2.01494,
+    "trunk_530b_mean_nll": 2.15437,
+    "windows_per_domain": 16
+  },
+  "phase2_multi_specialist_hippocampus_sleep": {
+    "curated_experiences_collected": 34,
+    "elapsed_s": 18.772,
+    "go_capsule_summary": {
+      "artifacts": 34,
+      "experience_bytes": 38676,
+      "replay_artifact_bytes": 22372,
+      "signed_capsule_bytes": 34660
+    },
+    "objective_improved": true,
+    "private_episodes_blocked_locally": 18,
+    "sleep_summary": {
+      "accepted_updates": 3,
+      "best": {
+        "anchor_accuracy": 0.489501953125,
+        "objective": 9.19538688659668
+      },
+      "best_step": 12,
+      "dev_records": 8,
+      "history": [
+        {
+          "anchor_accuracy": 0.487548828125,
+          "eligible": true,
+          "objective": 9.510846138000488,
+          "promoted": true,
+          "step": 0
+        },
+        {
+          "anchor_accuracy": 0.487548828125,
+          "anchor_floor": 0.437548828125,
+          "eligible": true,
+          "objective": 9.370255470275879,
+          "promoted": true,
+          "step": 4,
+          "train_loss": 2.901651382446289
+        },
+        {
+          "anchor_accuracy": 0.488525390625,
+          "anchor_floor": 0.437548828125,
+          "eligible": true,
+          "objective": 9.288902282714844,
+          "promoted": true,
+          "step": 8,
+          "train_loss": 2.6610522270202637
+        },
+        {
+          "anchor_accuracy": 0.489501953125,
+          "anchor_floor": 0.437548828125,
+          "eligible": true,
+          "objective": 9.19538688659668,
+          "promoted": true,
+          "step": 12,
+          "train_loss": 3.2169485092163086
+        }
+      ],
+      "initial": {
+        "anchor_accuracy": 0.487548828125,
+        "objective": 9.510846138000488
+      },
+      "rejected_for_forgetting": 0,
+      "rejected_for_guard": 0,
+      "stopped_early": false,
+      "train_records": 26
+    }
+  },
+  "specialist_computers": 18,
+  "specialists_registered": [
+    {
+      "cuda_device_name": "NVIDIA GH200 120GB",
+      "domain": "general",
+      "expert_id": "GeneralCortex",
+      "expert_url": "http://10.128.32.238:36059",
+      "hostname": "jpbo-045-46.jupiter.internal",
+      "param_count": 1000555520,
+      "rank": 1,
+      "worker_id": "worker-1"
+    },
+    {
+      "cuda_device_name": "NVIDIA GH200 120GB",
+      "domain": "ro",
+      "expert_id": "RoCortex",
+      "expert_url": "http://10.128.32.239:33377",
+      "hostname": "jpbo-045-47.jupiter.internal",
+      "param_count": 1000555520,
+      "rank": 2,
+      "worker_id": "worker-2"
+    },
+    {
+      "cuda_device_name": "NVIDIA GH200 120GB",
+      "domain": "code",
+      "expert_id": "CodeCortex",
+      "expert_url": "http://10.128.32.240:41259",
+      "hostname": "jpbo-045-48.jupiter.internal",
+      "param_count": 1000555520,
+      "rank": 3,
+      "worker_id": "worker-3"
+    },
+    {
+      "cuda_device_name": "NVIDIA GH200 120GB",
+      "domain": "math",
+      "expert_id": "MathCortex",
+      "expert_url": "http://10.128.32.242:39561",
+      "hostname": "jpbo-046-02.jupiter.internal",
+      "param_count": 1000555520,
+      "rank": 4,
+      "worker_id": "worker-4"
+    },
+    {
+      "cuda_device_name": "NVIDIA GH200 120GB",
+      "domain": "de",
+      "expert_id": "DeCortex",
+      "expert_url": "http://10.128.32.243:34117",
+      "hostname": "jpbo-046-03.jupiter.internal",
+      "param_count": 1000555520,
+      "rank": 5,
+      "worker_id": "worker-5"
+    },
+    {
+      "cuda_device_name": "NVIDIA GH200 120GB",
+      "domain": "fr",
+      "expert_id": "FrCortex",
+      "expert_url": "http://10.128.32.244:43521",
+      "hostname": "jpbo-046-04.jupiter.internal",
+      "param_count": 1000555520,
+      "rank": 6,
+      "worker_id": "worker-6"
+    },
+    {
+      "cuda_device_name": "NVIDIA GH200 120GB",
+      "domain": "es",
+      "expert_id": "EsCortex",
+      "expert_url": "http://10.128.32.245:39379",
+      "hostname": "jpbo-046-05.jupiter.internal",
+      "param_count": 1000555520,
+      "rank": 7,
+      "worker_id": "worker-7"
+    },
+    {
+      "cuda_device_name": "NVIDIA GH200 120GB",
+      "domain": "it",
+      "expert_id": "ItCortex",
+      "expert_url": "http://10.128.32.246:46077",
+      "hostname": "jpbo-046-06.jupiter.internal",
+      "param_count": 1000555520,
+      "rank": 8,
+      "worker_id": "worker-8"
+    },
+    {
+      "cuda_device_name": "NVIDIA GH200 120GB",
+      "domain": "nl",
+      "expert_id": "NlCortex",
+      "expert_url": "http://10.128.33.2:35131",
+      "hostname": "jpbo-046-18.jupiter.internal",
+      "param_count": 1000555520,
+      "rank": 9,
+      "worker_id": "worker-9"
+    },
+    {
+      "cuda_device_name": "NVIDIA GH200 120GB",
+      "domain": "pl",
+      "expert_id": "PlCortex",
+      "expert_url": "http://10.128.33.3:34665",
+      "hostname": "jpbo-046-19.jupiter.internal",
+      "param_count": 1000555520,
+      "rank": 10,
+      "worker_id": "worker-10"
+    },
+    {
+      "cuda_device_name": "NVIDIA GH200 120GB",
+      "domain": "pt",
+      "expert_id": "PtCortex",
+      "expert_url": "http://10.128.33.4:42131",
+      "hostname": "jpbo-046-20.jupiter.internal",
+      "param_count": 1000555520,
+      "rank": 11,
+      "worker_id": "worker-11"
+    },
+    {
+      "cuda_device_name": "NVIDIA GH200 120GB",
+      "domain": "edu",
+      "expert_id": "EduCortex",
+      "expert_url": "http://10.128.33.5:45015",
+      "hostname": "jpbo-046-21.jupiter.internal",
+      "param_count": 1000555520,
+      "rank": 12,
+      "worker_id": "worker-12"
+    },
+    {
+      "cuda_device_name": "NVIDIA GH200 120GB",
+      "domain": "med",
+      "expert_id": "MedCortex",
+      "expert_url": "http://10.128.33.6:33919",
+      "hostname": "jpbo-046-22.jupiter.internal",
+      "param_count": 1000555520,
+      "rank": 13,
+      "worker_id": "worker-13"
+    },
+    {
+      "cuda_device_name": "NVIDIA GH200 120GB",
+      "domain": "science",
+      "expert_id": "ScienceCortex",
+      "expert_url": "http://10.128.33.25:43679",
+      "hostname": "jpbo-046-41.jupiter.internal",
+      "param_count": 1000555520,
+      "rank": 14,
+      "worker_id": "worker-14"
+    },
+    {
+      "cuda_device_name": "NVIDIA GH200 120GB",
+      "domain": "legal-eu",
+      "expert_id": "LegalCortexEU",
+      "expert_url": "http://10.128.33.26:46655",
+      "hostname": "jpbo-046-42.jupiter.internal",
+      "param_count": 1000555520,
+      "rank": 15,
+      "worker_id": "worker-15"
+    },
+    {
+      "cuda_device_name": "NVIDIA GH200 120GB",
+      "domain": "fiscal-eu",
+      "expert_id": "FiscalCortexEU",
+      "expert_url": "http://10.128.33.27:33913",
+      "hostname": "jpbo-046-43.jupiter.internal",
+      "param_count": 1000555520,
+      "rank": 16,
+      "worker_id": "worker-16"
+    },
+    {
+      "cuda_device_name": "NVIDIA GH200 120GB",
+      "domain": "reasoning",
+      "expert_id": "ReasoningCortex",
+      "expert_url": "http://10.128.33.28:41775",
+      "hostname": "jpbo-046-44.jupiter.internal",
+      "param_count": 1000555520,
+      "rank": 17,
+      "worker_id": "worker-17"
+    },
+    {
+      "cuda_device_name": "NVIDIA GH200 120GB",
+      "domain": "devicecortex",
+      "expert_id": "DeviceCortex",
+      "expert_url": "http://10.128.33.29:42539",
+      "hostname": "jpbo-046-45.jupiter.internal",
+      "param_count": 1000555520,
+      "rank": 18,
+      "worker_id": "worker-18"
+    }
+  ],
+  "thalamus_router": {
+    "avg_infer_ms_per_req": 0.7677,
+    "groups": [
+      "code",
+      "de",
+      "devicecortex",
+      "edu",
+      "es",
+      "fiscal-eu",
+      "fr",
+      "general",
+      "it",
+      "legal-eu",
+      "math",
+      "med",
+      "nl",
+      "pl",
+      "pt",
+      "reasoning",
+      "ro",
+      "science"
+    ],
+    "metadata": {
+      "fallback_gate": {
+        "fallback_rate": 0.3277,
+        "mean_nll": 2.093766,
+        "min_confidence": 0.2,
+        "min_margin": 0.0
+      },
+      "train_metrics": {
+        "best_raw_val_nll": 2.02095,
+        "best_val_acc_pre_cal": 0.4421,
+        "calibrated_temperature": 1.0268,
+        "calibrated_val_nll": 2.02053,
+        "downweighted_replay_windows": 67,
+        "epochs": 30,
+        "num_groups": 18,
+        "param_count": 13304850,
+        "train_seconds": 37.91,
+        "train_windows": 18432,
+        "val_top1_acc": 0.4421,
+        "val_windows": 4608
+      }
+    },
+    "param_count": 13304850
+  },
+  "total_elapsed_s": 155.396,
+  "world_size": 19
+}

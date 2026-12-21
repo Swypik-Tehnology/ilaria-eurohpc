@@ -1,0 +1,313 @@
+{
+  "format": "ilaria-eurohpc-energy-ledger-v1",
+  "jobs": [
+    {
+      "job_id": "5555897",
+      "name": "mlx-stage1-kd8k-smoke-hsdp-v1",
+      "cluster": "meluxina-gpu",
+      "gpu_hours": 0.26,
+      "pue": 1.1,
+      "it_kwh": 0.033,
+      "facility_kwh": 0.036,
+      "method": "slurm_sacct_joules"
+    },
+    {
+      "job_id": "5555898",
+      "name": "mlx-btx-8x1b-assemble",
+      "cluster": "meluxina-gpu",
+      "gpu_hours": 2.47,
+      "pue": 1.1,
+      "it_kwh": 0.949,
+      "facility_kwh": 1.044,
+      "method": "tdp_load_model"
+    },
+    {
+      "job_id": "5555899",
+      "name": "mlx-btx-8x1b-router",
+      "cluster": "meluxina-gpu",
+      "gpu_hours": 187.2,
+      "pue": 1.1,
+      "it_kwh": 57.639,
+      "facility_kwh": 63.403,
+      "method": "slurm_sacct_joules"
+    },
+    {
+      "job_id": "5555900",
+      "name": "mlx-btx-8x1b-eval",
+      "cluster": "meluxina-gpu",
+      "gpu_hours": 0.37,
+      "pue": 1.1,
+      "it_kwh": 0.143,
+      "facility_kwh": 0.157,
+      "method": "tdp_load_model"
+    },
+    {
+      "job_id": "5555932",
+      "name": "mlx-kd8k-diag",
+      "cluster": "meluxina-gpu",
+      "gpu_hours": 0.14,
+      "pue": 1.1,
+      "it_kwh": 0.054,
+      "facility_kwh": 0.059,
+      "method": "tdp_load_model"
+    },
+    {
+      "job_id": "5555940",
+      "name": "mlx-kd8k-smoke-w10",
+      "cluster": "meluxina-gpu",
+      "gpu_hours": 0.29,
+      "pue": 1.1,
+      "it_kwh": 0.042,
+      "facility_kwh": 0.046,
+      "method": "slurm_sacct_joules"
+    },
+    {
+      "job_id": "5555966",
+      "name": "mlx-s7-530b-ctx8192-kd-v1",
+      "cluster": "meluxina-gpu",
+      "gpu_hours": 105.88,
+      "pue": 1.1,
+      "it_kwh": 43.371,
+      "facility_kwh": 47.709,
+      "method": "slurm_sacct_joules"
+    },
+    {
+      "job_id": "5555967",
+      "name": "mlx-spec-general-ctx8192-kd-",
+      "cluster": "meluxina-gpu",
+      "gpu_hours": 105.83,
+      "pue": 1.1,
+      "it_kwh": 43.056,
+      "facility_kwh": 47.361,
+      "method": "slurm_sacct_joules"
+    },
+    {
+      "job_id": "5555968",
+      "name": "mlx-spec-codecortex-ctx8192-",
+      "cluster": "meluxina-gpu",
+      "gpu_hours": 106.33,
+      "pue": 1.1,
+      "it_kwh": 43.141,
+      "facility_kwh": 47.456,
+      "method": "slurm_sacct_joules"
+    },
+    {
+      "job_id": "5555969",
+      "name": "mlx-spec-rocortex-ctx8192-kd",
+      "cluster": "meluxina-gpu",
+      "gpu_hours": 105.51,
+      "pue": 1.1,
+      "it_kwh": 43.294,
+      "facility_kwh": 47.623,
+      "method": "slurm_sacct_joules"
+    },
+    {
+      "job_id": "5555970",
+      "name": "mlx-spec-mathcortex-ctx8192-",
+      "cluster": "meluxina-gpu",
+      "gpu_hours": 105.51,
+      "pue": 1.1,
+      "it_kwh": 43.281,
+      "facility_kwh": 47.609,
+      "method": "slurm_sacct_joules"
+    },
+    {
+      "job_id": "5555971",
+      "name": "mlx-spec-reasoningcortex-ctx",
+      "cluster": "meluxina-gpu",
+      "gpu_hours": 105.76,
+      "pue": 1.1,
+      "it_kwh": 43.17,
+      "facility_kwh": 47.487,
+      "method": "slurm_sacct_joules"
+    },
+    {
+      "job_id": "5555972",
+      "name": "mlx-spec-legalcortex-eu-ctx8",
+      "cluster": "meluxina-gpu",
+      "gpu_hours": 106.15,
+      "pue": 1.1,
+      "it_kwh": 43.162,
+      "facility_kwh": 47.478,
+      "method": "slurm_sacct_joules"
+    },
+    {
+      "job_id": "5555973",
+      "name": "mlx-spec-fiscalcortex-eu-ctx",
+      "cluster": "meluxina-gpu",
+      "gpu_hours": 105.6,
+      "pue": 1.1,
+      "it_kwh": 42.963,
+      "facility_kwh": 47.259,
+      "method": "slurm_sacct_joules"
+    },
+    {
+      "job_id": "5555974",
+      "name": "mlx-ilaria-1b-chat-s7-v1",
+      "cluster": "meluxina-gpu",
+      "gpu_hours": 1.09,
+      "pue": 1.1,
+      "it_kwh": 0.21,
+      "facility_kwh": 0.231,
+      "method": "slurm_sacct_joules"
+    },
+    {
+      "job_id": "5555975",
+      "name": "mlx-rocortex-chat-s7-v1",
+      "cluster": "meluxina-gpu",
+      "gpu_hours": 1.1,
+      "pue": 1.1,
+      "it_kwh": 0.199,
+      "facility_kwh": 0.219,
+      "method": "slurm_sacct_joules"
+    },
+    {
+      "job_id": "5555976",
+      "name": "mlx-general-chat-s7-v1",
+      "cluster": "meluxina-gpu",
+      "gpu_hours": 1.09,
+      "pue": 1.1,
+      "it_kwh": 0.194,
+      "facility_kwh": 0.213,
+      "method": "slurm_sacct_joules"
+    },
+    {
+      "job_id": "5555977",
+      "name": "mlx-codecortex-s7-sft-v3",
+      "cluster": "meluxina-gpu",
+      "gpu_hours": 0.43,
+      "pue": 1.1,
+      "it_kwh": 0.038,
+      "facility_kwh": 0.042,
+      "method": "slurm_sacct_joules"
+    },
+    {
+      "job_id": "5555978",
+      "name": "mlx-agentcortex-s7-sft-v3",
+      "cluster": "meluxina-gpu",
+      "gpu_hours": 0.57,
+      "pue": 1.1,
+      "it_kwh": 0.065,
+      "facility_kwh": 0.071,
+      "method": "slurm_sacct_joules"
+    },
+    {
+      "job_id": "5555979",
+      "name": "mlx-stage3-swyp-rft-b1",
+      "cluster": "meluxina-gpu",
+      "gpu_hours": 0.9,
+      "pue": 1.1,
+      "it_kwh": 0.346,
+      "facility_kwh": 0.38,
+      "method": "tdp_load_model"
+    },
+    {
+      "job_id": "5555980",
+      "name": "mlx-stage3-swyp-rft-b2",
+      "cluster": "meluxina-gpu",
+      "gpu_hours": 1.65,
+      "pue": 1.1,
+      "it_kwh": 0.633,
+      "facility_kwh": 0.696,
+      "method": "tdp_load_model"
+    },
+    {
+      "job_id": "5555981",
+      "name": "mlx-stage5-longctx-8k",
+      "cluster": "meluxina-gpu",
+      "gpu_hours": 0.22,
+      "pue": 1.1,
+      "it_kwh": 0.086,
+      "facility_kwh": 0.095,
+      "method": "tdp_load_model"
+    },
+    {
+      "job_id": "5555982",
+      "name": "mlx-stage5-compliance",
+      "cluster": "meluxina-gpu",
+      "gpu_hours": 1.75,
+      "pue": 1.1,
+      "it_kwh": 0.672,
+      "facility_kwh": 0.74,
+      "method": "tdp_load_model"
+    },
+    {
+      "job_id": "5555983",
+      "name": "mlx-stage5-thalamus-17",
+      "cluster": "meluxina-gpu",
+      "gpu_hours": 0.07,
+      "pue": 1.1,
+      "it_kwh": 0.026,
+      "facility_kwh": 0.029,
+      "method": "tdp_load_model"
+    },
+    {
+      "job_id": "5556087",
+      "name": "mlx-btx-8x1b-assemble-gpu",
+      "cluster": "meluxina-gpu",
+      "gpu_hours": 0.23,
+      "pue": 1.1,
+      "it_kwh": 0.087,
+      "facility_kwh": 0.095,
+      "method": "tdp_load_model"
+    },
+    {
+      "job_id": "5557083",
+      "name": "mlx-thalamus-neural-17",
+      "cluster": "meluxina-gpu",
+      "gpu_hours": 0.24,
+      "pue": 1.1,
+      "it_kwh": 0.094,
+      "facility_kwh": 0.103,
+      "method": "tdp_load_model"
+    },
+    {
+      "job_id": "5560313",
+      "name": "mlx-btx-eval-and-comp",
+      "cluster": "meluxina-gpu",
+      "gpu_hours": 3.04,
+      "pue": 1.1,
+      "it_kwh": 1.166,
+      "facility_kwh": 1.283,
+      "method": "tdp_load_model"
+    },
+    {
+      "job_id": "5560314",
+      "name": "mlx-codecortex-s7-sft-v3",
+      "cluster": "meluxina-gpu",
+      "gpu_hours": 3.01,
+      "pue": 1.1,
+      "it_kwh": 0.637,
+      "facility_kwh": 0.701,
+      "method": "slurm_sacct_joules"
+    },
+    {
+      "job_id": "5560315",
+      "name": "mlx-agentcortex-s7-sft-v3",
+      "cluster": "meluxina-gpu",
+      "gpu_hours": 5.35,
+      "pue": 1.1,
+      "it_kwh": 1.247,
+      "facility_kwh": 1.372,
+      "method": "slurm_sacct_joules"
+    },
+    {
+      "job_id": "5560431",
+      "name": "mlx-btx-comp-par",
+      "cluster": "meluxina-gpu",
+      "gpu_hours": 4.74,
+      "pue": 1.1,
+      "it_kwh": 1.821,
+      "facility_kwh": 2.003,
+      "method": "tdp_load_model"
+    }
+  ],
+  "totals": {
+    "gpu_hours": 1062.79,
+    "it_kwh": 411.817,
+    "facility_kwh": 452.999,
+    "facility_mwh": 0.453
+  },
+  "audit_window_utc": "2026-12-10T00:00:00Z..2026-12-11T10:35:00Z",
+  "total_node_hours": 265.6972
+}

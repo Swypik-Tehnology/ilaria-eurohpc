@@ -1,0 +1,238 @@
+{
+  "format": "ilaria-pretrain-pipeline-v2",
+  "schema_version": 2,
+  "registry": "pretrain_sources_v2.json",
+  "mix": "pretrain_mix_v2.json",
+  "rights": "data_rights_pretrain_v2.json",
+  "io": {
+    "compression": "zstd",
+    "zstd_level": 10,
+    "docs_per_shard": 200000,
+    "max_shard_bytes": 1073741824,
+    "max_meta_field_bytes": 65536
+  },
+  "normalize": {
+    "unicode_form": "NFC",
+    "strip_zero_width": true,
+    "replace_nbsp": true,
+    "collapse_inline_whitespace": true,
+    "max_consecutive_blank_lines": 2,
+    "drop_empty": true,
+    "language_hooks": {
+      "ro": {"romanian_comma_below": true},
+      "code": {"collapse_inline_whitespace": false},
+      "math": {"collapse_inline_whitespace": false}
+    }
+  },
+  "langid": {
+    "backend": "glotlid",
+    "model_path": null,
+    "on_unavailable": "fail",
+    "default_threshold": 0.65,
+    "thresholds": {
+      "en": 0.65, "ro": 0.7, "fr": 0.65, "de": 0.65, "es": 0.65, "it": 0.65, "pt": 0.65,
+      "nl": 0.65, "pl": 0.7, "hu": 0.7, "cs": 0.7, "bg": 0.7, "el": 0.7
+    },
+    "skip_languages": ["code", "math"],
+    "label_map": {
+      "eng_Latn": "en", "ron_Latn": "ro", "fra_Latn": "fr", "deu_Latn": "de", "spa_Latn": "es",
+      "ita_Latn": "it", "por_Latn": "pt", "nld_Latn": "nl", "pol_Latn": "pl", "hun_Latn": "hu",
+      "ces_Latn": "cs", "bul_Cyrl": "bg", "ell_Grek": "el",
+      "en": "en", "ro": "ro", "fr": "fr", "de": "de", "es": "es", "it": "it", "pt": "pt",
+      "nl": "nl", "pl": "pl", "hu": "hu", "cs": "cs", "bg": "bg", "el": "el"
+    },
+    "max_chars": 2000
+  },
+  "heuristics": {
+    "default": {
+      "enabled": true,
+      "min_words": 50,
+      "max_words": 100000,
+      "min_mean_word_length": 3.0,
+      "max_mean_word_length": 10.0,
+      "max_symbol_word_ratio": 0.1,
+      "max_bullet_line_fraction": 0.9,
+      "max_ellipsis_line_fraction": 0.3,
+      "min_alpha_word_fraction": 0.8,
+      "min_stop_words": 2,
+      "min_terminal_punctuation_line_fraction": 0.12,
+      "max_short_line_fraction": 0.67,
+      "short_line_chars": 30,
+      "max_duplicate_line_fraction": 0.3,
+      "max_duplicate_line_char_fraction": 0.2,
+      "max_duplicate_paragraph_fraction": 0.3,
+      "max_duplicate_paragraph_char_fraction": 0.2,
+      "max_top_ngram_char_fraction": {"2": 0.2, "3": 0.18, "4": 0.16},
+      "max_duplicate_ngram_char_fraction": {"5": 0.15, "6": 0.14, "7": 0.13, "8": 0.12, "9": 0.11, "10": 0.1},
+      "banned_substrings": ["lorem ipsum"]
+    },
+    "languages": {
+      "de": {"max_mean_word_length": 12.0},
+      "nl": {"max_mean_word_length": 12.0},
+      "hu": {"max_mean_word_length": 12.0},
+      "el": {"max_mean_word_length": 12.0},
+      "code": {"enabled": false},
+      "math": {"enabled": true, "min_words": 30, "max_symbol_word_ratio": 0.5, "min_alpha_word_fraction": 0.4,
+               "min_stop_words": 0, "min_terminal_punctuation_line_fraction": 0.0, "max_short_line_fraction": 1.0}
+    },
+    "stop_words": {
+      "en": ["the", "be", "to", "of", "and", "that", "have", "with"],
+      "ro": ["și", "în", "de", "la", "cu", "pe", "care", "este"],
+      "fr": ["le", "la", "les", "de", "et", "est", "que", "dans"],
+      "de": ["der", "die", "das", "und", "ist", "nicht", "mit", "ein"],
+      "es": ["el", "la", "de", "que", "y", "en", "los", "es"],
+      "it": ["il", "di", "che", "e", "la", "per", "un", "non"],
+      "pt": ["de", "que", "o", "a", "e", "do", "da", "em"],
+      "nl": ["de", "het", "een", "en", "van", "is", "dat", "niet"],
+      "pl": ["i", "w", "nie", "na", "się", "jest", "że", "do"],
+      "hu": ["a", "az", "és", "hogy", "nem", "is", "egy", "van"],
+      "cs": ["a", "je", "se", "v", "na", "že", "to", "s"],
+      "bg": ["и", "на", "в", "е", "да", "се", "от", "за"],
+      "el": ["και", "το", "η", "να", "του", "την", "ο", "με"],
+      "math": []
+    }
+  },
+  "ocr": {
+    "apply_to_sources_with_quality_kind": ["ocr"],
+    "precomputed_score_field": null,
+    "min_score": 0.7,
+    "max_replacement_char_fraction": 0.001,
+    "max_single_char_word_fraction": 0.2,
+    "max_vowelless_word_fraction": 0.25,
+    "max_mixed_alnum_word_fraction": 0.05,
+    "max_broken_hyphen_line_fraction": 0.2,
+    "vowels": {
+      "default": "aeiouyàáâãäåèéêëìíîïòóôõöùúûüýăâîőűůěąęó",
+      "bg": "аеиоуъюяѝ",
+      "el": "αεηιουωάέήίόύώϊϋΐΰ"
+    }
+  },
+  "quality": {
+    "on_classifier_unavailable": "fail",
+    "classifiers": {
+      "ro_edu": {
+        "hf_model": "OpenLLM-Ro/FineWeb2-RoEdu-Classifier",
+        "architecture": "bert-multitask-regression",
+        "revision": "PIN_AT_DOWNLOAD",
+        "local_path": null,
+        "encoder_config": null,
+        "threshold": 3.5,
+        "max_chars": 4000,
+        "max_tokens": 512
+      },
+      "en_edu": {
+        "hf_model": "HuggingFaceFW/fineweb-edu-classifier",
+        "architecture": "sequence-classification",
+        "revision": "PIN_AT_DOWNLOAD",
+        "local_path": null,
+        "threshold": 3.0,
+        "max_chars": 4000
+      }
+    }
+  },
+  "dedup": {
+    "exact": true,
+    "minhash": true,
+    "shingle_words": 5,
+    "num_perm": 112,
+    "bands": 14,
+    "rows_per_band": 8,
+    "jaccard_threshold": 0.8,
+    "seed": 1729,
+    "scope": "per-language"
+  },
+  "pii": {
+    "types": ["email", "ipv6", "ipv4", "iban", "pl_account", "ro_cnp", "credit_card", "phone", "phone_nanp", "phone_labeled"],
+    "replacements": {
+      "email": "[EMAIL]", "ipv4": "[IP]", "ipv6": "[IP]", "iban": "[IBAN]", "pl_account": "[IBAN]",
+      "credit_card": "[CARD]", "ro_cnp": "[CNP]", "phone": "[PHONE]", "phone_nanp": "[PHONE]", "phone_labeled": "[PHONE]"
+    }
+  },
+  "toxicity": {
+    "on_unavailable": "fail",
+    "skip_languages": ["code", "math"],
+    "min_badword_hits": 3,
+    "max_badword_fraction": 0.005,
+    "wordlists": {
+      "en": {"path": null, "license": "CC-BY-4.0", "attribution": "List of Dirty, Naughty, Obscene, and Otherwise Bad Words (LDNOOBW), Shutterstock", "source_url": "https://github.com/LDNOOBW/List-of-Dirty-Naughty-Obscene-and-Otherwise-Bad-Words", "revision": "PIN_AT_DOWNLOAD"},
+      "ro": {"path": null, "license": null, "attribution": null, "source_url": null, "revision": null},
+      "fr": {"path": null, "license": "CC-BY-4.0", "attribution": "List of Dirty, Naughty, Obscene, and Otherwise Bad Words (LDNOOBW), Shutterstock", "source_url": "https://github.com/LDNOOBW/List-of-Dirty-Naughty-Obscene-and-Otherwise-Bad-Words", "revision": "PIN_AT_DOWNLOAD"},
+      "de": {"path": null, "license": "CC-BY-4.0", "attribution": "List of Dirty, Naughty, Obscene, and Otherwise Bad Words (LDNOOBW), Shutterstock", "source_url": "https://github.com/LDNOOBW/List-of-Dirty-Naughty-Obscene-and-Otherwise-Bad-Words", "revision": "PIN_AT_DOWNLOAD"},
+      "es": {"path": null, "license": "CC-BY-4.0", "attribution": "List of Dirty, Naughty, Obscene, and Otherwise Bad Words (LDNOOBW), Shutterstock", "source_url": "https://github.com/LDNOOBW/List-of-Dirty-Naughty-Obscene-and-Otherwise-Bad-Words", "revision": "PIN_AT_DOWNLOAD"},
+      "it": {"path": null, "license": "CC-BY-4.0", "attribution": "List of Dirty, Naughty, Obscene, and Otherwise Bad Words (LDNOOBW), Shutterstock", "source_url": "https://github.com/LDNOOBW/List-of-Dirty-Naughty-Obscene-and-Otherwise-Bad-Words", "revision": "PIN_AT_DOWNLOAD"},
+      "pt": {"path": null, "license": "CC-BY-4.0", "attribution": "List of Dirty, Naughty, Obscene, and Otherwise Bad Words (LDNOOBW), Shutterstock", "source_url": "https://github.com/LDNOOBW/List-of-Dirty-Naughty-Obscene-and-Otherwise-Bad-Words", "revision": "PIN_AT_DOWNLOAD"},
+      "nl": {"path": null, "license": "CC-BY-4.0", "attribution": "List of Dirty, Naughty, Obscene, and Otherwise Bad Words (LDNOOBW), Shutterstock", "source_url": "https://github.com/LDNOOBW/List-of-Dirty-Naughty-Obscene-and-Otherwise-Bad-Words", "revision": "PIN_AT_DOWNLOAD"},
+      "pl": {"path": null, "license": "CC-BY-4.0", "attribution": "List of Dirty, Naughty, Obscene, and Otherwise Bad Words (LDNOOBW), Shutterstock", "source_url": "https://github.com/LDNOOBW/List-of-Dirty-Naughty-Obscene-and-Otherwise-Bad-Words", "revision": "PIN_AT_DOWNLOAD"},
+      "hu": {"path": null, "license": "CC-BY-4.0", "attribution": "List of Dirty, Naughty, Obscene, and Otherwise Bad Words (LDNOOBW), Shutterstock", "source_url": "https://github.com/LDNOOBW/List-of-Dirty-Naughty-Obscene-and-Otherwise-Bad-Words", "revision": "PIN_AT_DOWNLOAD"},
+      "cs": {"path": null, "license": "CC-BY-4.0", "attribution": "List of Dirty, Naughty, Obscene, and Otherwise Bad Words (LDNOOBW), Shutterstock", "source_url": "https://github.com/LDNOOBW/List-of-Dirty-Naughty-Obscene-and-Otherwise-Bad-Words", "revision": "PIN_AT_DOWNLOAD"},
+      "bg": {"path": null, "license": null, "attribution": null, "source_url": null, "revision": null},
+      "el": {"path": null, "license": null, "attribution": null, "source_url": null, "revision": null}
+    },
+    "classifier": {
+      "enabled": false,
+      "hf_model": null,
+      "revision": "PIN_AT_DOWNLOAD",
+      "local_path": null,
+      "threshold": 0.8,
+      "max_chars": 4000
+    }
+  },
+  "decontamination": {
+    "long_ngram": 13,
+    "short_ngram": 8,
+    "short_item_max_words": 40,
+    "min_item_words": 8,
+    "require_all_eval_sets": true,
+    "action": "drop-document",
+    "eval_sets": [
+      {"name": "code_humaneval", "path": "benchmarks/imc_125m_eval_frozen/code_humaneval.jsonl", "group": "frozen"},
+      {"name": "continual_regression", "path": "benchmarks/imc_125m_eval_frozen/continual_regression.jsonl", "group": "frozen"},
+      {"name": "general_truthfulqa", "path": "benchmarks/imc_125m_eval_frozen/general_truthfulqa.jsonl", "group": "frozen"},
+      {"name": "math_gsm8k", "path": "benchmarks/imc_125m_eval_frozen/math_gsm8k.jsonl", "group": "frozen"},
+      {"name": "science_arc_challenge", "path": "benchmarks/imc_125m_eval_frozen/science_arc_challenge.jsonl", "group": "frozen"},
+      {"name": "global_mmlu", "path": "benchmarks/pretrain_v2_evals/global_mmlu.jsonl", "group": "multilingual"},
+      {"name": "belebele", "path": "benchmarks/pretrain_v2_evals/belebele.jsonl", "group": "multilingual"},
+      {"name": "xnli", "path": "benchmarks/pretrain_v2_evals/xnli.jsonl", "group": "multilingual"},
+      {"name": "xcopa", "path": "benchmarks/pretrain_v2_evals/xcopa.jsonl", "group": "multilingual"},
+      {"name": "hellaswag_x", "path": "benchmarks/pretrain_v2_evals/hellaswag_x.jsonl", "group": "multilingual"},
+      {"name": "ro_mmlu", "path": "benchmarks/pretrain_v2_evals/ro_mmlu.jsonl", "group": "multilingual"},
+      {"name": "ro_arc", "path": "benchmarks/pretrain_v2_evals/ro_arc.jsonl", "group": "multilingual"},
+      {"name": "ro_hellaswag", "path": "benchmarks/pretrain_v2_evals/ro_hellaswag.jsonl", "group": "multilingual"},
+      {"name": "ro_gsm8k", "path": "benchmarks/pretrain_v2_evals/ro_gsm8k.jsonl", "group": "multilingual"},
+      {"name": "romath", "path": "benchmarks/pretrain_v2_evals/romath.jsonl", "group": "multilingual"},
+      {"name": "laroseda", "path": "benchmarks/pretrain_v2_evals/laroseda.jsonl", "group": "multilingual"},
+      {"name": "mmlu", "path": "benchmarks/pretrain_v2_evals/mmlu.jsonl", "group": "english"},
+      {"name": "hellaswag", "path": "benchmarks/pretrain_v2_evals/hellaswag.jsonl", "group": "english"},
+      {"name": "math", "path": "benchmarks/pretrain_v2_evals/math.jsonl", "group": "english"},
+      {"name": "mbpp", "path": "benchmarks/pretrain_v2_evals/mbpp.jsonl", "group": "english"},
+      {"name": "device-obd-v1", "path": "benchmarks/devicecortex-eval-v2/device-obd-v1.jsonl", "group": "devicecortex"},
+      {"name": "device-can-dbc-v1", "path": "benchmarks/devicecortex-eval-v2/device-can-dbc-v1.jsonl", "group": "devicecortex"},
+      {"name": "device-os-v2", "path": "benchmarks/devicecortex-eval-v2/device-os-v2.jsonl", "group": "devicecortex"},
+      {"name": "device-swyp-v1", "path": "benchmarks/devicecortex-eval-v2/device-swyp-v1.json", "group": "devicecortex"}
+    ]
+  },
+  "split": {
+    "validation_fraction": 0.005,
+    "policy": "curate_corpus.validation_side(document_sha256)"
+  },
+  "tokenizer_sample": {
+    "target_bytes": 2000000000,
+    "language_mix_ppm": "mix-default",
+    "salt": "ilaria-pretrain-v2-tokenizer-sample",
+    "materialization_limits": {
+      "max_row_bytes": 1048576,
+      "max_document_bytes": 1048576,
+      "max_ledger_row_bytes": 4096,
+      "max_metadata_bytes": 1048576
+    }
+  },
+  "encode": {
+    "batch_documents": 1024
+  },
+  "shards": {
+    "target_shard_bytes": 2147483648,
+    "dataset_name": "imc-pretrain-v2",
+    "mix_block_documents": 512,
+    "mix_seed": 20261005
+  }
+}
