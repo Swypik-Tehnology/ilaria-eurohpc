@@ -1,0 +1,65 @@
+{
+  "bench_forward_ctx64": {
+    "blocks": [
+      {
+        "median_ms_per_block": 44.842,
+        "median_ms_per_token": 44.842,
+        "n": 1,
+        "speedup_per_token_vs_n1": 1
+      },
+      {
+        "median_ms_per_block": 141.584,
+        "median_ms_per_token": 35.396,
+        "n": 4,
+        "speedup_per_token_vs_n1": 1.2668663125776922
+      },
+      {
+        "median_ms_per_block": 171.576,
+        "median_ms_per_token": 21.447,
+        "n": 8,
+        "speedup_per_token_vs_n1": 2.090828554110132
+      },
+      {
+        "median_ms_per_block": 267.022,
+        "median_ms_per_token": 16.688875,
+        "n": 16,
+        "speedup_per_token_vs_n1": 2.686939652912494
+      }
+    ],
+    "context": 64,
+    "kernel": "avx2",
+    "workers": 8
+  },
+  "bundle_name": "mn5-trunk-1t-8k-chat-v8-swyp-rft",
+  "created_utc": "2026-12-21T12:22:00Z",
+  "format": "ilaria-cpu-runtime-bench-v1",
+  "generate_64tok": {
+    "decode_ms_per_token": 43.503,
+    "decode_tok_per_s": 22.99,
+    "embedding": "int8-row-symmetric",
+    "generated_tokens": 30,
+    "load_ms": 30467.074,
+    "prefill_ms": 1012.459,
+    "prefill_tok_per_s": 24.69,
+    "prompt": "Write a clean Python function def gcd(a: int, b: int) -> int: using Euclid's algorithm.",
+    "prompt_tokens": 25,
+    "stopped_on_eos": true,
+    "weight_mib": 336.066
+  },
+  "hardware": {
+    "base_clock_mhz": 3000,
+    "cpu_model": "Intel(R) Core(TM) i7-9700 CPU @ 3.00GHz",
+    "isa_kernel": "avx2",
+    "logical_processors": 8,
+    "os_arch": "Windows 11 (AMD64)",
+    "physical_cores": 8
+  },
+  "runtime_manifest_sha256": "3eef3eb651aa0f18a00c4f7fa7fcfa084f4460c0dc9eaa0573f6f66c336b6721",
+  "software": {
+    "binary": "cmd/ilaria-infer",
+    "git_commit": "9134c540799482ed1c5d5500379fa27d5013c339",
+    "go_version": "go version go1.26.2 windows/amd64",
+    "workers": 8
+  },
+  "tokenizer_sha256": "527f2d30d673f368a83dfefcdc33c57a07848f4880bc60805a03bcce85941397"
+}

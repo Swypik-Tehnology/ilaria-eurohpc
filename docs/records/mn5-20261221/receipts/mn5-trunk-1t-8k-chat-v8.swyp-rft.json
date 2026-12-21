@@ -1,0 +1,642 @@
+{
+  "checkpoint_sha256": "0e78e511653d23c8ff72d5f45cb8a2d16429aa5665efd57fc0f576847267d99e",
+  "created_utc": "2026-12-19T16:22:36Z",
+  "device": "cuda",
+  "elapsed_seconds": 255.4,
+  "eval_tasks": 6,
+  "final_heldout_eval": {
+    "details": [
+      {
+        "id": "swyp-quad",
+        "last_note": "",
+        "rounds_used": 1,
+        "status": "verified",
+        "verdict_status": "exhaustive",
+        "verified_source": "fn quad(x: i64) -> i64 { return 4 * x; }"
+      },
+      {
+        "id": "swyp-add5",
+        "last_note": "",
+        "rounds_used": 1,
+        "status": "verified",
+        "verdict_status": "exhaustive",
+        "verified_source": "fn add5(x: i64) -> i64 { return x + 5; }"
+      },
+      {
+        "id": "swyp-sub3",
+        "last_note": "",
+        "rounds_used": 1,
+        "status": "verified",
+        "verdict_status": "exhaustive",
+        "verified_source": "fn sub3(x: i64) -> i64 { return x - 3; }"
+      },
+      {
+        "id": "swyp-affine",
+        "last_note": "",
+        "rounds_used": 1,
+        "status": "verified",
+        "verdict_status": "exhaustive",
+        "verified_source": "fn affine(x: i64) -> i64 { return 3 * x + 2; }"
+      },
+      {
+        "id": "swyp-diff_sq",
+        "last_note": "",
+        "rounds_used": 3,
+        "status": "unverified",
+        "verdict_status": "counterexample",
+        "verified_source": ""
+      },
+      {
+        "id": "swyp-cube",
+        "last_note": "",
+        "rounds_used": 1,
+        "status": "verified",
+        "verdict_status": "exhaustive",
+        "verified_source": "fn cube(x: i64) -> i64 { return x * x * x; }"
+      }
+    ],
+    "pass_at_1": 0.8333,
+    "pass_at_rounds": 0.8333,
+    "rounds": 3,
+    "tasks": 6,
+    "verified_round1": 5,
+    "verified_total": 5
+  },
+  "format": "ilaria-mn5-p6-swyp-rft-v1",
+  "gpu_name": "NVIDIA H100",
+  "judge_stats": {
+    "cache_hit_rate": 0.7692,
+    "cache_hits": 90,
+    "total_calls": 117
+  },
+  "model_name": "mn5-trunk-1t-8k-chat-v8",
+  "out_checkpoint": "/gpfs/scratch/ehpc955/imc/runs/mn5-p6-trunk-1t-8k-chat-v8-swyp-rft/rft/imc.pt",
+  "out_checkpoint_sha256": "3c5d0f0e03a047ddc0af7bcfe9894deb9436317741a68b0ce35d7f90d61017ec",
+  "peak_gib": 29.216,
+  "preset": "checkpoint",
+  "reference_check": {
+    "accepted": 18,
+    "exhaustive": 15,
+    "p50_ms": 4.985,
+    "proved": 3,
+    "total": 18,
+    "verdicts": [
+      {
+        "accepted": true,
+        "id": "swyp-double",
+        "ms": 6.794,
+        "status": "exhaustive",
+        "summary": "PASS exhaustive: double satisfies the contract on all 201 inputs of its domain"
+      },
+      {
+        "accepted": true,
+        "id": "swyp-inc",
+        "ms": 5.305,
+        "status": "exhaustive",
+        "summary": "PASS exhaustive: inc satisfies the contract on all 201 inputs of its domain"
+      },
+      {
+        "accepted": true,
+        "id": "swyp-dec",
+        "ms": 5.615,
+        "status": "exhaustive",
+        "summary": "PASS exhaustive: dec satisfies the contract on all 201 inputs of its domain"
+      },
+      {
+        "accepted": true,
+        "id": "swyp-add",
+        "ms": 4.818,
+        "status": "proved",
+        "summary": "PASS proved: add satisfies the contract on its whole domain of 10201 inputs (symbolic proof, cross-checked on 256 sampled inputs)"
+      },
+      {
+        "accepted": true,
+        "id": "swyp-sub",
+        "ms": 5.023,
+        "status": "proved",
+        "summary": "PASS proved: sub satisfies the contract on its whole domain of 10201 inputs (symbolic proof, cross-checked on 256 sampled inputs)"
+      },
+      {
+        "accepted": true,
+        "id": "swyp-mul",
+        "ms": 8.889,
+        "status": "exhaustive",
+        "summary": "PASS exhaustive: mul satisfies the contract on all 3721 inputs of its domain"
+      },
+      {
+        "accepted": true,
+        "id": "swyp-square",
+        "ms": 4.511,
+        "status": "exhaustive",
+        "summary": "PASS exhaustive: square satisfies the contract on all 61 inputs of its domain"
+      },
+      {
+        "accepted": true,
+        "id": "swyp-triple",
+        "ms": 4.985,
+        "status": "exhaustive",
+        "summary": "PASS exhaustive: triple satisfies the contract on all 101 inputs of its domain"
+      },
+      {
+        "accepted": true,
+        "id": "swyp-negate",
+        "ms": 4.985,
+        "status": "exhaustive",
+        "summary": "PASS exhaustive: negate satisfies the contract on all 201 inputs of its domain"
+      },
+      {
+        "accepted": true,
+        "id": "swyp-add2",
+        "ms": 5.031,
+        "status": "exhaustive",
+        "summary": "PASS exhaustive: add2 satisfies the contract on all 201 inputs of its domain"
+      },
+      {
+        "accepted": true,
+        "id": "swyp-linear",
+        "ms": 4.148,
+        "status": "exhaustive",
+        "summary": "PASS exhaustive: linear satisfies the contract on all 101 inputs of its domain"
+      },
+      {
+        "accepted": true,
+        "id": "swyp-sum3",
+        "ms": 4.782,
+        "status": "proved",
+        "summary": "PASS proved: sum3 satisfies the contract on its whole domain of 68921 inputs (symbolic proof, cross-checked on 256 sampled inputs)"
+      },
+      {
+        "accepted": true,
+        "id": "swyp-quad",
+        "ms": 4.475,
+        "status": "exhaustive",
+        "summary": "PASS exhaustive: quad satisfies the contract on all 101 inputs of its domain"
+      },
+      {
+        "accepted": true,
+        "id": "swyp-add5",
+        "ms": 4.268,
+        "status": "exhaustive",
+        "summary": "PASS exhaustive: add5 satisfies the contract on all 201 inputs of its domain"
+      },
+      {
+        "accepted": true,
+        "id": "swyp-sub3",
+        "ms": 4.485,
+        "status": "exhaustive",
+        "summary": "PASS exhaustive: sub3 satisfies the contract on all 201 inputs of its domain"
+      },
+      {
+        "accepted": true,
+        "id": "swyp-affine",
+        "ms": 4.845,
+        "status": "exhaustive",
+        "summary": "PASS exhaustive: affine satisfies the contract on all 101 inputs of its domain"
+      },
+      {
+        "accepted": true,
+        "id": "swyp-diff_sq",
+        "ms": 7.994,
+        "status": "exhaustive",
+        "summary": "PASS exhaustive: diff_sq satisfies the contract on all 1681 inputs of its domain"
+      },
+      {
+        "accepted": true,
+        "id": "swyp-cube",
+        "ms": 4.56,
+        "status": "exhaustive",
+        "summary": "PASS exhaustive: cube satisfies the contract on all 31 inputs of its domain"
+      }
+    ]
+  },
+  "stage0_baseline": {
+    "details": [
+      {
+        "id": "swyp-quad",
+        "last_note": "no function named quad in reply",
+        "rounds_used": 3,
+        "status": "unverified",
+        "verdict_status": "no_fn",
+        "verified_source": ""
+      },
+      {
+        "id": "swyp-add5",
+        "last_note": "no function named add5 in reply",
+        "rounds_used": 3,
+        "status": "unverified",
+        "verdict_status": "no_fn",
+        "verified_source": ""
+      },
+      {
+        "id": "swyp-sub3",
+        "last_note": "no function named sub3 in reply",
+        "rounds_used": 3,
+        "status": "unverified",
+        "verdict_status": "no_fn",
+        "verified_source": ""
+      },
+      {
+        "id": "swyp-affine",
+        "last_note": "no function named affine in reply",
+        "rounds_used": 3,
+        "status": "unverified",
+        "verdict_status": "no_fn",
+        "verified_source": ""
+      },
+      {
+        "id": "swyp-diff_sq",
+        "last_note": "no function named diff_sq in reply",
+        "rounds_used": 3,
+        "status": "unverified",
+        "verdict_status": "no_fn",
+        "verified_source": ""
+      },
+      {
+        "id": "swyp-cube",
+        "last_note": "no function named cube in reply",
+        "rounds_used": 3,
+        "status": "unverified",
+        "verdict_status": "no_fn",
+        "verified_source": ""
+      }
+    ],
+    "pass_at_1": 0.0,
+    "pass_at_rounds": 0.0,
+    "rounds": 3,
+    "tasks": 6,
+    "verified_round1": 0,
+    "verified_total": 0
+  },
+  "stage1_self_rft": {
+    "after": {
+      "pass_at_1": 0.0,
+      "pass_at_rounds": 0.0,
+      "rounds": 3,
+      "tasks": 6
+    },
+    "before": {
+      "pass_at_1": 0.0,
+      "pass_at_rounds": 0.0,
+      "rounds": 3,
+      "tasks": 6
+    },
+    "format": "ilaria-swyp-rft-report-v1",
+    "judge_cache_hits": 0,
+    "judge_total_calls": 22,
+    "repair_recoveries": 0,
+    "rollouts_attempted": 48,
+    "status": "INSUFFICIENT_VERIFIED_TRAJECTORIES",
+    "verified_unique_records": 0
+  },
+  "stage2_bootstrap": {
+    "heldout_eval_after_bootstrap": {
+      "details": [
+        {
+          "id": "swyp-quad",
+          "last_note": "",
+          "rounds_used": 1,
+          "status": "verified",
+          "verdict_status": "exhaustive",
+          "verified_source": "fn quad(x: i64) -> i64 { return 4 * x; }"
+        },
+        {
+          "id": "swyp-add5",
+          "last_note": "",
+          "rounds_used": 1,
+          "status": "verified",
+          "verdict_status": "exhaustive",
+          "verified_source": "fn add5(x: i64) -> i64 { return x + 5; }"
+        },
+        {
+          "id": "swyp-sub3",
+          "last_note": "",
+          "rounds_used": 1,
+          "status": "verified",
+          "verdict_status": "exhaustive",
+          "verified_source": "fn sub3(x: i64) -> i64 { return x - 3; }"
+        },
+        {
+          "id": "swyp-affine",
+          "last_note": "",
+          "rounds_used": 1,
+          "status": "verified",
+          "verdict_status": "exhaustive",
+          "verified_source": "fn affine(x: i64) -> i64 { return 3 * x + 2; }"
+        },
+        {
+          "id": "swyp-diff_sq",
+          "last_note": "",
+          "rounds_used": 3,
+          "status": "unverified",
+          "verdict_status": "counterexample",
+          "verified_source": ""
+        },
+        {
+          "id": "swyp-cube",
+          "last_note": "",
+          "rounds_used": 1,
+          "status": "verified",
+          "verdict_status": "exhaustive",
+          "verified_source": "fn cube(x: i64) -> i64 { return x * x * x; }"
+        }
+      ],
+      "pass_at_1": 0.8333,
+      "pass_at_rounds": 0.8333,
+      "rounds": 3,
+      "tasks": 6,
+      "verified_round1": 5,
+      "verified_total": 5
+    },
+    "sleep": {
+      "accepted_updates": 1,
+      "best": {
+        "anchor_accuracy": 0.4326171875,
+        "guard_loss": 2.830537796020508,
+        "objective": 0.07729625701904297
+      },
+      "best_step": 5,
+      "dev_records": 3,
+      "history": [
+        {
+          "anchor_accuracy": 0.4345703125,
+          "eligible": true,
+          "guard_loss": 2.937695026397705,
+          "objective": 0.6515528559684753,
+          "promoted": true,
+          "step": 0
+        },
+        {
+          "anchor_accuracy": 0.4326171875,
+          "anchor_floor": 0.4145703125,
+          "eligible": true,
+          "guard_limit": 2.937695026397705,
+          "guard_loss": 2.830537796020508,
+          "guard_ok": true,
+          "objective": 0.07729625701904297,
+          "promoted": true,
+          "step": 5,
+          "train_loss": 0.9309345483779907
+        },
+        {
+          "anchor_accuracy": 0.4326171875,
+          "anchor_floor": 0.4145703125,
+          "eligible": true,
+          "guard_limit": 2.830537796020508,
+          "guard_loss": 2.845404624938965,
+          "guard_ok": false,
+          "objective": 0.06930054724216461,
+          "promoted": false,
+          "step": 10,
+          "train_loss": 0.6092170476913452
+        },
+        {
+          "anchor_accuracy": 0.43359375,
+          "anchor_floor": 0.4145703125,
+          "eligible": true,
+          "guard_limit": 2.830537796020508,
+          "guard_loss": 2.9380970001220703,
+          "guard_ok": false,
+          "objective": 0.06523783504962921,
+          "promoted": false,
+          "step": 15,
+          "train_loss": 0.09836568683385849
+        },
+        {
+          "anchor_accuracy": 0.4248046875,
+          "anchor_floor": 0.4145703125,
+          "eligible": true,
+          "guard_limit": 2.830537796020508,
+          "guard_loss": 3.06972074508667,
+          "guard_ok": false,
+          "objective": 0.06244999170303345,
+          "promoted": false,
+          "step": 20,
+          "train_loss": 0.021245475858449936
+        },
+        {
+          "anchor_accuracy": 0.4248046875,
+          "anchor_floor": 0.4145703125,
+          "eligible": true,
+          "guard_limit": 2.830537796020508,
+          "guard_loss": 3.1940431594848633,
+          "guard_ok": false,
+          "objective": 0.06429397314786911,
+          "promoted": false,
+          "step": 25,
+          "train_loss": 0.024789385497570038
+        },
+        {
+          "anchor_accuracy": 0.4169921875,
+          "anchor_floor": 0.4145703125,
+          "eligible": true,
+          "guard_limit": 2.830537796020508,
+          "guard_loss": 3.3059816360473633,
+          "guard_ok": false,
+          "objective": 0.07173462957143784,
+          "promoted": false,
+          "step": 30,
+          "train_loss": 0.015328424982726574
+        },
+        {
+          "anchor_accuracy": 0.4150390625,
+          "anchor_floor": 0.4145703125,
+          "eligible": true,
+          "guard_limit": 2.830537796020508,
+          "guard_loss": 3.4037885665893555,
+          "guard_ok": false,
+          "objective": 0.07513704150915146,
+          "promoted": false,
+          "step": 35,
+          "train_loss": 0.002311103045940399
+        },
+        {
+          "anchor_accuracy": 0.4150390625,
+          "anchor_floor": 0.4145703125,
+          "eligible": true,
+          "guard_limit": 2.830537796020508,
+          "guard_loss": 3.424424409866333,
+          "guard_ok": false,
+          "objective": 0.07909103482961655,
+          "promoted": false,
+          "step": 40,
+          "train_loss": 0.17141520977020264
+        },
+        {
+          "anchor_accuracy": 0.4111328125,
+          "anchor_floor": 0.4145703125,
+          "eligible": false,
+          "guard_limit": 2.830537796020508,
+          "guard_loss": 3.3964478969573975,
+          "guard_ok": false,
+          "objective": 0.0852733850479126,
+          "promoted": false,
+          "step": 45,
+          "train_loss": 0.0007629906176589429
+        }
+      ],
+      "initial": {
+        "anchor_accuracy": 0.4345703125,
+        "guard_loss": 2.937695026397705,
+        "objective": 0.6515528559684753
+      },
+      "rejected_for_forgetting": 1,
+      "rejected_for_guard": 8,
+      "stopped_early": true,
+      "train_records": 9
+    },
+    "train_records_total": 12
+  },
+  "stage3_self_rft": {
+    "after": {
+      "pass_at_1": 0.8333333333333334,
+      "pass_at_rounds": 0.8333333333333334,
+      "rounds": 3,
+      "tasks": 6
+    },
+    "before": {
+      "pass_at_1": 0.8333333333333334,
+      "pass_at_rounds": 0.8333333333333334,
+      "rounds": 3,
+      "tasks": 6
+    },
+    "format": "ilaria-swyp-rft-report-v1",
+    "gain_pass_at_1": 0.0,
+    "gain_pass_at_rounds": 0.0,
+    "judge_cache_hits": 82,
+    "judge_total_calls": 109,
+    "repair_recoveries": 0,
+    "rollouts_attempted": 48,
+    "sleep": {
+      "accepted_updates": 0,
+      "best": {
+        "anchor_accuracy": 0.4326171875,
+        "guard_loss": 2.830537796020508,
+        "objective": 0.016024131327867508
+      },
+      "best_step": 0,
+      "dev_records": 3,
+      "history": [
+        {
+          "anchor_accuracy": 0.4326171875,
+          "eligible": true,
+          "guard_loss": 2.830537796020508,
+          "objective": 0.016024131327867508,
+          "promoted": true,
+          "step": 0
+        },
+        {
+          "anchor_accuracy": 0.431640625,
+          "anchor_floor": 0.4126171875,
+          "eligible": true,
+          "guard_limit": 2.830537796020508,
+          "guard_loss": 2.9463000297546387,
+          "guard_ok": false,
+          "objective": 0.0027428215835243464,
+          "promoted": false,
+          "step": 5,
+          "train_loss": 1.8202874660491943
+        },
+        {
+          "anchor_accuracy": 0.4189453125,
+          "anchor_floor": 0.4126171875,
+          "eligible": true,
+          "guard_limit": 2.830537796020508,
+          "guard_loss": 2.9706687927246094,
+          "guard_ok": false,
+          "objective": 0.005100354552268982,
+          "promoted": false,
+          "step": 10,
+          "train_loss": 0.4553739130496979
+        },
+        {
+          "anchor_accuracy": 0.4111328125,
+          "anchor_floor": 0.4126171875,
+          "eligible": false,
+          "guard_limit": 2.830537796020508,
+          "guard_loss": 3.0935921669006348,
+          "guard_ok": false,
+          "objective": 0.004054941236972809,
+          "promoted": false,
+          "step": 15,
+          "train_loss": 0.20726442337036133
+        },
+        {
+          "anchor_accuracy": 0.41015625,
+          "anchor_floor": 0.4126171875,
+          "eligible": false,
+          "guard_limit": 2.830537796020508,
+          "guard_loss": 3.306948661804199,
+          "guard_ok": false,
+          "objective": 0.0023723633494228125,
+          "promoted": false,
+          "step": 20,
+          "train_loss": 0.06458190828561783
+        },
+        {
+          "anchor_accuracy": 0.4150390625,
+          "anchor_floor": 0.4126171875,
+          "eligible": true,
+          "guard_limit": 2.830537796020508,
+          "guard_loss": 3.470541000366211,
+          "guard_ok": false,
+          "objective": 0.0009314716444350779,
+          "promoted": false,
+          "step": 25,
+          "train_loss": 0.04529998078942299
+        },
+        {
+          "anchor_accuracy": 0.408203125,
+          "anchor_floor": 0.4126171875,
+          "eligible": false,
+          "guard_limit": 2.830537796020508,
+          "guard_loss": 3.5385587215423584,
+          "guard_ok": false,
+          "objective": 0.0006916542770341039,
+          "promoted": false,
+          "step": 30,
+          "train_loss": 0.0030735707841813564
+        },
+        {
+          "anchor_accuracy": 0.404296875,
+          "anchor_floor": 0.4126171875,
+          "eligible": false,
+          "guard_limit": 2.830537796020508,
+          "guard_loss": 3.6122639179229736,
+          "guard_ok": false,
+          "objective": 0.0005185900372453034,
+          "promoted": false,
+          "step": 35,
+          "train_loss": 0.002891342854127288
+        },
+        {
+          "anchor_accuracy": 0.404296875,
+          "anchor_floor": 0.4126171875,
+          "eligible": false,
+          "guard_limit": 2.830537796020508,
+          "guard_loss": 3.574019193649292,
+          "guard_ok": false,
+          "objective": 0.00036278748302720487,
+          "promoted": false,
+          "step": 40,
+          "train_loss": 0.051300741732120514
+        }
+      ],
+      "initial": {
+        "anchor_accuracy": 0.4326171875,
+        "guard_loss": 2.830537796020508,
+        "objective": 0.016024131327867508
+      },
+      "rejected_for_forgetting": 5,
+      "rejected_for_guard": 8,
+      "stopped_early": true,
+      "train_records": 9
+    },
+    "status": "CONSOLIDATED",
+    "verified_unique_records": 12
+  },
+  "swyp_bin_sha256": "ca9178ec837ab0ab7ed5bd795b185b536c253f65426496f0a45e1deb2b3414da",
+  "total_gain_pass_at_1": 0.8333,
+  "total_gain_pass_at_rounds": 0.8333,
+  "train_tasks": 12,
+  "verifier_mode": "swyp-bin"
+}

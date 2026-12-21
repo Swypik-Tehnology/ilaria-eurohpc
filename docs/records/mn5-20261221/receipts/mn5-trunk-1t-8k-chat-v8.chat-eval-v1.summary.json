@@ -1,0 +1,68 @@
+{
+ "format": "ilaria-chat-eval-v1",
+ "model": "/gpfs/scratch/ehpc955/imc/runs/mn5-p6-trunk-1t-8k-chat-v8-swyp-rft/sft/imc.pt",
+ "decoding": {
+  "repetition_penalty": 1.0
+ },
+ "max_new": 160,
+ "device": "cuda",
+ "minutes": 3.6,
+ "scores": {
+  "ALL": {
+   "task": 0.718,
+   "language": 1.0,
+   "ended": 0.988,
+   "no_loop": 0.953,
+   "pass": 0.694,
+   "n": 170
+  },
+  "arith": {
+   "task": 0.5,
+   "language": 1.0,
+   "ended": 1.0,
+   "no_loop": 0.975,
+   "pass": 0.5,
+   "n": 40
+  },
+  "capital": {
+   "task": 0.975,
+   "language": 1.0,
+   "ended": 1.0,
+   "no_loop": 0.975,
+   "pass": 0.95,
+   "n": 40
+  },
+  "count": {
+   "task": 1.0,
+   "language": 1.0,
+   "ended": 1.0,
+   "no_loop": 1.0,
+   "pass": 1.0,
+   "n": 30
+  },
+  "grammar": {
+   "task": 0.7,
+   "language": 1.0,
+   "ended": 1.0,
+   "no_loop": 1.0,
+   "pass": 0.7,
+   "n": 10
+  },
+  "mult": {
+   "task": 0.65,
+   "language": 1.0,
+   "ended": 1.0,
+   "no_loop": 0.95,
+   "pass": 0.6,
+   "n": 20
+  },
+  "percent": {
+   "task": 0.433,
+   "language": 1.0,
+   "ended": 0.933,
+   "no_loop": 0.833,
+   "pass": 0.367,
+   "n": 30
+  }
+ }
+}

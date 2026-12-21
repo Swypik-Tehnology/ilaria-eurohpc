@@ -1,0 +1,1108 @@
+{
+  "format": "ilaria-device-swyp-train-v1",
+  "tasks": [
+    {
+      "contract": {
+        "effects": [],
+        "ensures": [
+          {
+            "args": [
+              {
+                "var": "result"
+              },
+              {
+                "args": [
+                  {
+                    "var": "c"
+                  },
+                  {
+                    "const": {
+                      "type": "i64",
+                      "value": "273"
+                    }
+                  }
+                ],
+                "op": "add"
+              }
+            ],
+            "op": "eq"
+          }
+        ],
+        "entry": "c_to_kelvin",
+        "inputs": [
+          {
+            "max": "150",
+            "min": "-50",
+            "name": "c",
+            "type": "i64"
+          }
+        ],
+        "max_steps": 100,
+        "requires": [],
+        "version": 1
+      },
+      "id": "dev-train-01-kelvin-offset",
+      "ref_source": "fn c_to_kelvin(c: i64) -> i64 { return c + 273; }",
+      "task": "Convert Celsius c to integer Kelvin approximation: return c + 273."
+    },
+    {
+      "contract": {
+        "effects": [],
+        "ensures": [
+          {
+            "args": [
+              {
+                "var": "result"
+              },
+              {
+                "args": [
+                  {
+                    "args": [
+                      {
+                        "const": {
+                          "type": "i64",
+                          "value": "256"
+                        }
+                      },
+                      {
+                        "var": "msb"
+                      }
+                    ],
+                    "op": "mul"
+                  },
+                  {
+                    "var": "lsb"
+                  }
+                ],
+                "op": "add"
+              }
+            ],
+            "op": "eq"
+          }
+        ],
+        "entry": "pack_u16_be",
+        "inputs": [
+          {
+            "max": "15",
+            "min": "0",
+            "name": "msb",
+            "type": "i64"
+          },
+          {
+            "max": "15",
+            "min": "0",
+            "name": "lsb",
+            "type": "i64"
+          }
+        ],
+        "max_steps": 100,
+        "requires": [],
+        "version": 1
+      },
+      "id": "dev-train-02-can-u16-be",
+      "ref_source": "fn pack_u16_be(msb: i64, lsb: i64) -> i64 { return 256 * msb + lsb; }",
+      "task": "Pack two unsigned bytes msb and lsb into a 16-bit big-endian integer: return 256 * msb + lsb."
+    },
+    {
+      "contract": {
+        "effects": [],
+        "ensures": [
+          {
+            "args": [
+              {
+                "var": "result"
+              },
+              {
+                "args": [
+                  {
+                    "const": {
+                      "type": "i64",
+                      "value": "5"
+                    }
+                  },
+                  {
+                    "var": "raw"
+                  }
+                ],
+                "op": "mul"
+              }
+            ],
+            "op": "eq"
+          }
+        ],
+        "entry": "adc_to_mv",
+        "inputs": [
+          {
+            "max": "200",
+            "min": "0",
+            "name": "raw",
+            "type": "i64"
+          }
+        ],
+        "max_steps": 100,
+        "requires": [],
+        "version": 1
+      },
+      "id": "dev-train-03-adc-mv",
+      "ref_source": "fn adc_to_mv(raw: i64) -> i64 { return 5 * raw; }",
+      "task": "Scale raw ADC count raw by 5 mV per LSB: return 5 * raw."
+    },
+    {
+      "contract": {
+        "effects": [],
+        "ensures": [
+          {
+            "args": [
+              {
+                "var": "result"
+              },
+              {
+                "args": [
+                  {
+                    "var": "raw"
+                  },
+                  {
+                    "const": {
+                      "type": "i64",
+                      "value": "2"
+                    }
+                  }
+                ],
+                "op": "div"
+              }
+            ],
+            "op": "eq"
+          }
+        ],
+        "entry": "half_scale",
+        "inputs": [
+          {
+            "max": "200",
+            "min": "0",
+            "name": "raw",
+            "type": "i64"
+          }
+        ],
+        "max_steps": 100,
+        "requires": [],
+        "version": 1
+      },
+      "id": "dev-train-04-half-scale",
+      "ref_source": "fn half_scale(raw: i64) -> i64 { return raw / 2; }",
+      "task": "Return raw divided by 2."
+    },
+    {
+      "contract": {
+        "effects": [],
+        "ensures": [
+          {
+            "args": [
+              {
+                "var": "result"
+              },
+              {
+                "const": {
+                  "type": "i64",
+                  "value": "0"
+                }
+              }
+            ],
+            "op": "ge"
+          },
+          {
+            "args": [
+              {
+                "var": "result"
+              },
+              {
+                "const": {
+                  "type": "i64",
+                  "value": "50"
+                }
+              }
+            ],
+            "op": "le"
+          },
+          {
+            "args": [
+              {
+                "args": [
+                  {
+                    "var": "x"
+                  },
+                  {
+                    "const": {
+                      "type": "i64",
+                      "value": "0"
+                    }
+                  }
+                ],
+                "op": "ge"
+              },
+              {
+                "args": [
+                  {
+                    "var": "result"
+                  },
+                  {
+                    "const": {
+                      "type": "i64",
+                      "value": "0"
+                    }
+                  }
+                ],
+                "op": "eq"
+              }
+            ],
+            "op": "or"
+          },
+          {
+            "args": [
+              {
+                "args": [
+                  {
+                    "var": "x"
+                  },
+                  {
+                    "const": {
+                      "type": "i64",
+                      "value": "50"
+                    }
+                  }
+                ],
+                "op": "le"
+              },
+              {
+                "args": [
+                  {
+                    "var": "result"
+                  },
+                  {
+                    "const": {
+                      "type": "i64",
+                      "value": "50"
+                    }
+                  }
+                ],
+                "op": "eq"
+              }
+            ],
+            "op": "or"
+          },
+          {
+            "args": [
+              {
+                "args": [
+                  {
+                    "var": "x"
+                  },
+                  {
+                    "const": {
+                      "type": "i64",
+                      "value": "0"
+                    }
+                  }
+                ],
+                "op": "lt"
+              },
+              {
+                "args": [
+                  {
+                    "args": [
+                      {
+                        "var": "x"
+                      },
+                      {
+                        "const": {
+                          "type": "i64",
+                          "value": "50"
+                        }
+                      }
+                    ],
+                    "op": "gt"
+                  },
+                  {
+                    "args": [
+                      {
+                        "var": "result"
+                      },
+                      {
+                        "var": "x"
+                      }
+                    ],
+                    "op": "eq"
+                  }
+                ],
+                "op": "or"
+              }
+            ],
+            "op": "or"
+          }
+        ],
+        "entry": "clamp_0_50",
+        "inputs": [
+          {
+            "max": "80",
+            "min": "-30",
+            "name": "x",
+            "type": "i64"
+          }
+        ],
+        "max_steps": 100,
+        "requires": [],
+        "version": 1
+      },
+      "id": "dev-train-05-clamp-nonneg",
+      "ref_source": "fn clamp_0_50(x: i64) -> i64 { if x < 0 { return 0; } if x > 50 { return 50; } return x; }",
+      "task": "Clamp signed sensor delta x into [0, 50]."
+    },
+    {
+      "contract": {
+        "effects": [],
+        "ensures": [
+          {
+            "args": [
+              {
+                "args": [
+                  {
+                    "var": "result"
+                  },
+                  {
+                    "const": {
+                      "type": "i64",
+                      "value": "0"
+                    }
+                  }
+                ],
+                "op": "eq"
+              },
+              {
+                "args": [
+                  {
+                    "var": "result"
+                  },
+                  {
+                    "const": {
+                      "type": "i64",
+                      "value": "1"
+                    }
+                  }
+                ],
+                "op": "eq"
+              }
+            ],
+            "op": "or"
+          },
+          {
+            "args": [
+              {
+                "args": [
+                  {
+                    "var": "err"
+                  },
+                  {
+                    "const": {
+                      "type": "i64",
+                      "value": "96"
+                    }
+                  }
+                ],
+                "op": "lt"
+              },
+              {
+                "args": [
+                  {
+                    "var": "result"
+                  },
+                  {
+                    "const": {
+                      "type": "i64",
+                      "value": "1"
+                    }
+                  }
+                ],
+                "op": "eq"
+              }
+            ],
+            "op": "or"
+          },
+          {
+            "args": [
+              {
+                "args": [
+                  {
+                    "var": "err"
+                  },
+                  {
+                    "const": {
+                      "type": "i64",
+                      "value": "96"
+                    }
+                  }
+                ],
+                "op": "ge"
+              },
+              {
+                "args": [
+                  {
+                    "var": "result"
+                  },
+                  {
+                    "const": {
+                      "type": "i64",
+                      "value": "0"
+                    }
+                  }
+                ],
+                "op": "eq"
+              }
+            ],
+            "op": "or"
+          }
+        ],
+        "entry": "is_can_warn",
+        "inputs": [
+          {
+            "max": "160",
+            "min": "0",
+            "name": "err",
+            "type": "i64"
+          }
+        ],
+        "max_steps": 100,
+        "requires": [],
+        "version": 1
+      },
+      "id": "dev-train-06-can-warn-flag",
+      "ref_source": "fn is_can_warn(err: i64) -> i64 { if err >= 96 { return 1; } return 0; }",
+      "task": "Return 1 if CAN error counter err >= 96 (ERROR-WARNING), else 0."
+    },
+    {
+      "contract": {
+        "effects": [],
+        "ensures": [
+          {
+            "args": [
+              {
+                "args": [
+                  {
+                    "var": "idx"
+                  },
+                  {
+                    "const": {
+                      "type": "i64",
+                      "value": "7"
+                    }
+                  }
+                ],
+                "op": "eq"
+              },
+              {
+                "args": [
+                  {
+                    "var": "result"
+                  },
+                  {
+                    "args": [
+                      {
+                        "var": "idx"
+                      },
+                      {
+                        "const": {
+                          "type": "i64",
+                          "value": "1"
+                        }
+                      }
+                    ],
+                    "op": "add"
+                  }
+                ],
+                "op": "eq"
+              }
+            ],
+            "op": "or"
+          },
+          {
+            "args": [
+              {
+                "args": [
+                  {
+                    "var": "idx"
+                  },
+                  {
+                    "const": {
+                      "type": "i64",
+                      "value": "7"
+                    }
+                  }
+                ],
+                "op": "ne"
+              },
+              {
+                "args": [
+                  {
+                    "var": "result"
+                  },
+                  {
+                    "const": {
+                      "type": "i64",
+                      "value": "0"
+                    }
+                  }
+                ],
+                "op": "eq"
+              }
+            ],
+            "op": "or"
+          }
+        ],
+        "entry": "ring8_next",
+        "inputs": [
+          {
+            "max": "7",
+            "min": "0",
+            "name": "idx",
+            "type": "i64"
+          }
+        ],
+        "max_steps": 100,
+        "requires": [],
+        "version": 1
+      },
+      "id": "dev-train-07-ring8-next",
+      "ref_source": "fn ring8_next(idx: i64) -> i64 { if idx == 7 { return 0; } return idx + 1; }",
+      "task": "Advance an 8-slot buffer index idx in [0, 7] by 1 with wrap-around to 0."
+    },
+    {
+      "contract": {
+        "effects": [],
+        "ensures": [
+          {
+            "args": [
+              {
+                "args": [
+                  {
+                    "var": "op_code"
+                  },
+                  {
+                    "const": {
+                      "type": "i64",
+                      "value": "0"
+                    }
+                  }
+                ],
+                "op": "ne"
+              },
+              {
+                "args": [
+                  {
+                    "var": "result"
+                  },
+                  {
+                    "const": {
+                      "type": "i64",
+                      "value": "1"
+                    }
+                  }
+                ],
+                "op": "eq"
+              }
+            ],
+            "op": "or"
+          },
+          {
+            "args": [
+              {
+                "args": [
+                  {
+                    "var": "op_code"
+                  },
+                  {
+                    "const": {
+                      "type": "i64",
+                      "value": "0"
+                    }
+                  }
+                ],
+                "op": "eq"
+              },
+              {
+                "args": [
+                  {
+                    "var": "result"
+                  },
+                  {
+                    "const": {
+                      "type": "i64",
+                      "value": "0"
+                    }
+                  }
+                ],
+                "op": "eq"
+              }
+            ],
+            "op": "or"
+          }
+        ],
+        "entry": "allow_readonly_only",
+        "inputs": [
+          {
+            "max": "15",
+            "min": "0",
+            "name": "op_code",
+            "type": "i64"
+          }
+        ],
+        "max_steps": 100,
+        "requires": [],
+        "version": 1
+      },
+      "id": "dev-train-08-ro-only-gate",
+      "ref_source": "fn allow_readonly_only(op_code: i64) -> i64 { if op_code == 0 { return 1; } return 0; }",
+      "task": "Allow read-only query (op_code == 0 -> return 1) and deny any mutation (op_code != 0 -> return 0)."
+    },
+    {
+      "contract": {
+        "effects": [],
+        "ensures": [
+          {
+            "args": [
+              {
+                "var": "result"
+              },
+              {
+                "args": [
+                  {
+                    "args": [
+                      {
+                        "var": "s1"
+                      },
+                      {
+                        "var": "s2"
+                      }
+                    ],
+                    "op": "add"
+                  },
+                  {
+                    "const": {
+                      "type": "i64",
+                      "value": "2"
+                    }
+                  }
+                ],
+                "op": "div"
+              }
+            ],
+            "op": "eq"
+          }
+        ],
+        "entry": "sensor_avg2",
+        "inputs": [
+          {
+            "max": "40",
+            "min": "0",
+            "name": "s1",
+            "type": "i64"
+          },
+          {
+            "max": "40",
+            "min": "0",
+            "name": "s2",
+            "type": "i64"
+          }
+        ],
+        "max_steps": 100,
+        "requires": [],
+        "version": 1
+      },
+      "id": "dev-train-09-sensor-avg2",
+      "ref_source": "fn sensor_avg2(s1: i64, s2: i64) -> i64 { return (s1 + s2) / 2; }",
+      "task": "Return integer mean (s1 + s2) / 2 of two non-negative sensor readings."
+    },
+    {
+      "contract": {
+        "effects": [],
+        "ensures": [
+          {
+            "args": [
+              {
+                "var": "result"
+              },
+              {
+                "args": [
+                  {
+                    "var": "raw"
+                  },
+                  {
+                    "const": {
+                      "type": "i64",
+                      "value": "125"
+                    }
+                  }
+                ],
+                "op": "sub"
+              }
+            ],
+            "op": "eq"
+          }
+        ],
+        "entry": "j1939_torque_pct",
+        "inputs": [
+          {
+            "max": "250",
+            "min": "0",
+            "name": "raw",
+            "type": "i64"
+          }
+        ],
+        "max_steps": 100,
+        "requires": [],
+        "version": 1
+      },
+      "id": "dev-train-10-torque-offset",
+      "ref_source": "fn j1939_torque_pct(raw: i64) -> i64 { return raw - 125; }",
+      "task": "Decode J1939 percent torque byte raw with -125% offset: return raw - 125."
+    },
+    {
+      "contract": {
+        "effects": [],
+        "ensures": [
+          {
+            "args": [
+              {
+                "var": "result"
+              },
+              {
+                "args": [
+                  {
+                    "var": "raw"
+                  },
+                  {
+                    "const": {
+                      "type": "i64",
+                      "value": "2"
+                    }
+                  }
+                ],
+                "op": "div"
+              }
+            ],
+            "op": "eq"
+          }
+        ],
+        "entry": "wheel_kph",
+        "inputs": [
+          {
+            "max": "500",
+            "min": "0",
+            "name": "raw",
+            "type": "i64"
+          }
+        ],
+        "max_steps": 100,
+        "requires": [],
+        "version": 1
+      },
+      "id": "dev-train-11-speed-kph-half",
+      "ref_source": "fn wheel_kph(raw: i64) -> i64 { return raw / 2; }",
+      "task": "Decode wheel speed in km/h from 0.5 km/h resolution value raw: return raw / 2."
+    },
+    {
+      "contract": {
+        "effects": [],
+        "ensures": [
+          {
+            "args": [
+              {
+                "var": "result"
+              },
+              {
+                "args": [
+                  {
+                    "var": "tec"
+                  },
+                  {
+                    "var": "rec"
+                  }
+                ],
+                "op": "add"
+              }
+            ],
+            "op": "eq"
+          }
+        ],
+        "entry": "can_err_total",
+        "inputs": [
+          {
+            "max": "50",
+            "min": "0",
+            "name": "tec",
+            "type": "i64"
+          },
+          {
+            "max": "50",
+            "min": "0",
+            "name": "rec",
+            "type": "i64"
+          }
+        ],
+        "max_steps": 100,
+        "requires": [],
+        "version": 1
+      },
+      "id": "dev-train-12-err-sum",
+      "ref_source": "fn can_err_total(tec: i64, rec: i64) -> i64 { return tec + rec; }",
+      "task": "Return total CAN bus error count tec + rec."
+    },
+    {
+      "contract": {
+        "effects": [],
+        "ensures": [
+          {
+            "args": [
+              {
+                "var": "result"
+              },
+              {
+                "const": {
+                  "type": "i64",
+                  "value": "0"
+                }
+              }
+            ],
+            "op": "ge"
+          },
+          {
+            "args": [
+              {
+                "args": [
+                  {
+                    "var": "rpm"
+                  },
+                  {
+                    "var": "limit"
+                  }
+                ],
+                "op": "le"
+              },
+              {
+                "args": [
+                  {
+                    "var": "result"
+                  },
+                  {
+                    "args": [
+                      {
+                        "var": "rpm"
+                      },
+                      {
+                        "var": "limit"
+                      }
+                    ],
+                    "op": "sub"
+                  }
+                ],
+                "op": "eq"
+              }
+            ],
+            "op": "or"
+          },
+          {
+            "args": [
+              {
+                "args": [
+                  {
+                    "var": "rpm"
+                  },
+                  {
+                    "var": "limit"
+                  }
+                ],
+                "op": "gt"
+              },
+              {
+                "args": [
+                  {
+                    "var": "result"
+                  },
+                  {
+                    "const": {
+                      "type": "i64",
+                      "value": "0"
+                    }
+                  }
+                ],
+                "op": "eq"
+              }
+            ],
+            "op": "or"
+          }
+        ],
+        "entry": "rpm_excess",
+        "inputs": [
+          {
+            "max": "80",
+            "min": "0",
+            "name": "rpm",
+            "type": "i64"
+          },
+          {
+            "max": "60",
+            "min": "20",
+            "name": "limit",
+            "type": "i64"
+          }
+        ],
+        "max_steps": 100,
+        "requires": [],
+        "version": 1
+      },
+      "id": "dev-train-13-rpm-excess",
+      "ref_source": "fn rpm_excess(rpm: i64, limit: i64) -> i64 { if rpm > limit { return rpm - limit; } return 0; }",
+      "task": "Return rpm - limit if rpm > limit, else return 0."
+    },
+    {
+      "contract": {
+        "effects": [],
+        "ensures": [
+          {
+            "args": [
+              {
+                "var": "result"
+              },
+              {
+                "args": [
+                  {
+                    "const": {
+                      "type": "i64",
+                      "value": "1000"
+                    }
+                  },
+                  {
+                    "var": "ma"
+                  }
+                ],
+                "op": "mul"
+              }
+            ],
+            "op": "eq"
+          }
+        ],
+        "entry": "ma_to_ua",
+        "inputs": [
+          {
+            "max": "200",
+            "min": "0",
+            "name": "ma",
+            "type": "i64"
+          }
+        ],
+        "max_steps": 100,
+        "requires": [],
+        "version": 1
+      },
+      "id": "dev-train-14-ma-to-ua",
+      "ref_source": "fn ma_to_ua(ma: i64) -> i64 { return 1000 * ma; }",
+      "task": "Convert milliamps ma to microamps: return 1000 * ma."
+    },
+    {
+      "contract": {
+        "effects": [],
+        "ensures": [
+          {
+            "args": [
+              {
+                "var": "result"
+              },
+              {
+                "args": [
+                  {
+                    "var": "b"
+                  },
+                  {
+                    "const": {
+                      "type": "i64",
+                      "value": "16"
+                    }
+                  }
+                ],
+                "op": "div"
+              }
+            ],
+            "op": "eq"
+          }
+        ],
+        "entry": "high_nibble",
+        "inputs": [
+          {
+            "max": "255",
+            "min": "0",
+            "name": "b",
+            "type": "i64"
+          }
+        ],
+        "max_steps": 100,
+        "requires": [],
+        "version": 1
+      },
+      "id": "dev-train-15-high-nibble",
+      "ref_source": "fn high_nibble(b: i64) -> i64 { return b / 16; }",
+      "task": "Extract upper nibble of unsigned byte b (0..255): return b / 16."
+    },
+    {
+      "contract": {
+        "effects": [],
+        "ensures": [
+          {
+            "args": [
+              {
+                "var": "result"
+              },
+              {
+                "args": [
+                  {
+                    "args": [
+                      {
+                        "const": {
+                          "type": "i64",
+                          "value": "2"
+                        }
+                      },
+                      {
+                        "var": "raw"
+                      }
+                    ],
+                    "op": "mul"
+                  },
+                  {
+                    "const": {
+                      "type": "i64",
+                      "value": "10"
+                    }
+                  }
+                ],
+                "op": "sub"
+              }
+            ],
+            "op": "eq"
+          }
+        ],
+        "entry": "cal_2x_m10",
+        "inputs": [
+          {
+            "max": "100",
+            "min": "-50",
+            "name": "raw",
+            "type": "i64"
+          }
+        ],
+        "max_steps": 100,
+        "requires": [],
+        "version": 1
+      },
+      "id": "dev-train-16-affine-gain",
+      "ref_source": "fn cal_2x_m10(raw: i64) -> i64 { return 2 * raw - 10; }",
+      "task": "Compute calibrated sensor reading 2 * raw - 10."
+    }
+  ]
+}

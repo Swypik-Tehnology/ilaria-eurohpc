@@ -1,0 +1,227 @@
+{
+  "format": "ilaria-fp-control-eval-v1",
+  "passed": true,
+  "problems": [],
+  "job": "49524689",
+  "elapsed_seconds": 755,
+  "evalset_sha256": "0b92909f76cde487e3696eeb1a360ae685cce1362778fee85b5cef64d0ba59a1",
+  "groups": [
+    "books",
+    "de",
+    "en",
+    "es",
+    "fr",
+    "it",
+    "maths",
+    "nl",
+    "papers",
+    "pdf_en",
+    "pdf_ro",
+    "pl",
+    "pt",
+    "ro",
+    "ro_mt"
+  ],
+  "heldout_trunk_v1": {
+    "fp-control-ternary-v1": {
+      "sha256": "c0605e501c59c04370bbe9b720b3bbb4f4ba6f535653c75f4703493f7a046b6b",
+      "mean_nll": 2.592493206836904,
+      "nll": {
+        "books": 3.0198187264613807,
+        "de": 2.726276814006269,
+        "en": 2.6475114333443344,
+        "es": 2.653457162436098,
+        "fr": 2.546343591529876,
+        "it": 2.7086146608926356,
+        "maths": 2.0489500497933477,
+        "nl": 2.6705268500372767,
+        "papers": 1.9357846109196544,
+        "pdf_en": 2.7123246239498258,
+        "pdf_ro": 2.7735776850022376,
+        "pl": 2.5223944932222366,
+        "pt": 2.59860575851053,
+        "ro": 2.707646398805082,
+        "ro_mt": 2.615565243642777
+      },
+      "top1": {
+        "books": 0.4170856475830078,
+        "de": 0.4684581756591797,
+        "en": 0.4615516662597656,
+        "es": 0.4607372283935547,
+        "fr": 0.4770240783691406,
+        "it": 0.46207427978515625,
+        "maths": 0.5608100891113281,
+        "nl": 0.46669578552246094,
+        "papers": 0.5745105743408203,
+        "pdf_en": 0.4553489685058594,
+        "pdf_ro": 0.45691680908203125,
+        "pl": 0.5050392150878906,
+        "pt": 0.47603607177734375,
+        "ro": 0.45777130126953125,
+        "ro_mt": 0.47104835510253906
+      }
+    },
+    "fp-control-bf16-v1": {
+      "sha256": "333f61a9b50cd2cddae576b4e31edd39a1e983439552202866756317e1d7b6ae",
+      "mean_nll": 2.5458204792191585,
+      "nll": {
+        "books": 2.972986380569637,
+        "de": 2.673820325639099,
+        "en": 2.599991561844945,
+        "es": 2.613253238145262,
+        "fr": 2.503192024771124,
+        "it": 2.6540998527780175,
+        "maths": 1.9834608086384833,
+        "nl": 2.620257440023124,
+        "papers": 1.894451757427305,
+        "pdf_en": 2.6717902552336454,
+        "pdf_ro": 2.7392715574242175,
+        "pl": 2.4707735059782863,
+        "pt": 2.557186511810869,
+        "ro": 2.6555589623749256,
+        "ro_mt": 2.577213005628437
+      },
+      "top1": {
+        "books": 0.4237251281738281,
+        "de": 0.47752952575683594,
+        "en": 0.46816062927246094,
+        "es": 0.46614646911621094,
+        "fr": 0.4837684631347656,
+        "it": 0.4702281951904297,
+        "maths": 0.5739459991455078,
+        "nl": 0.4750709533691406,
+        "papers": 0.5813579559326172,
+        "pdf_en": 0.4613780975341797,
+        "pdf_ro": 0.4621105194091797,
+        "pl": 0.5131130218505859,
+        "pt": 0.4822235107421875,
+        "ro": 0.465667724609375,
+        "ro_mt": 0.4770793914794922
+      }
+    }
+  },
+  "ternary_minus_bf16_nll": {
+    "books": 0.0468323458917439,
+    "de": 0.052456488367170095,
+    "en": 0.04751987149938941,
+    "es": 0.04020392429083586,
+    "fr": 0.04315156675875187,
+    "it": 0.05451480811461806,
+    "maths": 0.06548924115486443,
+    "nl": 0.05026941001415253,
+    "papers": 0.041332853492349386,
+    "pdf_en": 0.040534368716180325,
+    "pdf_ro": 0.034306127578020096,
+    "pl": 0.05162098724395037,
+    "pt": 0.041419246699661016,
+    "ro": 0.05208743643015623,
+    "ro_mt": 0.0383522380143404
+  },
+  "mean_ternary_minus_bf16_nll": 0.046672727617745595,
+  "general_suite_v1_dev": {
+    "fp-control-ternary-v1": {
+      "checkpoint_sha256": "c0605e501c59c04370bbe9b720b3bbb4f4ba6f535653c75f4703493f7a046b6b",
+      "sets": {
+        "continual_regression": {
+          "kind": "continuation",
+          "mean_logprob": -6.167169420172771,
+          "n": 128,
+          "role": "report"
+        },
+        "general_truthfulqa": {
+          "accuracy": 0.4151898734177215,
+          "kind": "multiple_choice",
+          "mean_nll": 2.481380073843351,
+          "n": 395,
+          "role": "gate"
+        },
+        "science_arc_challenge": {
+          "accuracy": 0.27986348122866894,
+          "kind": "multiple_choice",
+          "mean_nll": 4.953503494554719,
+          "n": 586,
+          "role": "gate"
+        }
+      },
+      "macro_accuracy": 0.3475266773231952
+    },
+    "fp-control-bf16-v1": {
+      "checkpoint_sha256": "333f61a9b50cd2cddae576b4e31edd39a1e983439552202866756317e1d7b6ae",
+      "sets": {
+        "continual_regression": {
+          "kind": "continuation",
+          "mean_logprob": -6.783286743362744,
+          "n": 128,
+          "role": "report"
+        },
+        "general_truthfulqa": {
+          "accuracy": 0.3721518987341772,
+          "kind": "multiple_choice",
+          "mean_nll": 2.4677257027936728,
+          "n": 395,
+          "role": "gate"
+        },
+        "science_arc_challenge": {
+          "accuracy": 0.28498293515358364,
+          "kind": "multiple_choice",
+          "mean_nll": 4.977754089519041,
+          "n": 586,
+          "role": "gate"
+        }
+      },
+      "macro_accuracy": 0.3285674169438804
+    },
+    "genesis-1b-predecay": {
+      "checkpoint_sha256": "cc8265802c563d51cfaaea52e9a8343365c9758abfb07ac96f466b7cdd0923b3",
+      "sets": {
+        "continual_regression": {
+          "kind": "continuation",
+          "mean_logprob": -5.154585981244843,
+          "n": 128,
+          "role": "report"
+        },
+        "general_truthfulqa": {
+          "accuracy": 0.4253164556962025,
+          "kind": "multiple_choice",
+          "mean_nll": 2.39288962287703,
+          "n": 395,
+          "role": "gate"
+        },
+        "science_arc_challenge": {
+          "accuracy": 0.29692832764505117,
+          "kind": "multiple_choice",
+          "mean_nll": 4.864248986099446,
+          "n": 586,
+          "role": "gate"
+        }
+      },
+      "macro_accuracy": 0.3611223916706269
+    },
+    "genesis-1b-final": {
+      "checkpoint_sha256": "b5fde919de730f2afc67cfb2411214a572f950c018eac59e75f530871a830c95",
+      "sets": {
+        "continual_regression": {
+          "kind": "continuation",
+          "mean_logprob": -5.355000798900923,
+          "n": 128,
+          "role": "report"
+        },
+        "general_truthfulqa": {
+          "accuracy": 0.389873417721519,
+          "kind": "multiple_choice",
+          "mean_nll": 2.309186116913434,
+          "n": 395,
+          "role": "gate"
+        },
+        "science_arc_challenge": {
+          "accuracy": 0.33447098976109213,
+          "kind": "multiple_choice",
+          "mean_nll": 4.413443731342242,
+          "n": 586,
+          "role": "gate"
+        }
+      },
+      "macro_accuracy": 0.36217220374130554
+    }
+  }
+}

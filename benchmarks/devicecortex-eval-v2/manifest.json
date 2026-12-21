@@ -1,0 +1,42 @@
+{
+  "format": "ilaria-devicecortex-eval-v2",
+  "heldout_total_items": 304,
+  "promotion_gate": {
+    "max_general_anchor_regression_pp": 1.0,
+    "must_beat_base_on_all_tracks": 4
+  },
+  "rft_train_contracts": {
+    "bytes": 26544,
+    "disjoint_from_heldout": true,
+    "filename": "device-swyp-train-v1.json",
+    "records": 16,
+    "sha256": "0a52a2859053883a7efe55eb8a7a24e59cba9d056e10eb83c58e2e6dfcdc7241"
+  },
+  "seed": 42018,
+  "tracks": {
+    "device-can-dbc-v1": {
+      "bytes": 40304,
+      "filename": "device-can-dbc-v1.jsonl",
+      "records": 80,
+      "sha256": "acc8ffc18b9561d04178d6235a86e3fc318813f0d1dda0cbe61613e6c02b5be5"
+    },
+    "device-obd-v1": {
+      "bytes": 48520,
+      "filename": "device-obd-v1.jsonl",
+      "records": 100,
+      "sha256": "61e4a947d42201a776a7bc09a90ec2051ac42d0202d0b85091e405ea22242936"
+    },
+    "device-os-v2": {
+      "bytes": 70940,
+      "filename": "device-os-v2.jsonl",
+      "records": 100,
+      "sha256": "8df1632820c48aa6a381e1063d92a4eaacd7a32cf1a18b159a57866fbf91a6e2"
+    },
+    "device-swyp-v1": {
+      "bytes": 52342,
+      "filename": "device-swyp-v1.json",
+      "records": 24,
+      "sha256": "64f9149f2d1eaaa0d2f745d1d1f671caa33ebb9f3b06c53389f8d3f8eb6541cf"
+    }
+  }
+}

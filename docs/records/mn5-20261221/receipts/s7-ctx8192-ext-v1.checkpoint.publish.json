@@ -1,0 +1,106 @@
+{
+  "best_export": {
+    "filename": "imc.pt",
+    "sha256": "d5bcbddb5b8f91094a732c54526f2c885e5f1654079ab7e8dcce21fe898a8977"
+  },
+  "best_val_loss": 2.101805377751589,
+  "checkpoint": {
+    "bytes": 12007569558,
+    "filename": "checkpoint.pt",
+    "sha256": "c0dbe7a5ce5dfc774859d03717e289dbffb9c5a63dd777df991c96accfb6a90b"
+  },
+  "format": "imc-checkpoint-publication-v1",
+  "signature": {
+    "arguments": {
+      "accum": 2,
+      "adam_eps": 1e-08,
+      "batch": 2,
+      "beta1": 0.9,
+      "beta2": 0.95,
+      "chunked_loss": true,
+      "compile": true,
+      "ctx": 8192,
+      "decay_end_frac": 1.0,
+      "decay_start_frac": 0.7,
+      "eval_every": 200,
+      "eval_iters": 32,
+      "ffn_act": "relu2",
+      "grad_checkpoint": false,
+      "grad_clip": 1.0,
+      "lr": 0.0003,
+      "lr_schedule": "wsd",
+      "min_lr": 3e-05,
+      "seed": 23,
+      "steps": 1431,
+      "target_tokens": 3000999936,
+      "ternary": true,
+      "warmup": 100,
+      "wd": 0.1,
+      "wd_zero_frac": 0.7
+    },
+    "data_sha256": "9669b76f61f30abfca7d123232455d4b0357d2f0a9f6bc308a815bd103728d76",
+    "dataset_manifest_sha256": "7eb75d42fb565b01d0be3c2e986a995519210bf258d1346159fbe574d8e11282",
+    "device": "cuda",
+    "imc_model_sha256": "b5dfe0ed154124a29c01cb87da1646dfd10852497648dcb2c783b7e328b22bbb",
+    "lineage": {
+      "format": "ilaria-imc-lineage-v1",
+      "genesis_sha256": "cc8265802c563d51cfaaea52e9a8343365c9758abfb07ac96f466b7cdd0923b3",
+      "operation": "train",
+      "params": {
+        "max_seq_len": [
+          2048,
+          8192
+        ],
+        "rope_theta": [
+          10000.0,
+          500000.0
+        ],
+        "stage": "context_extension"
+      },
+      "parents": [
+        {
+          "role": "init",
+          "sha256": "51ca66e01ae7447e0455bfbe3b86a5cb1ca67dea88f550bb06b34dceabf3472d"
+        }
+      ]
+    },
+    "lr_decay": "1-sqrt",
+    "numpy_version": "2.5.3",
+    "optimizer_impl": "adamw-fused",
+    "precision": "torch.bfloat16",
+    "stream_format": {
+      "format": "ilaria-shard-index-v1",
+      "sampler": "ilaria-shard-sampler-v2",
+      "train": {
+        "dtype": "uint16",
+        "eos_id": 61440,
+        "index": {
+          "index_sha256": "9669b76f61f30abfca7d123232455d4b0357d2f0a9f6bc308a815bd103728d76",
+          "shards": 3,
+          "split": "train",
+          "total_tokens": 3149539741
+        },
+        "vocab_size": 65536
+      },
+      "validation": {
+        "dtype": "uint16",
+        "eos_id": 61440,
+        "index": {
+          "index_sha256": "35b71692a8656ac7a5fc74b8d4fb43dc19479a9b85d411c3f445b639b4b1e634",
+          "shards": 3,
+          "split": "validation",
+          "total_tokens": 2278078047
+        },
+        "vocab_size": 65536
+      }
+    },
+    "tokenizer_freeze_sha256": "7e539724343adeb686a7515d40be1e2ce37428bf69b2cf2b865d7f9cafa78386",
+    "tokenizer_sha256": "527f2d30d673f368a83dfefcdc33c57a07848f4880bc60805a03bcce85941397",
+    "torch_version": "2.14.0+cu126",
+    "trainer_sha256": "2281b20281602cbe44ee9d1fcc8d502c36185f436e00e9c1c433fd4abbee5768",
+    "validation_sha256": "35b71692a8656ac7a5fc74b8d4fb43dc19479a9b85d411c3f445b639b4b1e634",
+    "world_size": 64
+  },
+  "step": 1431,
+  "tokens_seen": 3001024512
+}

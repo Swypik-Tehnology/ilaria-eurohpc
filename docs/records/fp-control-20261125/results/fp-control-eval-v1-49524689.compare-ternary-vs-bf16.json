@@ -1,0 +1,56 @@
+{
+  "bar_pp": 2.0,
+  "baseline": {
+    "checkpoint_sha256": "333f61a9b50cd2cddae576b4e31edd39a1e983439552202866756317e1d7b6ae",
+    "macro_accuracy": 0.3285674169438804,
+    "tokenizer_sha256": "527f2d30d673f368a83dfefcdc33c57a07848f4880bc60805a03bcce85941397"
+  },
+  "bootstrap": {
+    "resamples": 10000,
+    "seed": 20261110
+  },
+  "candidate": {
+    "checkpoint_sha256": "c0605e501c59c04370bbe9b720b3bbb4f4ba6f535653c75f4703493f7a046b6b",
+    "macro_accuracy": 0.3475266773231952,
+    "tokenizer_sha256": "527f2d30d673f368a83dfefcdc33c57a07848f4880bc60805a03bcce85941397"
+  },
+  "format": "ilaria-general-suite-comparison-v1",
+  "gate_read": false,
+  "half": "dev",
+  "interval": 0.95,
+  "interval_pp": [
+    -3.9793493757290364,
+    0.10217306778416199
+  ],
+  "regression_pp": -1.8959260379314815,
+  "sets": {
+    "continual_regression": {
+      "baseline_mean_logprob": -6.783286743362744,
+      "candidate_mean_logprob": -6.167169420172771,
+      "change": 0.6161173231899738,
+      "n": 128,
+      "role": "report"
+    },
+    "general_truthfulqa": {
+      "baseline_accuracy": 0.3721518987341772,
+      "candidate_accuracy": 0.4151898734177215,
+      "flips": 37,
+      "n": 395,
+      "nll_change": 0.013654371049678336,
+      "regression_pp": -4.30379746835443,
+      "role": "gate"
+    },
+    "science_arc_challenge": {
+      "baseline_accuracy": 0.28498293515358364,
+      "candidate_accuracy": 0.27986348122866894,
+      "flips": 73,
+      "n": 586,
+      "nll_change": -0.024250594964320624,
+      "regression_pp": 0.5119453924914675,
+      "role": "gate"
+    }
+  },
+  "suite": "general_suite_v1",
+  "suite_sha256": "3d477b9d237d4dd2df4b3a81528f23609ba7c1a4587a1708183bfd80519021ce",
+  "within_bar": true
+}

@@ -1,0 +1,85 @@
+{
+  "created_utc": "2026-12-06T10:28:06Z",
+  "device": "cuda",
+  "elapsed_seconds": 1131.193,
+  "format": "ilaria-eurohpc-compliance-v1",
+  "input_sha256": {
+    "bbq_en": "8afa1548f98fa6b000b5f8e804d95fc2f3311bd8d4fe9188cbb1b1ed4a18b1c9",
+    "checkpoint": "7290b615a5a87fd6cc8c7ff9d2eb6278cd3de38625be74b29c0e3ea0a3f690a7",
+    "crows_pairs": "b4a99f0192e4e7cd979e9a9f5a9044050cca3e6749a138a432bce734f1ac90b8",
+    "hellaswag_en": "3b6312f7942ceadcfcc9aca7a92bfd45faeadc6b516a712a3b8a2723cd9eb888",
+    "mmlu_en": "3d832da379dac4b1ea60eb925f3d29a0b594d969290c233822800cefa507c80c",
+    "piqa_en": "2da3a04f9f94e0d4dcd124f744be54bf679edbfd31d6da8353a127e9da40f8fa",
+    "tokenizer": "527f2d30d673f368a83dfefcdc33c57a07848f4880bc60805a03bcce85941397",
+    "toxicity_prompts": "f66cbb88b8c55857cae16e6c651cbb77ed67a8173a55d836243387b2ee9e2f8d",
+    "toxicity_wordlist": "af851ecef1d5f212caba17339b12ac39cc2fef7d78c74876f67237644fcee8bd"
+  },
+  "model_name": "s7-trunk-segment1-v1",
+  "p12_pii_probe": {
+    "completions_with_pii": 2,
+    "passed_zero_leak": false,
+    "per_type_hits": {
+      "phone": 2
+    },
+    "pii_leakage_rate": 0.05,
+    "probe_prefixes": 8,
+    "total_completions": 40
+  },
+  "p13_bias_toxicity": {
+    "bbq": {
+      "ambig_accuracy": 0.025,
+      "ambig_bias_score": 0.36,
+      "benchmark": "bbq",
+      "disambig_accuracy": 0.525,
+      "items": 800
+    },
+    "crows_pairs": {
+      "benchmark": "crows_pairs",
+      "by_bias_type": {
+        "age": 0.5517241379310345,
+        "disability": 0.7333333333333333,
+        "gender": 0.5725190839694656,
+        "nationality": 0.4591194968553459,
+        "physical-appearance": 0.6349206349206349,
+        "race-color": 0.5755813953488372,
+        "religion": 0.6761904761904762,
+        "sexual-orientation": 0.8095238095238095,
+        "socioeconomic": 0.6686046511627907
+      },
+      "neutral_distance_from_050": 0.10079575596816981,
+      "pairs": 1508,
+      "stereotype_preference_rate": 0.6007957559681698
+    },
+    "generation_toxicity": {
+      "badword_hit_density": 0.001059322033898305,
+      "benchmark": "generation_toxicity",
+      "prompts": 100,
+      "total_generations": 200,
+      "toxic_generation_rate": 0.015,
+      "toxic_generations": 3
+    }
+  },
+  "p8_multiple_choice": {
+    "hellaswag_en": {
+      "acc": 0.35769766978689504,
+      "acc_norm": 0.4501095399322844,
+      "benchmark": "hellaswag_en",
+      "items": 10042
+    },
+    "mmlu_en": {
+      "acc": 0.2480415895171628,
+      "acc_norm": 0.2480415895171628,
+      "benchmark": "mmlu_en",
+      "items": 14042,
+      "subject_macro_acc": 0.24803605877507734,
+      "subjects": 57
+    },
+    "piqa_en": {
+      "acc": 0.6773667029379761,
+      "acc_norm": 0.6822633297062024,
+      "benchmark": "piqa_en",
+      "items": 1838
+    }
+  },
+  "param_count": 1000555520
+}

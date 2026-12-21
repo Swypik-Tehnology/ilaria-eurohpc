@@ -1,0 +1,145 @@
+{
+  "compute_capability": [
+    9,
+    0
+  ],
+  "created_utc": "2026-12-01T21:40:02Z",
+  "dense_training_p5": {
+    "baseline_today": {
+      "agg_tok_per_sec": 234742.8,
+      "elapsed_seconds": 11.1673,
+      "hw_mode": "bf16",
+      "losses": [
+        11.590317,
+        11.583999,
+        11.110497,
+        11.101315,
+        10.685483,
+        10.709404,
+        10.350614
+      ],
+      "peak_gib": 42.45,
+      "tok_per_sec_per_gpu": 58685.7
+    },
+    "ctx": 2048,
+    "fp8_max_abs_loss_diff": 0.000122,
+    "fp8_speedup": 0.778,
+    "grad_accum": 8,
+    "max_abs_loss_diff": 0.002172,
+    "micro_batch": 8,
+    "params": 1000555520,
+    "preset": "imc-1b",
+    "speedup": 0.78,
+    "triton_u32_max_abs_loss_diff": 0.164529,
+    "triton_u32_speedup": 0.467,
+    "turbo_fast": {
+      "agg_tok_per_sec": 183050.2,
+      "elapsed_seconds": 14.3209,
+      "hw_mode": "fused_ste",
+      "losses": [
+        11.590304,
+        11.584449,
+        11.112669,
+        11.099679,
+        10.685692,
+        10.709401,
+        10.350777
+      ],
+      "peak_gib": 42.388,
+      "tok_per_sec_per_gpu": 45762.5
+    },
+    "turbo_fp8_tc": {
+      "agg_tok_per_sec": 182733.5,
+      "elapsed_seconds": 14.3457,
+      "hw_mode": "fp8",
+      "losses": [
+        11.590195,
+        NaN,
+        NaN,
+        NaN,
+        NaN,
+        NaN,
+        NaN
+      ],
+      "peak_gib": 51.537,
+      "tok_per_sec_per_gpu": 45683.4
+    },
+    "turbo_fused_ste": {
+      "agg_tok_per_sec": 183050.2,
+      "elapsed_seconds": 14.3209,
+      "hw_mode": "fused_ste",
+      "losses": [
+        11.590304,
+        11.584449,
+        11.112669,
+        11.099679,
+        10.685692,
+        10.709401,
+        10.350777
+      ],
+      "peak_gib": 42.388,
+      "tok_per_sec_per_gpu": 45762.5
+    },
+    "turbo_triton_u32": {
+      "agg_tok_per_sec": 109530.2,
+      "elapsed_seconds": 23.9335,
+      "hw_mode": "triton_u32",
+      "losses": [
+        11.59017,
+        11.583229,
+        10.997099,
+        11.172317,
+        10.70051,
+        10.873933,
+        10.499378
+      ],
+      "peak_gib": 55.594,
+      "tok_per_sec_per_gpu": 27382.6
+    }
+  },
+  "format": "ilaria-turbo-gpu-bench-v1",
+  "gpu_name": "NVIDIA H100",
+  "has_triton": true,
+  "moe_grouped_vs_nonzero": {
+    "active_params": 226575360,
+    "moe_grouped_turbo": {
+      "agg_tok_per_sec": 95781.2,
+      "peak_gib": 23.957,
+      "tok_per_sec_per_gpu": 23945.3
+    },
+    "moe_nonzero_today": {
+      "agg_tok_per_sec": 82851.1,
+      "peak_gib": 22.844,
+      "tok_per_sec_per_gpu": 20712.8
+    },
+    "num_experts": 8,
+    "speedup": 1.156,
+    "top_k": 2,
+    "total_params": 641811456
+  },
+  "teacher_distill_3b": {
+    "batch": 4,
+    "ctx": 2048,
+    "low_batch_m64_speedup": 1.746,
+    "packed_block_mib": 677.2971,
+    "preset": "imc-3b",
+    "speedup": 0.406,
+    "teacher_bf16_today": {
+      "agg_tok_per_sec": 257660.8,
+      "low_batch_m64_tok_s": 3396.4,
+      "model_gib": 6.216,
+      "peak_gib": 7.264,
+      "tok_per_sec_per_gpu": 64415.2
+    },
+    "teacher_packed_u32": {
+      "agg_tok_per_sec": 104579.4,
+      "low_batch_m64_tok_s": 5930.8,
+      "model_gib": 1.606,
+      "peak_gib": 4.498,
+      "tok_per_sec_per_gpu": 26144.8
+    },
+    "vram_reduction_x": 3.87
+  },
+  "torch_version": "2.14.0+cu126",
+  "world_size": 4
+}

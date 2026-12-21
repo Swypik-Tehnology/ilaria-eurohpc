@@ -1,0 +1,84 @@
+{
+  "evalset_sha256": "0b92909f76cde487e3696eeb1a360ae685cce1362778fee85b5cef64d0ba59a1",
+  "format": "ilaria-expert-eval-metrics-v1",
+  "models": {
+    "s7-trunk-segment1-v1": {
+      "config": {
+        "d_model": 2048,
+        "eos_token_id": 61440,
+        "ffn_act": "relu2",
+        "ffn_dim": 7104,
+        "max_seq_len": 2048,
+        "n_heads": 16,
+        "n_kv_heads": 4,
+        "n_layers": 16,
+        "norm_eps": 1e-05,
+        "rope_theta": 10000.0,
+        "subln": true,
+        "ternary": true,
+        "vocab_size": 65536
+      },
+      "lineage": {
+        "format": "ilaria-imc-lineage-v1",
+        "genesis_sha256": "cc8265802c563d51cfaaea52e9a8343365c9758abfb07ac96f466b7cdd0923b3",
+        "operation": "train",
+        "params": {},
+        "parents": [
+          {
+            "role": "init",
+            "sha256": "cc8265802c563d51cfaaea52e9a8343365c9758abfb07ac96f466b7cdd0923b3"
+          }
+        ]
+      },
+      "metrics": {
+        "ppl:group:books": 16.687407368693698,
+        "ppl:group:de": 13.874057724300336,
+        "ppl:group:en": 12.760798358575371,
+        "ppl:group:es": 13.103373470453459,
+        "ppl:group:fr": 11.785934602468346,
+        "ppl:group:it": 13.837561407051739,
+        "ppl:group:maths": 7.7633941491474,
+        "ppl:group:nl": 13.094718494629827,
+        "ppl:group:papers": 6.759745912315454,
+        "ppl:group:pdf_en": 13.77803461928446,
+        "ppl:group:pdf_ro": 14.405284108862448,
+        "ppl:group:pl": 11.461899713170881,
+        "ppl:group:pt": 12.412277186671266,
+        "ppl:group:ro": 13.993920342486561,
+        "ppl:group:ro_mt": 12.705970012411083,
+        "top1:group:books": 0.4395408630371094,
+        "top1:group:de": 0.48131370544433594,
+        "top1:group:en": 0.47290611267089844,
+        "top1:group:es": 0.47090911865234375,
+        "top1:group:fr": 0.4877948760986328,
+        "top1:group:it": 0.4726295471191406,
+        "top1:group:maths": 0.5616130828857422,
+        "top1:group:nl": 0.48021888732910156,
+        "top1:group:papers": 0.5775775909423828,
+        "top1:group:pdf_en": 0.46474647521972656,
+        "top1:group:pdf_ro": 0.4687652587890625,
+        "top1:group:pl": 0.515869140625,
+        "top1:group:pt": 0.48615264892578125,
+        "top1:group:ro": 0.465728759765625,
+        "top1:group:ro_mt": 0.4805622100830078,
+        "val_loss:group:books": 2.8146543852053583,
+        "val_loss:group:de": 2.630020745564252,
+        "val_loss:group:en": 2.546377843245864,
+        "val_loss:group:es": 2.572869713883847,
+        "val_loss:group:fr": 2.4669068376533687,
+        "val_loss:group:it": 2.627386735752225,
+        "val_loss:group:maths": 2.049419628921896,
+        "val_loss:group:nl": 2.572208980564028,
+        "val_loss:group:papers": 1.9109853024128824,
+        "val_loss:group:pdf_en": 2.623075629817322,
+        "val_loss:group:pdf_ro": 2.667595091275871,
+        "val_loss:group:pl": 2.4390284665860236,
+        "val_loss:group:pt": 2.5186860784888268,
+        "val_loss:group:ro": 2.6386229740455747,
+        "val_loss:group:ro_mt": 2.5420719627290964
+      },
+      "path": "/gpfs/scratch/ehpc955/imc/runs/s7-trunk-segment1-v1/imc.pt",
+      "sha256": "7290b615a5a87fd6cc8c7ff9d2eb6278cd3de38625be74b29c0e3ea0a3f690a7"
+    }
+  }
+}

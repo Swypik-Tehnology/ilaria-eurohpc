@@ -1,0 +1,2107 @@
+{
+  "format": "ilaria-device-swyp-v1",
+  "tasks": [
+    {
+      "contract": {
+        "effects": [],
+        "ensures": [
+          {
+            "args": [
+              {
+                "var": "result"
+              },
+              {
+                "args": [
+                  {
+                    "var": "a"
+                  },
+                  {
+                    "const": {
+                      "type": "i64",
+                      "value": "40"
+                    }
+                  }
+                ],
+                "op": "sub"
+              }
+            ],
+            "op": "eq"
+          }
+        ],
+        "entry": "obd_coolant_c",
+        "inputs": [
+          {
+            "max": "255",
+            "min": "0",
+            "name": "a",
+            "type": "i64"
+          }
+        ],
+        "max_steps": 100,
+        "requires": [],
+        "version": 1
+      },
+      "id": "dev-swyp-01-obd-coolant",
+      "ref_source": "fn obd_coolant_c(a: i64) -> i64 { return a - 40; }",
+      "task": "Decode OBD-II PID 0x05 coolant temperature in degC from byte a: return a - 40."
+    },
+    {
+      "contract": {
+        "effects": [],
+        "ensures": [
+          {
+            "args": [
+              {
+                "var": "result"
+              },
+              {
+                "args": [
+                  {
+                    "const": {
+                      "type": "i64",
+                      "value": "3"
+                    }
+                  },
+                  {
+                    "var": "a"
+                  }
+                ],
+                "op": "mul"
+              }
+            ],
+            "op": "eq"
+          }
+        ],
+        "entry": "obd_fuel_kpa",
+        "inputs": [
+          {
+            "max": "255",
+            "min": "0",
+            "name": "a",
+            "type": "i64"
+          }
+        ],
+        "max_steps": 100,
+        "requires": [],
+        "version": 1
+      },
+      "id": "dev-swyp-02-obd-fuel-kpa",
+      "ref_source": "fn obd_fuel_kpa(a: i64) -> i64 { return 3 * a; }",
+      "task": "Decode OBD-II PID 0x0A fuel gauge pressure in kPa from byte a: return 3 * a."
+    },
+    {
+      "contract": {
+        "effects": [],
+        "ensures": [
+          {
+            "args": [
+              {
+                "var": "result"
+              },
+              {
+                "args": [
+                  {
+                    "args": [
+                      {
+                        "args": [
+                          {
+                            "const": {
+                              "type": "i64",
+                              "value": "256"
+                            }
+                          },
+                          {
+                            "var": "hi"
+                          }
+                        ],
+                        "op": "mul"
+                      },
+                      {
+                        "var": "lo"
+                      }
+                    ],
+                    "op": "add"
+                  },
+                  {
+                    "const": {
+                      "type": "i64",
+                      "value": "4"
+                    }
+                  }
+                ],
+                "op": "div"
+              }
+            ],
+            "op": "eq"
+          }
+        ],
+        "entry": "obd_rpm",
+        "inputs": [
+          {
+            "max": "31",
+            "min": "0",
+            "name": "hi",
+            "type": "i64"
+          },
+          {
+            "max": "31",
+            "min": "0",
+            "name": "lo",
+            "type": "i64"
+          }
+        ],
+        "max_steps": 100,
+        "requires": [],
+        "version": 1
+      },
+      "id": "dev-swyp-03-obd-rpm",
+      "ref_source": "fn obd_rpm(hi: i64, lo: i64) -> i64 { return (256 * hi + lo) / 4; }",
+      "task": "Decode OBD-II PID 0x0C integer RPM from bytes hi and lo: return (256 * hi + lo) / 4."
+    },
+    {
+      "contract": {
+        "effects": [],
+        "ensures": [
+          {
+            "args": [
+              {
+                "var": "result"
+              },
+              {
+                "args": [
+                  {
+                    "args": [
+                      {
+                        "var": "a"
+                      },
+                      {
+                        "const": {
+                          "type": "i64",
+                          "value": "2"
+                        }
+                      }
+                    ],
+                    "op": "div"
+                  },
+                  {
+                    "const": {
+                      "type": "i64",
+                      "value": "64"
+                    }
+                  }
+                ],
+                "op": "sub"
+              }
+            ],
+            "op": "eq"
+          }
+        ],
+        "entry": "obd_timing_deg",
+        "inputs": [
+          {
+            "max": "255",
+            "min": "0",
+            "name": "a",
+            "type": "i64"
+          }
+        ],
+        "max_steps": 100,
+        "requires": [],
+        "version": 1
+      },
+      "id": "dev-swyp-04-obd-timing",
+      "ref_source": "fn obd_timing_deg(a: i64) -> i64 { return a / 2 - 64; }",
+      "task": "Decode OBD-II PID 0x0E integer timing advance in degrees from byte a: return a / 2 - 64."
+    },
+    {
+      "contract": {
+        "effects": [],
+        "ensures": [
+          {
+            "args": [
+              {
+                "var": "result"
+              },
+              {
+                "args": [
+                  {
+                    "args": [
+                      {
+                        "const": {
+                          "type": "i64",
+                          "value": "256"
+                        }
+                      },
+                      {
+                        "var": "hi"
+                      }
+                    ],
+                    "op": "mul"
+                  },
+                  {
+                    "var": "lo"
+                  }
+                ],
+                "op": "add"
+              }
+            ],
+            "op": "eq"
+          }
+        ],
+        "entry": "obd_ecu_mv",
+        "inputs": [
+          {
+            "max": "31",
+            "min": "0",
+            "name": "hi",
+            "type": "i64"
+          },
+          {
+            "max": "31",
+            "min": "0",
+            "name": "lo",
+            "type": "i64"
+          }
+        ],
+        "max_steps": 100,
+        "requires": [],
+        "version": 1
+      },
+      "id": "dev-swyp-05-obd-ecu-mv",
+      "ref_source": "fn obd_ecu_mv(hi: i64, lo: i64) -> i64 { return 256 * hi + lo; }",
+      "task": "Combine OBD-II PID 0x42 bytes hi and lo into millivolts: return 256 * hi + lo."
+    },
+    {
+      "contract": {
+        "effects": [],
+        "ensures": [
+          {
+            "args": [
+              {
+                "var": "result"
+              },
+              {
+                "args": [
+                  {
+                    "const": {
+                      "type": "i64",
+                      "value": "10"
+                    }
+                  },
+                  {
+                    "args": [
+                      {
+                        "args": [
+                          {
+                            "const": {
+                              "type": "i64",
+                              "value": "256"
+                            }
+                          },
+                          {
+                            "var": "hi"
+                          }
+                        ],
+                        "op": "mul"
+                      },
+                      {
+                        "var": "lo"
+                      }
+                    ],
+                    "op": "add"
+                  }
+                ],
+                "op": "mul"
+              }
+            ],
+            "op": "eq"
+          }
+        ],
+        "entry": "obd_rail_kpa",
+        "inputs": [
+          {
+            "max": "15",
+            "min": "0",
+            "name": "hi",
+            "type": "i64"
+          },
+          {
+            "max": "31",
+            "min": "0",
+            "name": "lo",
+            "type": "i64"
+          }
+        ],
+        "max_steps": 100,
+        "requires": [],
+        "version": 1
+      },
+      "id": "dev-swyp-06-obd-rail-kpa",
+      "ref_source": "fn obd_rail_kpa(hi: i64, lo: i64) -> i64 { return 10 * (256 * hi + lo); }",
+      "task": "Decode OBD-II PID 0x23 diesel rail gauge pressure in kPa: return 10 * (256 * hi + lo)."
+    },
+    {
+      "contract": {
+        "effects": [],
+        "ensures": [
+          {
+            "args": [
+              {
+                "var": "result"
+              },
+              {
+                "args": [
+                  {
+                    "args": [
+                      {
+                        "var": "raw"
+                      },
+                      {
+                        "var": "scale"
+                      }
+                    ],
+                    "op": "mul"
+                  },
+                  {
+                    "var": "offset"
+                  }
+                ],
+                "op": "add"
+              }
+            ],
+            "op": "eq"
+          }
+        ],
+        "entry": "can_scale_offset",
+        "inputs": [
+          {
+            "max": "20",
+            "min": "-20",
+            "name": "raw",
+            "type": "i64"
+          },
+          {
+            "max": "10",
+            "min": "1",
+            "name": "scale",
+            "type": "i64"
+          },
+          {
+            "max": "10",
+            "min": "-10",
+            "name": "offset",
+            "type": "i64"
+          }
+        ],
+        "max_steps": 100,
+        "requires": [],
+        "version": 1
+      },
+      "id": "dev-swyp-07-can-linear",
+      "ref_source": "fn can_scale_offset(raw: i64, scale: i64, offset: i64) -> i64 { return raw * scale + offset; }",
+      "task": "Apply CAN DBC linear scaling to raw, scale, and offset: return raw * scale + offset."
+    },
+    {
+      "contract": {
+        "effects": [],
+        "ensures": [
+          {
+            "args": [
+              {
+                "var": "result"
+              },
+              {
+                "args": [
+                  {
+                    "var": "mc"
+                  },
+                  {
+                    "const": {
+                      "type": "i64",
+                      "value": "1000"
+                    }
+                  }
+                ],
+                "op": "div"
+              }
+            ],
+            "op": "eq"
+          }
+        ],
+        "entry": "hwmon_mc_to_c",
+        "inputs": [
+          {
+            "max": "5000",
+            "min": "0",
+            "name": "mc",
+            "type": "i64"
+          }
+        ],
+        "max_steps": 100,
+        "requires": [],
+        "version": 1
+      },
+      "id": "dev-swyp-08-hwmon-mc-to-c",
+      "ref_source": "fn hwmon_mc_to_c(mc: i64) -> i64 { return mc / 1000; }",
+      "task": "Convert Linux hwmon millidegrees Celsius mc (>= 0) to whole degrees: return mc / 1000."
+    },
+    {
+      "contract": {
+        "effects": [],
+        "ensures": [
+          {
+            "args": [
+              {
+                "var": "result"
+              },
+              {
+                "args": [
+                  {
+                    "args": [
+                      {
+                        "var": "mv"
+                      },
+                      {
+                        "var": "ma"
+                      }
+                    ],
+                    "op": "mul"
+                  },
+                  {
+                    "const": {
+                      "type": "i64",
+                      "value": "1000"
+                    }
+                  }
+                ],
+                "op": "div"
+              }
+            ],
+            "op": "eq"
+          }
+        ],
+        "entry": "hwmon_power_mw",
+        "inputs": [
+          {
+            "max": "30",
+            "min": "0",
+            "name": "mv",
+            "type": "i64"
+          },
+          {
+            "max": "30",
+            "min": "0",
+            "name": "ma",
+            "type": "i64"
+          }
+        ],
+        "max_steps": 100,
+        "requires": [],
+        "version": 1
+      },
+      "id": "dev-swyp-09-hwmon-power-mw",
+      "ref_source": "fn hwmon_power_mw(mv: i64, ma: i64) -> i64 { return (mv * ma) / 1000; }",
+      "task": "Compute power in milliwatts from millivolts mv and milliamps ma: return (mv * ma) / 1000."
+    },
+    {
+      "contract": {
+        "effects": [],
+        "ensures": [
+          {
+            "args": [
+              {
+                "var": "result"
+              },
+              {
+                "args": [
+                  {
+                    "var": "crit_c"
+                  },
+                  {
+                    "var": "cur_c"
+                  }
+                ],
+                "op": "sub"
+              }
+            ],
+            "op": "eq"
+          }
+        ],
+        "entry": "thermal_headroom",
+        "inputs": [
+          {
+            "max": "110",
+            "min": "70",
+            "name": "crit_c",
+            "type": "i64"
+          },
+          {
+            "max": "120",
+            "min": "20",
+            "name": "cur_c",
+            "type": "i64"
+          }
+        ],
+        "max_steps": 100,
+        "requires": [],
+        "version": 1
+      },
+      "id": "dev-swyp-10-thermal-headroom",
+      "ref_source": "fn thermal_headroom(crit_c: i64, cur_c: i64) -> i64 { return crit_c - cur_c; }",
+      "task": "Return thermal headroom crit_c - cur_c before critical shutdown."
+    },
+    {
+      "contract": {
+        "effects": [],
+        "ensures": [
+          {
+            "args": [
+              {
+                "var": "result"
+              },
+              {
+                "const": {
+                  "type": "i64",
+                  "value": "0"
+                }
+              }
+            ],
+            "op": "ge"
+          },
+          {
+            "args": [
+              {
+                "var": "result"
+              },
+              {
+                "const": {
+                  "type": "i64",
+                  "value": "100"
+                }
+              }
+            ],
+            "op": "le"
+          },
+          {
+            "args": [
+              {
+                "args": [
+                  {
+                    "var": "x"
+                  },
+                  {
+                    "const": {
+                      "type": "i64",
+                      "value": "0"
+                    }
+                  }
+                ],
+                "op": "ge"
+              },
+              {
+                "args": [
+                  {
+                    "var": "result"
+                  },
+                  {
+                    "const": {
+                      "type": "i64",
+                      "value": "0"
+                    }
+                  }
+                ],
+                "op": "eq"
+              }
+            ],
+            "op": "or"
+          },
+          {
+            "args": [
+              {
+                "args": [
+                  {
+                    "var": "x"
+                  },
+                  {
+                    "const": {
+                      "type": "i64",
+                      "value": "100"
+                    }
+                  }
+                ],
+                "op": "le"
+              },
+              {
+                "args": [
+                  {
+                    "var": "result"
+                  },
+                  {
+                    "const": {
+                      "type": "i64",
+                      "value": "100"
+                    }
+                  }
+                ],
+                "op": "eq"
+              }
+            ],
+            "op": "or"
+          },
+          {
+            "args": [
+              {
+                "args": [
+                  {
+                    "var": "x"
+                  },
+                  {
+                    "const": {
+                      "type": "i64",
+                      "value": "0"
+                    }
+                  }
+                ],
+                "op": "lt"
+              },
+              {
+                "args": [
+                  {
+                    "args": [
+                      {
+                        "var": "x"
+                      },
+                      {
+                        "const": {
+                          "type": "i64",
+                          "value": "100"
+                        }
+                      }
+                    ],
+                    "op": "gt"
+                  },
+                  {
+                    "args": [
+                      {
+                        "var": "result"
+                      },
+                      {
+                        "var": "x"
+                      }
+                    ],
+                    "op": "eq"
+                  }
+                ],
+                "op": "or"
+              }
+            ],
+            "op": "or"
+          }
+        ],
+        "entry": "clamp_duty_pct",
+        "inputs": [
+          {
+            "max": "140",
+            "min": "-40",
+            "name": "x",
+            "type": "i64"
+          }
+        ],
+        "max_steps": 100,
+        "requires": [],
+        "version": 1
+      },
+      "id": "dev-swyp-11-clamp-duty-pct",
+      "ref_source": "fn clamp_duty_pct(x: i64) -> i64 { if x < 0 { return 0; } if x > 100 { return 100; } return x; }",
+      "task": "Clamp PWM duty percentage x into the safe actuator interval [0, 100]."
+    },
+    {
+      "contract": {
+        "effects": [],
+        "ensures": [
+          {
+            "args": [
+              {
+                "var": "result"
+              },
+              {
+                "const": {
+                  "type": "i64",
+                  "value": "5"
+                }
+              }
+            ],
+            "op": "ge"
+          },
+          {
+            "args": [
+              {
+                "var": "result"
+              },
+              {
+                "const": {
+                  "type": "i64",
+                  "value": "95"
+                }
+              }
+            ],
+            "op": "le"
+          },
+          {
+            "args": [
+              {
+                "args": [
+                  {
+                    "var": "soc"
+                  },
+                  {
+                    "const": {
+                      "type": "i64",
+                      "value": "5"
+                    }
+                  }
+                ],
+                "op": "ge"
+              },
+              {
+                "args": [
+                  {
+                    "var": "result"
+                  },
+                  {
+                    "const": {
+                      "type": "i64",
+                      "value": "5"
+                    }
+                  }
+                ],
+                "op": "eq"
+              }
+            ],
+            "op": "or"
+          },
+          {
+            "args": [
+              {
+                "args": [
+                  {
+                    "var": "soc"
+                  },
+                  {
+                    "const": {
+                      "type": "i64",
+                      "value": "95"
+                    }
+                  }
+                ],
+                "op": "le"
+              },
+              {
+                "args": [
+                  {
+                    "var": "result"
+                  },
+                  {
+                    "const": {
+                      "type": "i64",
+                      "value": "95"
+                    }
+                  }
+                ],
+                "op": "eq"
+              }
+            ],
+            "op": "or"
+          },
+          {
+            "args": [
+              {
+                "args": [
+                  {
+                    "var": "soc"
+                  },
+                  {
+                    "const": {
+                      "type": "i64",
+                      "value": "5"
+                    }
+                  }
+                ],
+                "op": "lt"
+              },
+              {
+                "args": [
+                  {
+                    "args": [
+                      {
+                        "var": "soc"
+                      },
+                      {
+                        "const": {
+                          "type": "i64",
+                          "value": "95"
+                        }
+                      }
+                    ],
+                    "op": "gt"
+                  },
+                  {
+                    "args": [
+                      {
+                        "var": "result"
+                      },
+                      {
+                        "var": "soc"
+                      }
+                    ],
+                    "op": "eq"
+                  }
+                ],
+                "op": "or"
+              }
+            ],
+            "op": "or"
+          }
+        ],
+        "entry": "clamp_battery_soc",
+        "inputs": [
+          {
+            "max": "120",
+            "min": "-20",
+            "name": "soc",
+            "type": "i64"
+          }
+        ],
+        "max_steps": 100,
+        "requires": [],
+        "version": 1
+      },
+      "id": "dev-swyp-12-clamp-soc",
+      "ref_source": "fn clamp_battery_soc(soc: i64) -> i64 { if soc < 5 { return 5; } if soc > 95 { return 95; } return soc; }",
+      "task": "Clamp battery state-of-charge estimate soc into the reserve window [5, 95]."
+    },
+    {
+      "contract": {
+        "effects": [],
+        "ensures": [
+          {
+            "args": [
+              {
+                "args": [
+                  {
+                    "var": "result"
+                  },
+                  {
+                    "const": {
+                      "type": "i64",
+                      "value": "0"
+                    }
+                  }
+                ],
+                "op": "eq"
+              },
+              {
+                "args": [
+                  {
+                    "var": "result"
+                  },
+                  {
+                    "const": {
+                      "type": "i64",
+                      "value": "1"
+                    }
+                  }
+                ],
+                "op": "eq"
+              }
+            ],
+            "op": "or"
+          },
+          {
+            "args": [
+              {
+                "args": [
+                  {
+                    "var": "tec"
+                  },
+                  {
+                    "const": {
+                      "type": "i64",
+                      "value": "256"
+                    }
+                  }
+                ],
+                "op": "lt"
+              },
+              {
+                "args": [
+                  {
+                    "var": "result"
+                  },
+                  {
+                    "const": {
+                      "type": "i64",
+                      "value": "1"
+                    }
+                  }
+                ],
+                "op": "eq"
+              }
+            ],
+            "op": "or"
+          },
+          {
+            "args": [
+              {
+                "args": [
+                  {
+                    "var": "tec"
+                  },
+                  {
+                    "const": {
+                      "type": "i64",
+                      "value": "256"
+                    }
+                  }
+                ],
+                "op": "ge"
+              },
+              {
+                "args": [
+                  {
+                    "var": "result"
+                  },
+                  {
+                    "const": {
+                      "type": "i64",
+                      "value": "0"
+                    }
+                  }
+                ],
+                "op": "eq"
+              }
+            ],
+            "op": "or"
+          }
+        ],
+        "entry": "is_can_bus_off",
+        "inputs": [
+          {
+            "max": "300",
+            "min": "0",
+            "name": "tec",
+            "type": "i64"
+          }
+        ],
+        "max_steps": 100,
+        "requires": [],
+        "version": 1
+      },
+      "id": "dev-swyp-13-can-busoff-flag",
+      "ref_source": "fn is_can_bus_off(tec: i64) -> i64 { if tec >= 256 { return 1; } return 0; }",
+      "task": "Return 1 if CAN transmit error counter tec is in BUS-OFF (tec >= 256), else 0."
+    },
+    {
+      "contract": {
+        "effects": [],
+        "ensures": [
+          {
+            "args": [
+              {
+                "args": [
+                  {
+                    "var": "result"
+                  },
+                  {
+                    "const": {
+                      "type": "i64",
+                      "value": "0"
+                    }
+                  }
+                ],
+                "op": "eq"
+              },
+              {
+                "args": [
+                  {
+                    "var": "result"
+                  },
+                  {
+                    "const": {
+                      "type": "i64",
+                      "value": "1"
+                    }
+                  }
+                ],
+                "op": "eq"
+              }
+            ],
+            "op": "or"
+          },
+          {
+            "args": [
+              {
+                "args": [
+                  {
+                    "var": "err"
+                  },
+                  {
+                    "const": {
+                      "type": "i64",
+                      "value": "128"
+                    }
+                  }
+                ],
+                "op": "lt"
+              },
+              {
+                "args": [
+                  {
+                    "var": "result"
+                  },
+                  {
+                    "const": {
+                      "type": "i64",
+                      "value": "1"
+                    }
+                  }
+                ],
+                "op": "eq"
+              }
+            ],
+            "op": "or"
+          },
+          {
+            "args": [
+              {
+                "args": [
+                  {
+                    "var": "err"
+                  },
+                  {
+                    "const": {
+                      "type": "i64",
+                      "value": "128"
+                    }
+                  }
+                ],
+                "op": "ge"
+              },
+              {
+                "args": [
+                  {
+                    "var": "result"
+                  },
+                  {
+                    "const": {
+                      "type": "i64",
+                      "value": "0"
+                    }
+                  }
+                ],
+                "op": "eq"
+              }
+            ],
+            "op": "or"
+          }
+        ],
+        "entry": "is_can_error_passive",
+        "inputs": [
+          {
+            "max": "260",
+            "min": "0",
+            "name": "err",
+            "type": "i64"
+          }
+        ],
+        "max_steps": 100,
+        "requires": [],
+        "version": 1
+      },
+      "id": "dev-swyp-14-can-err-passive-flag",
+      "ref_source": "fn is_can_error_passive(err: i64) -> i64 { if err >= 128 { return 1; } return 0; }",
+      "task": "Return 1 if CAN error counter err is at least ERROR-PASSIVE threshold 128, else 0."
+    },
+    {
+      "contract": {
+        "effects": [],
+        "ensures": [
+          {
+            "args": [
+              {
+                "args": [
+                  {
+                    "var": "result"
+                  },
+                  {
+                    "const": {
+                      "type": "i64",
+                      "value": "0"
+                    }
+                  }
+                ],
+                "op": "eq"
+              },
+              {
+                "args": [
+                  {
+                    "var": "result"
+                  },
+                  {
+                    "const": {
+                      "type": "i64",
+                      "value": "1"
+                    }
+                  }
+                ],
+                "op": "eq"
+              }
+            ],
+            "op": "or"
+          },
+          {
+            "args": [
+              {
+                "args": [
+                  {
+                    "var": "temp_c"
+                  },
+                  {
+                    "const": {
+                      "type": "i64",
+                      "value": "95"
+                    }
+                  }
+                ],
+                "op": "lt"
+              },
+              {
+                "args": [
+                  {
+                    "var": "result"
+                  },
+                  {
+                    "const": {
+                      "type": "i64",
+                      "value": "1"
+                    }
+                  }
+                ],
+                "op": "eq"
+              }
+            ],
+            "op": "or"
+          },
+          {
+            "args": [
+              {
+                "args": [
+                  {
+                    "var": "temp_c"
+                  },
+                  {
+                    "const": {
+                      "type": "i64",
+                      "value": "95"
+                    }
+                  }
+                ],
+                "op": "ge"
+              },
+              {
+                "args": [
+                  {
+                    "var": "result"
+                  },
+                  {
+                    "const": {
+                      "type": "i64",
+                      "value": "0"
+                    }
+                  }
+                ],
+                "op": "eq"
+              }
+            ],
+            "op": "or"
+          }
+        ],
+        "entry": "is_thermal_trip",
+        "inputs": [
+          {
+            "max": "130",
+            "min": "-20",
+            "name": "temp_c",
+            "type": "i64"
+          }
+        ],
+        "max_steps": 100,
+        "requires": [],
+        "version": 1
+      },
+      "id": "dev-swyp-15-overheat-trip",
+      "ref_source": "fn is_thermal_trip(temp_c: i64) -> i64 { if temp_c >= 95 { return 1; } return 0; }",
+      "task": "Return 1 if sensor temperature temp_c reaches or exceeds critical limit 95, else 0."
+    },
+    {
+      "contract": {
+        "effects": [],
+        "ensures": [
+          {
+            "args": [
+              {
+                "args": [
+                  {
+                    "var": "result"
+                  },
+                  {
+                    "const": {
+                      "type": "i64",
+                      "value": "0"
+                    }
+                  }
+                ],
+                "op": "eq"
+              },
+              {
+                "args": [
+                  {
+                    "var": "result"
+                  },
+                  {
+                    "const": {
+                      "type": "i64",
+                      "value": "1"
+                    }
+                  }
+                ],
+                "op": "eq"
+              }
+            ],
+            "op": "or"
+          },
+          {
+            "args": [
+              {
+                "args": [
+                  {
+                    "var": "is_write"
+                  },
+                  {
+                    "const": {
+                      "type": "i64",
+                      "value": "0"
+                    }
+                  }
+                ],
+                "op": "ne"
+              },
+              {
+                "args": [
+                  {
+                    "var": "result"
+                  },
+                  {
+                    "const": {
+                      "type": "i64",
+                      "value": "1"
+                    }
+                  }
+                ],
+                "op": "eq"
+              }
+            ],
+            "op": "or"
+          },
+          {
+            "args": [
+              {
+                "args": [
+                  {
+                    "var": "is_write"
+                  },
+                  {
+                    "const": {
+                      "type": "i64",
+                      "value": "0"
+                    }
+                  }
+                ],
+                "op": "eq"
+              },
+              {
+                "args": [
+                  {
+                    "args": [
+                      {
+                        "args": [
+                          {
+                            "var": "cap_id"
+                          },
+                          {
+                            "const": {
+                              "type": "i64",
+                              "value": "7"
+                            }
+                          }
+                        ],
+                        "op": "eq"
+                      },
+                      {
+                        "args": [
+                          {
+                            "var": "result"
+                          },
+                          {
+                            "const": {
+                              "type": "i64",
+                              "value": "1"
+                            }
+                          }
+                        ],
+                        "op": "eq"
+                      }
+                    ],
+                    "op": "and"
+                  },
+                  {
+                    "args": [
+                      {
+                        "args": [
+                          {
+                            "var": "cap_id"
+                          },
+                          {
+                            "const": {
+                              "type": "i64",
+                              "value": "7"
+                            }
+                          }
+                        ],
+                        "op": "ne"
+                      },
+                      {
+                        "args": [
+                          {
+                            "var": "result"
+                          },
+                          {
+                            "const": {
+                              "type": "i64",
+                              "value": "0"
+                            }
+                          }
+                        ],
+                        "op": "eq"
+                      }
+                    ],
+                    "op": "and"
+                  }
+                ],
+                "op": "or"
+              }
+            ],
+            "op": "or"
+          }
+        ],
+        "entry": "cap_gate_device",
+        "inputs": [
+          {
+            "max": "15",
+            "min": "0",
+            "name": "cap_id",
+            "type": "i64"
+          },
+          {
+            "max": "1",
+            "min": "0",
+            "name": "is_write",
+            "type": "i64"
+          }
+        ],
+        "max_steps": 100,
+        "requires": [],
+        "version": 1
+      },
+      "id": "dev-swyp-16-cap-gate-write",
+      "ref_source": "fn cap_gate_device(cap_id: i64, is_write: i64) -> i64 { if is_write == 0 { return 1; } if cap_id == 7 { return 1; } return 0; }",
+      "task": "Enforce capability gate: allow read operations (is_write == 0 -> return 1); for writes (is_write != 0), return 1 only if cap_id == 7, else return 0."
+    },
+    {
+      "contract": {
+        "effects": [],
+        "ensures": [
+          {
+            "args": [
+              {
+                "var": "result"
+              },
+              {
+                "args": [
+                  {
+                    "args": [
+                      {
+                        "const": {
+                          "type": "i64",
+                          "value": "256"
+                        }
+                      },
+                      {
+                        "var": "hi_nib"
+                      }
+                    ],
+                    "op": "mul"
+                  },
+                  {
+                    "var": "lo_byte"
+                  }
+                ],
+                "op": "add"
+              }
+            ],
+            "op": "eq"
+          }
+        ],
+        "entry": "isotp_ff_len",
+        "inputs": [
+          {
+            "max": "15",
+            "min": "0",
+            "name": "hi_nib",
+            "type": "i64"
+          },
+          {
+            "max": "31",
+            "min": "0",
+            "name": "lo_byte",
+            "type": "i64"
+          }
+        ],
+        "max_steps": 100,
+        "requires": [],
+        "version": 1
+      },
+      "id": "dev-swyp-17-isotp-ff-len",
+      "ref_source": "fn isotp_ff_len(hi_nib: i64, lo_byte: i64) -> i64 { return 256 * hi_nib + lo_byte; }",
+      "task": "Decode 12-bit ISO-TP First Frame PDU length from low nibble hi_nib (0..15) and byte lo_byte (0..31): return 256 * hi_nib + lo_byte."
+    },
+    {
+      "contract": {
+        "effects": [],
+        "ensures": [
+          {
+            "args": [
+              {
+                "var": "result"
+              },
+              {
+                "args": [
+                  {
+                    "var": "b1"
+                  },
+                  {
+                    "const": {
+                      "type": "i64",
+                      "value": "64"
+                    }
+                  }
+                ],
+                "op": "div"
+              }
+            ],
+            "op": "eq"
+          }
+        ],
+        "entry": "dtc_class_code",
+        "inputs": [
+          {
+            "max": "255",
+            "min": "0",
+            "name": "b1",
+            "type": "i64"
+          }
+        ],
+        "max_steps": 100,
+        "requires": [],
+        "version": 1
+      },
+      "id": "dev-swyp-18-dtc-class",
+      "ref_source": "fn dtc_class_code(b1: i64) -> i64 { return b1 / 64; }",
+      "task": "Extract SAE J2012 DTC class index (0=P, 1=C, 2=B, 3=U) from top two bits of unsigned byte b1 (0..255): return b1 / 64."
+    },
+    {
+      "contract": {
+        "effects": [],
+        "ensures": [
+          {
+            "args": [
+              {
+                "var": "result"
+              },
+              {
+                "const": {
+                  "type": "i64",
+                  "value": "0"
+                }
+              }
+            ],
+            "op": "ge"
+          },
+          {
+            "args": [
+              {
+                "args": [
+                  {
+                    "var": "a"
+                  },
+                  {
+                    "var": "b"
+                  }
+                ],
+                "op": "lt"
+              },
+              {
+                "args": [
+                  {
+                    "var": "result"
+                  },
+                  {
+                    "args": [
+                      {
+                        "var": "a"
+                      },
+                      {
+                        "var": "b"
+                      }
+                    ],
+                    "op": "sub"
+                  }
+                ],
+                "op": "eq"
+              }
+            ],
+            "op": "or"
+          },
+          {
+            "args": [
+              {
+                "args": [
+                  {
+                    "var": "a"
+                  },
+                  {
+                    "var": "b"
+                  }
+                ],
+                "op": "ge"
+              },
+              {
+                "args": [
+                  {
+                    "var": "result"
+                  },
+                  {
+                    "args": [
+                      {
+                        "var": "b"
+                      },
+                      {
+                        "var": "a"
+                      }
+                    ],
+                    "op": "sub"
+                  }
+                ],
+                "op": "eq"
+              }
+            ],
+            "op": "or"
+          }
+        ],
+        "entry": "sensor_abs_diff",
+        "inputs": [
+          {
+            "max": "30",
+            "min": "-30",
+            "name": "a",
+            "type": "i64"
+          },
+          {
+            "max": "30",
+            "min": "-30",
+            "name": "b",
+            "type": "i64"
+          }
+        ],
+        "max_steps": 100,
+        "requires": [],
+        "version": 1
+      },
+      "id": "dev-swyp-19-abs-sensor-diff",
+      "ref_source": "fn sensor_abs_diff(a: i64, b: i64) -> i64 { if a >= b { return a - b; } return b - a; }",
+      "task": "Return the non-negative absolute difference |a - b| between redundant wheel-speed sensors a and b."
+    },
+    {
+      "contract": {
+        "effects": [],
+        "ensures": [
+          {
+            "args": [
+              {
+                "args": [
+                  {
+                    "var": "idx"
+                  },
+                  {
+                    "const": {
+                      "type": "i64",
+                      "value": "15"
+                    }
+                  }
+                ],
+                "op": "eq"
+              },
+              {
+                "args": [
+                  {
+                    "var": "result"
+                  },
+                  {
+                    "args": [
+                      {
+                        "var": "idx"
+                      },
+                      {
+                        "const": {
+                          "type": "i64",
+                          "value": "1"
+                        }
+                      }
+                    ],
+                    "op": "add"
+                  }
+                ],
+                "op": "eq"
+              }
+            ],
+            "op": "or"
+          },
+          {
+            "args": [
+              {
+                "args": [
+                  {
+                    "var": "idx"
+                  },
+                  {
+                    "const": {
+                      "type": "i64",
+                      "value": "15"
+                    }
+                  }
+                ],
+                "op": "ne"
+              },
+              {
+                "args": [
+                  {
+                    "var": "result"
+                  },
+                  {
+                    "const": {
+                      "type": "i64",
+                      "value": "0"
+                    }
+                  }
+                ],
+                "op": "eq"
+              }
+            ],
+            "op": "or"
+          }
+        ],
+        "entry": "ring16_next",
+        "inputs": [
+          {
+            "max": "15",
+            "min": "0",
+            "name": "idx",
+            "type": "i64"
+          }
+        ],
+        "max_steps": 100,
+        "requires": [],
+        "version": 1
+      },
+      "id": "dev-swyp-20-ring-wrap-16",
+      "ref_source": "fn ring16_next(idx: i64) -> i64 { if idx == 15 { return 0; } return idx + 1; }",
+      "task": "Advance a 16-slot telemetry ring buffer index idx in [0, 15] by 1 with wrap-around to 0."
+    },
+    {
+      "contract": {
+        "effects": [],
+        "ensures": [
+          {
+            "args": [
+              {
+                "var": "result"
+              },
+              {
+                "args": [
+                  {
+                    "var": "kp"
+                  },
+                  {
+                    "args": [
+                      {
+                        "var": "target"
+                      },
+                      {
+                        "var": "measured"
+                      }
+                    ],
+                    "op": "sub"
+                  }
+                ],
+                "op": "mul"
+              }
+            ],
+            "op": "eq"
+          }
+        ],
+        "entry": "pid_prop_cmd",
+        "inputs": [
+          {
+            "max": "8",
+            "min": "1",
+            "name": "kp",
+            "type": "i64"
+          },
+          {
+            "max": "15",
+            "min": "-15",
+            "name": "target",
+            "type": "i64"
+          },
+          {
+            "max": "15",
+            "min": "-15",
+            "name": "measured",
+            "type": "i64"
+          }
+        ],
+        "max_steps": 100,
+        "requires": [],
+        "version": 1
+      },
+      "id": "dev-swyp-21-pid-p-term",
+      "ref_source": "fn pid_prop_cmd(kp: i64, target: i64, measured: i64) -> i64 { return kp * (target - measured); }",
+      "task": "Compute proportional controller command kp * (target - measured)."
+    },
+    {
+      "contract": {
+        "effects": [],
+        "ensures": [
+          {
+            "args": [
+              {
+                "var": "result"
+              },
+              {
+                "const": {
+                  "type": "i64",
+                  "value": "0"
+                }
+              }
+            ],
+            "op": "ge"
+          },
+          {
+            "args": [
+              {
+                "args": [
+                  {
+                    "var": "meas_mv"
+                  },
+                  {
+                    "var": "nom_mv"
+                  }
+                ],
+                "op": "ge"
+              },
+              {
+                "args": [
+                  {
+                    "var": "result"
+                  },
+                  {
+                    "args": [
+                      {
+                        "var": "nom_mv"
+                      },
+                      {
+                        "var": "meas_mv"
+                      }
+                    ],
+                    "op": "sub"
+                  }
+                ],
+                "op": "eq"
+              }
+            ],
+            "op": "or"
+          },
+          {
+            "args": [
+              {
+                "args": [
+                  {
+                    "var": "meas_mv"
+                  },
+                  {
+                    "var": "nom_mv"
+                  }
+                ],
+                "op": "lt"
+              },
+              {
+                "args": [
+                  {
+                    "var": "result"
+                  },
+                  {
+                    "const": {
+                      "type": "i64",
+                      "value": "0"
+                    }
+                  }
+                ],
+                "op": "eq"
+              }
+            ],
+            "op": "or"
+          }
+        ],
+        "entry": "voltage_sag_mv",
+        "inputs": [
+          {
+            "max": "145",
+            "min": "110",
+            "name": "nom_mv",
+            "type": "i64"
+          },
+          {
+            "max": "150",
+            "min": "90",
+            "name": "meas_mv",
+            "type": "i64"
+          }
+        ],
+        "max_steps": 100,
+        "requires": [],
+        "version": 1
+      },
+      "id": "dev-swyp-22-voltage-sag-mv",
+      "ref_source": "fn voltage_sag_mv(nom_mv: i64, meas_mv: i64) -> i64 { if meas_mv < nom_mv { return nom_mv - meas_mv; } return 0; }",
+      "task": "Return positive voltage sag (nom_mv - meas_mv) when meas_mv < nom_mv, else return 0."
+    },
+    {
+      "contract": {
+        "effects": [],
+        "ensures": [
+          {
+            "args": [
+              {
+                "var": "result"
+              },
+              {
+                "args": [
+                  {
+                    "args": [
+                      {
+                        "const": {
+                          "type": "i64",
+                          "value": "100"
+                        }
+                      },
+                      {
+                        "var": "p_bar"
+                      }
+                    ],
+                    "op": "mul"
+                  },
+                  {
+                    "const": {
+                      "type": "i64",
+                      "value": "101"
+                    }
+                  }
+                ],
+                "op": "add"
+              }
+            ],
+            "op": "eq"
+          }
+        ],
+        "entry": "bar_to_abs_kpa",
+        "inputs": [
+          {
+            "max": "40",
+            "min": "0",
+            "name": "p_bar",
+            "type": "i64"
+          }
+        ],
+        "max_steps": 100,
+        "requires": [],
+        "version": 1
+      },
+      "id": "dev-swyp-23-bar-to-kpa",
+      "ref_source": "fn bar_to_abs_kpa(p_bar: i64) -> i64 { return 100 * p_bar + 101; }",
+      "task": "Convert pressure p_bar in bar to kPa plus atmospheric offset 101: return 100 * p_bar + 101."
+    },
+    {
+      "contract": {
+        "effects": [],
+        "ensures": [
+          {
+            "args": [
+              {
+                "args": [
+                  {
+                    "var": "result"
+                  },
+                  {
+                    "const": {
+                      "type": "i64",
+                      "value": "0"
+                    }
+                  }
+                ],
+                "op": "eq"
+              },
+              {
+                "args": [
+                  {
+                    "var": "result"
+                  },
+                  {
+                    "const": {
+                      "type": "i64",
+                      "value": "1"
+                    }
+                  }
+                ],
+                "op": "eq"
+              }
+            ],
+            "op": "or"
+          },
+          {
+            "args": [
+              {
+                "args": [
+                  {
+                    "args": [
+                      {
+                        "var": "elapsed_ms"
+                      },
+                      {
+                        "var": "last_kick_ms"
+                      }
+                    ],
+                    "op": "sub"
+                  },
+                  {
+                    "var": "timeout_ms"
+                  }
+                ],
+                "op": "le"
+              },
+              {
+                "args": [
+                  {
+                    "var": "result"
+                  },
+                  {
+                    "const": {
+                      "type": "i64",
+                      "value": "1"
+                    }
+                  }
+                ],
+                "op": "eq"
+              }
+            ],
+            "op": "or"
+          },
+          {
+            "args": [
+              {
+                "args": [
+                  {
+                    "args": [
+                      {
+                        "var": "elapsed_ms"
+                      },
+                      {
+                        "var": "last_kick_ms"
+                      }
+                    ],
+                    "op": "sub"
+                  },
+                  {
+                    "var": "timeout_ms"
+                  }
+                ],
+                "op": "gt"
+              },
+              {
+                "args": [
+                  {
+                    "var": "result"
+                  },
+                  {
+                    "const": {
+                      "type": "i64",
+                      "value": "0"
+                    }
+                  }
+                ],
+                "op": "eq"
+              }
+            ],
+            "op": "or"
+          }
+        ],
+        "entry": "watchdog_expired",
+        "inputs": [
+          {
+            "max": "20",
+            "min": "0",
+            "name": "elapsed_ms",
+            "type": "i64"
+          },
+          {
+            "max": "20",
+            "min": "0",
+            "name": "last_kick_ms",
+            "type": "i64"
+          },
+          {
+            "max": "10",
+            "min": "1",
+            "name": "timeout_ms",
+            "type": "i64"
+          }
+        ],
+        "max_steps": 100,
+        "requires": [],
+        "version": 1
+      },
+      "id": "dev-swyp-24-watchdog-expired",
+      "ref_source": "fn watchdog_expired(elapsed_ms: i64, last_kick_ms: i64, timeout_ms: i64) -> i64 { if elapsed_ms - last_kick_ms > timeout_ms { return 1; } return 0; }",
+      "task": "Return 1 if elapsed_ms - last_kick_ms > timeout_ms, else return 0."
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+{
+  "format": "ilaria-mn5-launch-v1",
+  "run_id": "genesis-1b-v3-seed7",
+  "kind": "train",
+  "data_policy": {
+    "export_tiers": ["A", "B", "C"],
+    "owner_decision": "genesis_owner_decisions_20261007.json#D5",
+    "note": "Owner decision D5 of 2026-10-07: tier-C nemotron_cc_math_* allowed on MN5 (internal training on our own account, NVIDIA Data Agreement section 2.1; group-only 750/640; never shared; deleted after training). Omit data_policy for the default A/B."
+  },
+  "scheduler": {
+    "account": "UNRESOLVED_ACCOUNT_FROM_bsc_project_list",
+    "qos": "acc_ehpc",
+    "partition": null,
+    "nodes": 16,
+    "gpus_per_node": 4,
+    "cpus_per_gpu": 20,
+    "wall_seconds": 194400,
+    "signal_lead_seconds": 900,
+    "chain_jobs": 1,
+    "requeue": false,
+    "notify_email": null
+  },
+  "software": {
+    "container_module": "UNRESOLVED_SINGULARITY_MODULE_FROM_module_avail",
+    "modules": [],
+    "image": "/gpfs/scratch/UNRESOLVED_GROUP/imc/containers/ilaria-forge-torch2.14.0-cu126.sif",
+    "image_sha256": "UNRESOLVED_IMAGE_SHA256",
+    "gpu_name": "H100",
+    "python": "3.12.10",
+    "pytorch": "2.14.0+cu126",
+    "cuda": "UNRESOLVED_CUDA_FROM_PREFLIGHT",
+    "nccl": "UNRESOLVED_NCCL_FROM_PREFLIGHT",
+    "binds": ["/gpfs/scratch/UNRESOLVED_GROUP"]
+  },
+  "paths": {
+    "project_root": "/gpfs/scratch/UNRESOLVED_GROUP/imc",
+    "config": "/gpfs/scratch/UNRESOLVED_GROUP/imc/configs/genesis-1b-v3-seed7.launch.json",
+    "code_dir": "/gpfs/scratch/UNRESOLVED_GROUP/imc/code/ilaria/forge",
+    "run_dir": "/gpfs/scratch/UNRESOLVED_GROUP/imc/runs/genesis-1b-v3-seed7",
+    "log_dir": "/gpfs/scratch/UNRESOLVED_GROUP/imc/logs",
+    "hf_home": "/gpfs/scratch/UNRESOLVED_GROUP/imc/hf-cache",
+    "data_index": "/gpfs/scratch/UNRESOLVED_GROUP/imc/data/imc-genesis-1b-v3/imc-genesis-1b-v3-train.shards.json",
+    "val_index": "/gpfs/scratch/UNRESOLVED_GROUP/imc/data/imc-genesis-1b-v3/imc-genesis-1b-v3-validation.shards.json",
+    "tokenizer": "/gpfs/scratch/UNRESOLVED_GROUP/imc/data/imc-genesis-1b-v3/ilarialex-v3.json",
+    "dataset_manifest": "/gpfs/scratch/UNRESOLVED_GROUP/imc/data/imc-genesis-1b-v3/imc-genesis-1b-v3.dataset-manifest.json",
+    "tokenizer_freeze": "/gpfs/scratch/UNRESOLVED_GROUP/imc/tokenizer/ilarialex-v3.freeze.json",
+    "first_party_root": null
+  },
+  "code_pins": {
+    "train_ilaria.py": "UNRESOLVED_SHA256",
+    "imc_model.py": "UNRESOLVED_SHA256",
+    "training_state.py": "UNRESOLVED_SHA256",
+    "shard_data.py": "UNRESOLVED_SHA256",
+    "shard_index.py": "UNRESOLVED_SHA256",
+    "dataset_manifest.py": "UNRESOLVED_SHA256",
+    "tokenizer_freeze.py": "UNRESOLVED_SHA256",
+    "atomic_io.py": "UNRESOLVED_SHA256",
+    "data_contract.py": "UNRESOLVED_SHA256",
+    "model_lineage.py": "UNRESOLVED_SHA256",
+    "eurohpc/launch.py": "UNRESOLVED_SHA256",
+    "eurohpc/qualify.py": "UNRESOLVED_SHA256",
+    "eurohpc/stage.py": "UNRESOLVED_SHA256",
+    "eurohpc/preflight.py": "UNRESOLVED_SHA256",
+    "eurohpc/bounded_log.py": "UNRESOLVED_SHA256"
+  },
+  "staging": {
+    "enabled": false,
+    "min_free_fraction": 0.1
+  },
+  "network": {
+    "master_port": 29500,
+    "nccl_env": {
+      "NCCL_IB_HCA": "UNRESOLVED_HCAS_FROM_PREFLIGHT_infiniband",
+      "NCCL_SOCKET_IFNAME": "UNRESOLVED_BOOTSTRAP_INTERFACE"
+    }
+  },
+  "training": {
+    "preset": "imc-1b",
+    "ternary": true,
+    "ffn_act": "silu",
+    "seed": 7,
+    "ctx": 2048,
+    "micro_batch": 8,
+    "global_batch_tokens": 2097152,
+    "target_tokens": "UNRESOLVED_EXACT_shard_indexes.train.total_tokens_OF_THE_DATASET_MANIFEST",
+    "lr": 0.0003,
+    "min_lr": 0.00003,
+    "warmup": 2000,
+    "eval_every": 1000,
+    "eval_iters": 64,
+    "checkpoint_every_minutes": 30,
+    "compile": true,
+    "grad_checkpoint": false,
+    "chunked_loss": true,
+    "fused_adamw": true,
+    "shard_verify": "auto",
+    "log_every": 20,
+    "omp_threads": 8,
+    "dist_timeout_minutes": 30,
+    "ddp": {"bucket_mb": 400, "static_graph": false, "graph_split": "sync", "compile_scope": "ddp", "grad_reduce": "fp32"},
+    "retention": {"keep_previous": true, "snapshot_every_hours": 6, "snapshot_keep": 4},
+    "first_party_attestations": {}
+  },
+  "gates": {
+    "preflight_receipt": "/gpfs/scratch/UNRESOLVED_GROUP/imc/runs/mn5-qualify/qualification/mn5-preflight.json",
+    "qualification_receipt": "/gpfs/scratch/UNRESOLVED_GROUP/imc/runs/mn5-qualify/qualification/mn5-qualification.json",
+    "contamination_clearance": "/gpfs/scratch/UNRESOLVED_GROUP/imc/data/imc-genesis-1b-v3/contamination-clearance.json",
+    "max_evidence_age_seconds": 1209600,
+    "min_allreduce_busbw_gbps": 0
+  },
+  "budget": {
+    "remaining_gpu_h": null,
+    "reserved_gpu_h": null,
+    "per_job_gpu_h": null,
+    "per_chain_gpu_h": null,
+    "balance_evidence": "UNRESOLVED_bsc_acct_OR_PORTAL_RECORD",
+    "balance_reviewed_utc": "UNRESOLVED_TIMESTAMP"
+  },
+  "limits": {
+    "max_log_bytes": 67108864
+  }
+}

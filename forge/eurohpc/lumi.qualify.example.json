@@ -1,0 +1,133 @@
+{
+  "site": "lumi-g",
+  "format": "ilaria-mn5-launch-v1",
+  "run_id": "lumi-qualify",
+  "kind": "qualify",
+  "scheduler": {
+    "account": "UNRESOLVED_LUMI_PROJECT",
+    "qos": null,
+    "partition": "dev-g",
+    "nodes": 2,
+    "gpus_per_node": 8,
+    "cpus_per_gpu": 7,
+    "wall_seconds": 7200,
+    "signal_lead_seconds": 600,
+    "chain_jobs": 1,
+    "requeue": false,
+    "notify_email": null
+  },
+  "software": {
+    "container_module": "LUMI/24.03",
+    "modules": [
+      "partition/G"
+    ],
+    "image": "/pfs/lustrep3/scratch/UNRESOLVED_LUMI_PROJECT/imc/containers/lumi-pytorch-rocm-6.2.4-python-3.12-ilaria.sif",
+    "image_sha256": "UNRESOLVED_IMAGE_SHA256",
+    "gpu_name": "MI250X",
+    "python": "3.12.10",
+    "pytorch": "UNRESOLVED_PYTORCH_ROCM_FROM_PREFLIGHT",
+    "cuda": "UNRESOLVED_ROCM_FROM_PREFLIGHT",
+    "nccl": "UNRESOLVED_RCCL_FROM_PREFLIGHT",
+    "binds": [
+      "/pfs/lustrep3/scratch/UNRESOLVED_LUMI_PROJECT"
+    ]
+  },
+  "paths": {
+    "project_root": "/pfs/lustrep3/scratch/UNRESOLVED_LUMI_PROJECT/imc",
+    "config": "/pfs/lustrep3/scratch/UNRESOLVED_LUMI_PROJECT/imc/configs/lumi-qualify.launch.json",
+    "code_dir": "/pfs/lustrep3/scratch/UNRESOLVED_LUMI_PROJECT/imc/code/ilaria/forge",
+    "run_dir": "/pfs/lustrep3/scratch/UNRESOLVED_LUMI_PROJECT/imc/runs/lumi-qualify",
+    "log_dir": "/pfs/lustrep3/scratch/UNRESOLVED_LUMI_PROJECT/imc/logs",
+    "hf_home": "/pfs/lustrep3/scratch/UNRESOLVED_LUMI_PROJECT/imc/hf-cache",
+    "data_index": null,
+    "val_index": null,
+    "tokenizer": null,
+    "dataset_manifest": null,
+    "tokenizer_freeze": null,
+    "first_party_root": null
+  },
+  "code_pins": {
+    "train_ilaria.py": "UNRESOLVED_SHA256",
+    "imc_model.py": "UNRESOLVED_SHA256",
+    "training_state.py": "UNRESOLVED_SHA256",
+    "shard_data.py": "UNRESOLVED_SHA256",
+    "shard_index.py": "UNRESOLVED_SHA256",
+    "dataset_manifest.py": "UNRESOLVED_SHA256",
+    "tokenizer_freeze.py": "UNRESOLVED_SHA256",
+    "atomic_io.py": "UNRESOLVED_SHA256",
+    "data_contract.py": "UNRESOLVED_SHA256",
+    "model_lineage.py": "UNRESOLVED_SHA256",
+    "eurohpc/launch.py": "UNRESOLVED_SHA256",
+    "eurohpc/qualify.py": "UNRESOLVED_SHA256",
+    "eurohpc/stage.py": "UNRESOLVED_SHA256",
+    "eurohpc/preflight.py": "UNRESOLVED_SHA256",
+    "eurohpc/bounded_log.py": "UNRESOLVED_SHA256"
+  },
+  "staging": {
+    "enabled": false,
+    "min_free_fraction": 0.1
+  },
+  "network": {
+    "master_port": 29500,
+    "nccl_env": {
+      "NCCL_SOCKET_IFNAME": "hsn0,hsn1,hsn2,hsn3",
+      "FI_PROVIDER": "cxi",
+      "FI_CXI_DEFAULT_CQ_SIZE": "131072"
+    }
+  },
+  "training": {
+    "preset": "imc-1b",
+    "ternary": true,
+    "ffn_act": "relu2",
+    "seed": 7,
+    "ctx": 2048,
+    "micro_batch": 4,
+    "global_batch_tokens": 524288,
+    "target_tokens": 1048576,
+    "lr": 0.0003,
+    "min_lr": 3e-05,
+    "warmup": 2000,
+    "eval_every": 1000,
+    "eval_iters": 64,
+    "checkpoint_every_minutes": 30,
+    "compile": true,
+    "grad_checkpoint": false,
+    "chunked_loss": true,
+    "fused_adamw": true,
+    "shard_verify": "auto",
+    "log_every": 20,
+    "omp_threads": 7,
+    "dist_timeout_minutes": 30,
+    "ddp": {
+      "bucket_mb": 400,
+      "static_graph": false,
+      "graph_split": "sync",
+      "compile_scope": "ddp",
+      "grad_reduce": "fp32"
+    },
+    "retention": {
+      "keep_previous": false,
+      "snapshot_every_hours": 0,
+      "snapshot_keep": 4
+    },
+    "first_party_attestations": {}
+  },
+  "gates": {
+    "preflight_receipt": null,
+    "qualification_receipt": null,
+    "contamination_clearance": null,
+    "max_evidence_age_seconds": 1209600,
+    "min_allreduce_busbw_gbps": 0
+  },
+  "budget": {
+    "remaining_gpu_h": null,
+    "reserved_gpu_h": null,
+    "per_job_gpu_h": null,
+    "per_chain_gpu_h": null,
+    "balance_evidence": "UNRESOLVED_LUMI_WORKSPACES_BALANCE_EVIDENCE",
+    "balance_reviewed_utc": "2026-12-21T12:00:00Z"
+  },
+  "limits": {
+    "max_log_bytes": 67108864
+  }
+}

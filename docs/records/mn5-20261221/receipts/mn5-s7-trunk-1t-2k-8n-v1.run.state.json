@@ -1,0 +1,20 @@
+{
+  "checkpoint_sha256": "05af74b469c3daccd6fe56c3714bc089671d9607a971b71154b1f612fcf5343d",
+  "format": "ilaria-run-state-v1",
+  "lr_schedule": {
+    "decay_end_frac": 1.0,
+    "decay_end_step": 23842,
+    "decay_start_frac": 0.05,
+    "decay_start_step": 1192,
+    "lr_schedule": "wsd",
+    "revisions": [],
+    "wd_zero_frac": 0.05,
+    "wd_zero_step": 1192
+  },
+  "signal": null,
+  "status": "DONE",
+  "step": 23842,
+  "steps": 23842,
+  "tokens_seen": 50000297984,
+  "updated_utc": "2026-12-18T21:31:43Z"
+}

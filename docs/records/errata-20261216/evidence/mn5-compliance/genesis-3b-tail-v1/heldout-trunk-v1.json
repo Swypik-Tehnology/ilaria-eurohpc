@@ -1,0 +1,84 @@
+{
+  "evalset_sha256": "0b92909f76cde487e3696eeb1a360ae685cce1362778fee85b5cef64d0ba59a1",
+  "format": "ilaria-expert-eval-metrics-v1",
+  "models": {
+    "genesis-3b-tail-v1": {
+      "config": {
+        "d_model": 3072,
+        "eos_token_id": 61440,
+        "ffn_act": "relu2",
+        "ffn_dim": 10240,
+        "max_seq_len": 8192,
+        "n_heads": 24,
+        "n_kv_heads": 6,
+        "n_layers": 24,
+        "norm_eps": 1e-05,
+        "rope_theta": 500000.0,
+        "subln": true,
+        "ternary": true,
+        "vocab_size": 65536
+      },
+      "lineage": {
+        "format": "ilaria-imc-lineage-v1",
+        "genesis_sha256": "cc8265802c563d51cfaaea52e9a8343365c9758abfb07ac96f466b7cdd0923b3",
+        "operation": "train",
+        "params": {},
+        "parents": [
+          {
+            "role": "init",
+            "sha256": "7013a0f0fa81321560d5ecb5f876ac8c33c042240134dda077c02389a5337c7c"
+          }
+        ]
+      },
+      "metrics": {
+        "ppl:group:books": 11.1728175421398,
+        "ppl:group:de": 9.936420748084704,
+        "ppl:group:en": 9.68107160193303,
+        "ppl:group:es": 9.941858500742416,
+        "ppl:group:fr": 8.938212884659848,
+        "ppl:group:it": 10.10748843372935,
+        "ppl:group:maths": 5.631559987083855,
+        "ppl:group:nl": 9.244822590893865,
+        "ppl:group:papers": 4.914003927112367,
+        "ppl:group:pdf_en": 10.18299436769713,
+        "ppl:group:pdf_ro": 10.239913900588013,
+        "ppl:group:pl": 8.293565708222525,
+        "ppl:group:pt": 9.183889017590968,
+        "ppl:group:ro": 10.515982369180112,
+        "ppl:group:ro_mt": 9.375084852859688,
+        "top1:group:books": 0.4904899597167969,
+        "top1:group:de": 0.5287933349609375,
+        "top1:group:en": 0.5093173980712891,
+        "top1:group:es": 0.5080738067626953,
+        "top1:group:fr": 0.5262107849121094,
+        "top1:group:it": 0.5143489837646484,
+        "top1:group:maths": 0.61083984375,
+        "top1:group:nl": 0.5302772521972656,
+        "top1:group:papers": 0.6269664764404297,
+        "top1:group:pdf_en": 0.5044708251953125,
+        "top1:group:pdf_ro": 0.5131702423095703,
+        "top1:group:pl": 0.56304931640625,
+        "top1:group:pt": 0.5276985168457031,
+        "top1:group:ro": 0.5049915313720703,
+        "top1:group:ro_mt": 0.5205593109130859,
+        "val_loss:group:books": 2.413483823183924,
+        "val_loss:group:de": 2.2962068701162934,
+        "val_loss:group:en": 2.2701725978404284,
+        "val_loss:group:es": 2.29675397509709,
+        "val_loss:group:fr": 2.190335668157786,
+        "val_loss:group:it": 2.313276578206569,
+        "val_loss:group:maths": 1.7283864885102957,
+        "val_loss:group:nl": 2.2240636749193072,
+        "val_loss:group:papers": 1.592089073266834,
+        "val_loss:group:pdf_en": 2.3207191100809723,
+        "val_loss:group:pdf_ro": 2.326293211430311,
+        "val_loss:group:pl": 2.115479998290539,
+        "val_loss:group:pt": 2.2174507551826537,
+        "val_loss:group:ro": 2.3528962302953005,
+        "val_loss:group:ro_mt": 2.238055622787215
+      },
+      "path": "/gpfs/scratch/ehpc955/imc/runs/genesis-3b-tail-v1/imc.pt",
+      "sha256": "8967aa432af54dafef51b83d8614c437e5cd2fce8db658277b0305881638bea6"
+    }
+  }
+}
