@@ -11,12 +11,36 @@ IBAN patterns. Detectors validate before replacing, so ordinary numbers survive:
   digit, calendar date, county code and the official 279146358279 checksum.
   Invalid CNP-shaped numbers are left untouched.
 * ``credit_card`` - 13-19 digits (optional spaces/dashes), Luhn-valid.
-* ``ipv4`` / ``ipv6`` - validated with :mod:`ipaddress`.
+* ``ipv4`` / ``ipv6`` - validated with :mod:`ipaddress`. An IPv6 address of
+  two groups (``2001:db8::``) needs four hex digits in the first group and a
+  decimal digit in each: ``i64::from`` or ``std::deque`` is code.
 * ``email``       - ``prepare_corpus`` pattern.
 * ``phone``       - international numbers (+CC, 00CC) and the national forms
-  that differ from other numbers (``_PHONE_FORMS``).
+  that differ from other numbers (``_PHONE_FORMS``). A bare national number
+  (nine or ten digits, no separator, no trunk 0) is one only with a phone or
+  call word near it (``phone_context``): ``2^29 = 536870912`` is maths.
 * ``phone_nanp``  - North American numbers with separators.
 * ``phone_labeled`` - any 6-15 digits right after a phone or fax label.
+
+Credentials (finding I5-X1 of the 2026-12-22 review: code and configuration
+files carry keys and passwords that no other detector sees). They run before
+the types above, so the digits of a key are not taken for a phone number:
+
+* ``private_key``  - a PEM private key block (RSA, EC, OPENSSH, PGP, ENCRYPTED
+  ...): header to footer, or the header and the base64 lines after it when the
+  footer is missing. Public keys and certificates stay.
+* ``access_token`` - keys and tokens in a provider's format: AWS access key
+  ids, GitHub, GitLab, Slack, Stripe live, Google API, Hugging Face and npm
+  tokens, ``sk-`` secret keys, JSON Web Tokens.
+* ``url_password`` - the password in a URL's user part (``scheme://user:pw@``).
+* ``secret_value`` - a literal assigned to a name that ends in password,
+  passwd, passphrase, pass, pwd, secret, token or an api/access/private/secret/
+  auth/signing/encryption/master key (``=``, ``:``, ``=>``, ``:=``): quoted, or
+  bare up to the end of the line (``.env``, YAML, ini). Only the value is
+  replaced. Templates and references (``${...}``, ``{{...}}``, ``<...>``,
+  ``%s``, ``$VAR``), upper-case constant names, code (calls, indexing, dotted
+  names), paths, values with fewer than six different characters and values
+  of letters alone or of no letters stay.
 
 Replacement tokens and the application order come from
 ``pretrain_pipeline_v2.json`` ``pii``. Counts are returned per type; the stage
@@ -115,7 +139,9 @@ def valid_ipv6(match: str) -> bool:
     groups = [group for group in match.split(":") if group]
     if len(groups) < 2:
         return False
-    if len(groups) == 2 and not (len(groups[0]) == 4 or any(c in "abcdefABCDEF" for g in groups for c in g)):
+    # Two groups ("fe80::1", "2001:db8::") only with four hex digits in the first and a decimal digit in each: paths
+    # such as "i64::from", "f32::abs", "std::deque" or "Ab::Cd" are code, not addresses (review finding I4-05).
+    if len(groups) == 2 and not (len(groups[0]) == 4 and all(any(c.isdigit() for c in g) for g in groups)):
         return False
     try:
         ipaddress.IPv6Address(match)
@@ -155,8 +181,10 @@ _PHONE_FORMS = (
     # 22 555 01 23, 21 123 4567, 910 55 01 23, 612 345 678, 601-555-012, 612345678, 347 123 4567, 3471234567
     r"(?<!\d[ /-])(?:[1-9]\d (?:\d{3} \d\d \d\d|\d{3}-\d\d-\d\d)"
     r"|2[1-9] \d{3}[ -]\d{4}"
-    r"|[4-9]\d\d(?: \d\d \d\d \d\d|\.\d\d\.\d\d\.\d\d|-\d\d-\d\d-\d\d| \d{3} \d{3}|-\d{3}-\d{3}|\.\d{3}\.\d{3}|\d{6})"
-    r"|3[1-9]\d(?: \d{3} \d{3,4}|-\d{3}-\d{3,4}|\.\d{3}\.\d{3,4}| \d\d \d\d \d{2,3}| \d{6,7}|\d{6,7}))(?![ /-]\d|,\d)",
+    r"|[4-9]\d\d(?: \d\d \d\d \d\d|\.\d\d\.\d\d\.\d\d|-\d\d-\d\d-\d\d| \d{3} \d{3}|-\d{3}-\d{3}|\.\d{3}\.\d{3})"
+    r"|3[1-9]\d(?: \d{3} \d{3,4}|-\d{3}-\d{3,4}|\.\d{3}\.\d{3,4}| \d\d \d\d \d{2,3}| \d{6,7})"
+    # bare: 612345678, 3471234567; taken only with a phone or call word near it (phone_context)
+    r"|(?P<bare>[4-9]\d{8}|3[1-9]\d{7,8}))(?![ /-]\d|,\d)",
 )
 # Not inside a word, a decimal, an identifier (DMS-0312345), a path, a DOI, an ISBN or an Italian VAT number, nor a file name.
 _PHONE = re.compile(
@@ -176,6 +204,74 @@ _YEAR = re.compile(r"(?:19|20)\d\d")
 _DECIMAL = re.compile(r"[+-]?\d+\.\d+")
 _BINARY = re.compile(r"[+(]?[01][01 ()./-]*")  # bit patterns, +1 000 000
 _GSM_BANDS = {"700", "800", "850", "900", "1700", "1800", "1900", "2100", "2600"}  # GSM 850/900/1800/1900
+
+
+# A bare national number looks like any other number (2^29 = 536870912, review finding I4-05): it is a phone number only
+# with a phone label or a word for "call" in one of the nine languages at most 40 characters away (a label may stand
+# on the line above, as in a form).
+_CALL_WORDS = (r"call(?:ed|ing|s)?|sun[aă]\w{0,4}|anruf\w{0,4}|ruf(?:en|t)?|appel\w{0,4}|ll[aá]m\w{0,5}|chiam\w{0,5}"
+               r"|lig(?:ue|ar)\w{0,3}|(?:za)?dzwo\w{0,4}|kom[oó]rk\w{0,3}|bel(?:len|t)?")
+_PHONE_CONTEXT = re.compile(rf"(?i)(?<!\w)(?:{_PHONE_LABEL}|{_CALL_WORDS})(?!\w)")
+_CONTEXT_CHARS = 40  # how far from the number the word may end (before it) or start (after it)
+_WORD_CHARS = 32  # margin so that a whole word near the window's edge is seen
+
+
+_PEM_LINE = r"(?:\r?\n|\\r?\\n)[ \t]*(?:[A-Za-z0-9+/=]{16,}|Proc-Type:[^\r\n\\]*|DEK-Info:[^\r\n\\]*)"
+_PRIVATE_KEY = re.compile(r"-----BEGIN (?P<label>(?:[A-Z0-9]+ )*PRIVATE KEY(?: BLOCK)?)-----"
+                          rf"(?:[\s\S]{{0,16384}}?-----END (?P=label)-----|(?:{_PEM_LINE})*)")
+_ACCESS_TOKEN = re.compile(
+    r"(?<![A-Za-z0-9_-])(?:"  # not inside a longer word; "=", "/" and ":" may come before (KEY=..., https://<token>@)
+    r"(?:AKIA|ASIA|ABIA|ACCA)[A-Z0-9]{16}"  # AWS access key id
+    r"|gh[pousr]_[A-Za-z0-9]{36,251}|github_pat_[A-Za-z0-9_]{22,251}"  # GitHub
+    r"|glpat-[A-Za-z0-9_-]{20,}"  # GitLab personal access token
+    r"|xox[abeoprs]-[A-Za-z0-9-]{10,}"  # Slack
+    r"|[rs]k_live_[A-Za-z0-9]{16,}"  # Stripe live secret or restricted key
+    r"|AIza[A-Za-z0-9_-]{35}"  # Google API key
+    r"|sk-(?:ant-|proj-)?[A-Za-z0-9_-]{32,}"  # sk- secret keys (Anthropic, OpenAI and others)
+    r"|hf_[A-Za-z0-9]{34,}"  # Hugging Face
+    r"|npm_[A-Za-z0-9]{36}"  # npm
+    r"|eyJ[A-Za-z0-9_-]{8,}\.eyJ[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}"  # JSON Web Token
+    r")(?![A-Za-z0-9_-])")
+_URL_PART = r"[^\s:/?#@\[\]\"'<>()]"
+_URL_PASSWORD = re.compile(rf"(?<![A-Za-z0-9+.-])[A-Za-z][A-Za-z0-9+.-]{{1,30}}://{_URL_PART}{{0,64}}:"
+                           rf"(?P<value>{_URL_PART}{{1,128}})@(?=[A-Za-z0-9\[])")
+_SECRET_NAME = (r"(?:password|passwd|passphrase|(?<![A-Za-z])pass|pwd|secret|token"
+                r"|(?:api|access|private|secret|auth|signing|encryption|master)[_-]?key)")
+_SECRET_VALUE = re.compile(
+    rf"(?i:{_SECRET_NAME})[\"']?[ \t]*(?:=>|:=|=|:)[ \t]*"
+    r"(?:(?P<quote>[\"'`])(?P<value>[^\"'`\s]{8,256})(?P=quote)|(?P<plain>[^\s\"'`,;]{8,256})(?=[ \t]*(?:#|\r?\n|$)))",
+    re.MULTILINE)
+_SECRET_PLACEHOLDER = re.compile(r"^\[[A-Z_]+\]$|\$\{|\{\{|\}\}|<[^>]*>|%\(|%[sd]\b|^[$%]|^[A-Z][A-Z0-9_]*$")
+_SECRET_CODE = re.compile(r"[()\[\]{}]|^[A-Za-z_]\w*(?:\.[A-Za-z_]\w*)+$|^(?:/|~|\.{1,2}/)|://")
+
+
+def valid_secret_value(value: str) -> bool:
+    """A literal that reads as a credential, not as a template, a reference, code, a path or a word (module docstring).
+    A word that ends a sentence (``Password: Required.``) is no secret either."""
+    if _SECRET_PLACEHOLDER.search(value) or _SECRET_CODE.search(value) or len(set(value)) < 6:
+        return False
+    letters = sum(c.isalpha() for c in value)
+    if letters == 0 or letters == len(value):
+        return False
+    return not (value[-1] in ".,;:!?" and not any(c.isdigit() for c in value))
+
+
+def valid_url_password(value: str) -> bool:
+    """A URL's password unless it is a template or a reference (``${DB_PASSWORD}``, ``<password>``)."""
+    return not _SECRET_PLACEHOLDER.search(value) and not re.search(r"[{}]", value)
+
+
+def phone_context(text: str, start: int, end: int) -> bool:
+    """Whether a phone or call word ends at most 40 characters before ``text[start:end]`` or starts at most 40
+    characters after it."""
+    lo = max(0, start - _CONTEXT_CHARS - _WORD_CHARS)
+    hi = min(len(text), end + _CONTEXT_CHARS + _WORD_CHARS)
+    for word in _PHONE_CONTEXT.finditer(text, lo, hi):
+        if word.end() == hi < len(text) and (text[hi].isalnum() or text[hi] == "_"):
+            continue  # the word goes on past the window
+        if start - _CONTEXT_CHARS <= word.end() <= start or end <= word.start() <= end + _CONTEXT_CHARS:
+            return True
+    return False
 
 
 def valid_phone(match: str) -> bool:
@@ -206,6 +302,10 @@ def valid_labeled_phone(number: str) -> bool:
 
 
 DETECTORS: dict[str, tuple[re.Pattern, Callable[[str], bool] | None]] = {
+    "private_key": (_PRIVATE_KEY, None),
+    "access_token": (_ACCESS_TOKEN, None),
+    "url_password": (_URL_PASSWORD, valid_url_password),
+    "secret_value": (_SECRET_VALUE, valid_secret_value),
     "email": (_EMAIL, None),
     "ipv6": (_IPV6, valid_ipv6),
     "ipv4": (_IPV4, valid_ipv4),
@@ -238,9 +338,17 @@ def _searcher(pattern: str) -> Callable[[str], bool]:
 #   credit_card  13 digits, each but the last optionally followed by " " or "-"
 #   phone        8 digits with at most 4 other characters between two of them
 #   phone_labeled  a label, and 6 digits with at most 3 others between two
+#   private_key  "PRIVATE KEY"
+#   access_token one of the literal prefixes of the token formats
+#   url_password "://" and "@"
+#   secret_value one of the name endings, an optional quote, blanks and "=" or ":"
 _has_label = _searcher(r"(?i)t[eé]l|tlf|tfn|fon|phone|fax|faks|mob|m[oó]vil|cell|gsm|handy|whatsapp|hotline|infolin|ph")
 _has_six_digits = _searcher(r"\d(?:[ ()./‐‑–-]{0,3}\d){5}")
 PRECHECKS: dict[str, Callable[[str], bool]] = {
+    "private_key": lambda text: "PRIVATE KEY" in text,
+    "access_token": _searcher(r"AKIA|ASIA|ABIA|ACCA|gh[pousr]_|github_pat_|glpat-|xox[abeoprs]-|k_live_|AIza|sk-|hf_|npm_|eyJ"),
+    "url_password": lambda text: "://" in text and "@" in text,
+    "secret_value": _searcher(r"(?i)(?:pass|password|passwd|passphrase|pwd|secret|token|key)[\"']?[ \t]*[=:]"),
     "email": lambda text: "@" in text,
     "ipv6": _searcher(r":[0-9A-Fa-f]{0,4}:"),
     "ipv4": _searcher(r"\.\d{1,3}\.\d{1,3}\.\d"),
@@ -254,14 +362,23 @@ PRECHECKS: dict[str, Callable[[str], bool]] = {
 }
 
 
+_VALUE_GROUPS = ("number", "value", "plain")
+
+
 def spans(text: str, kind: str) -> Iterator[tuple[int, int]]:
     """Where ``text`` holds a value of ``kind`` that passes its validator. A pattern that matches more than the value (a
-    phone label) names the value ``number``."""
+    phone label, a password's name) names the value ``number``, ``value`` or ``plain`` (the first that took part); a
+    bare national number (group ``bare``) also needs ``phone_context``."""
     pattern, validator = DETECTORS[kind]
-    group = pattern.groupindex.get("number", 0)
+    groups = [name for name in _VALUE_GROUPS if name in pattern.groupindex]
+    bare = pattern.groupindex.get("bare")
     for match in pattern.finditer(text):
-        if validator is None or validator(match.group(group)):
-            yield match.span(group)
+        group = next((name for name in groups if match.group(name) is not None), 0)
+        if validator is not None and not validator(match.group(group)):
+            continue
+        if bare is not None and match.group(bare) is not None and not phone_context(text, *match.span(bare)):
+            continue
+        yield match.span(group)
 
 
 def scrub(text: str, config: dict, *, precheck: bool = True) -> tuple[str, Counter]:

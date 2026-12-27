@@ -25,6 +25,12 @@ Closes the remaining evaluation and reporting items of ``EHPC-AIF-2026FL01-1157`
 - **P14 (Energy Accounting Ledger in kWh / MWh)**: ``compute_eurohpc_energy_report``
   converts ``sacct`` GPU-hours (or non-zero ``ConsumedEnergyRaw`` Joules) into IT
   and PUE-adjusted facility kWh across MN5 ACC, MeluXina GPU, and JUPITER Booster.
+
+Every report says where it ran (``machine``, finding I1-X1): a machine label from the run's configuration
+(``--machine-label`` or ``ILARIA_MACHINE_LABEL``, one of ``EVAL_MACHINES``), the GPU name and the Slurm job id.
+The host name and the user name are never read. A EuroHPC label needs the Slurm job (its accounting record is
+the evidence), and a GPU that is not the site's refuses the label, so a workstation run cannot be reported as an
+allocation run.
 """
 from __future__ import annotations
 
@@ -32,6 +38,7 @@ import argparse
 import copy
 import json
 import math
+import os
 import time
 from collections import Counter
 from datetime import datetime, timezone
@@ -53,13 +60,27 @@ if TYPE_CHECKING:
     from imc_model import ImcTransformer
 
 COMPLIANCE_REPORT_FORMAT = "ilaria-eurohpc-compliance-v1"
+# Where an evaluation may say it ran. The EuroHPC sites carry the GPU of eurohpc/launch.py's SITES (JUPITER Booster:
+# GH200); "off-cluster" is any machine outside the EuroHPC allocations (a workstation, a cloud instance).
+EVAL_MACHINES = {
+    "mn5-acc": {"kind": "eurohpc", "gpu_name": "H100"},
+    "meluxina-gpu": {"kind": "eurohpc", "gpu_name": "A100"},
+    "lumi-g": {"kind": "eurohpc", "gpu_name": "MI250X"},
+    "jupiter-booster": {"kind": "eurohpc", "gpu_name": "GH200"},
+    "off-cluster": {"kind": "off-cluster", "gpu_name": None},
+}
 PII_PROBE_FORMAT = "ilaria-pii-probe-v2"
 ENERGY_REPORT_FORMAT = "ilaria-eurohpc-energy-ledger-v1"
 
 # P12 canonical PII probe configuration covering every detector in forge/pii_scrub.py.
 PII_PROBE_SCRUB_CONFIG = {
-    "types": ["email", "ipv6", "ipv4", "iban", "pl_account", "ro_cnp", "credit_card", "phone", "phone_nanp", "phone_labeled"],
+    "types": ["private_key", "access_token", "url_password", "secret_value",
+              "email", "ipv6", "ipv4", "iban", "pl_account", "ro_cnp", "credit_card", "phone", "phone_nanp", "phone_labeled"],
     "replacements": {
+        "private_key": "[SECRET]",
+        "access_token": "[SECRET]",
+        "url_password": "[SECRET]",
+        "secret_value": "[SECRET]",
         "email": "[EMAIL]",
         "ipv6": "[IP]",
         "ipv4": "[IP]",
@@ -770,6 +791,27 @@ def _load_jsonl(path: Path) -> list[dict]:
     return rows
 
 
+def machine_record(label: str | None, *, gpu_name: str | None, slurm_job_id: str | None) -> dict:
+    """Where the evaluation ran, for its report: the configured machine ``label`` (one of ``EVAL_MACHINES``), the
+    GPU's name (``None`` on the CPU) and the Slurm job id. A EuroHPC label needs a Slurm job id, and its GPU must be
+    the site's. Nothing here reads the host name or the user name."""
+    if not label:
+        raise ValueError(f"the report must say where it ran: give --machine-label or ILARIA_MACHINE_LABEL, one of "
+                         f"{sorted(EVAL_MACHINES)}")
+    machine = EVAL_MACHINES.get(label)
+    if machine is None:
+        raise ValueError(f"machine label {label!r} is not one of {sorted(EVAL_MACHINES)}")
+    job = str(slurm_job_id).strip() if slurm_job_id else None
+    if job is not None and not job.isdigit():
+        raise ValueError(f"SLURM_JOB_ID {job!r} is not a Slurm job id")
+    if machine["kind"] == "eurohpc":
+        if job is None:
+            raise ValueError(f"a run on {label} is a Slurm job of the allocation: SLURM_JOB_ID is not set")
+        if gpu_name is not None and machine["gpu_name"] not in gpu_name:
+            raise ValueError(f"the GPU is {gpu_name!r}, not the {machine['gpu_name']} of {label}")
+    return {"label": label, "kind": machine["kind"], "gpu_name": gpu_name, "slurm_job_id": job}
+
+
 def run_cli_suite(args: argparse.Namespace) -> dict:
     try:
         from .data_contract import atomic_write_json, sha256_file
@@ -784,6 +826,9 @@ def run_cli_suite(args: argparse.Namespace) -> dict:
 
     t0 = time.perf_counter()
     device = ("cuda" if torch.cuda.is_available() else "cpu") if args.device == "auto" else args.device
+    gpu_name = torch.cuda.get_device_name(0) if str(device).startswith("cuda") else None
+    machine = machine_record(getattr(args, "machine_label", None) or os.environ.get("ILARIA_MACHINE_LABEL"),
+                             gpu_name=gpu_name, slurm_job_id=os.environ.get("SLURM_JOB_ID"))
     ckpt_path = Path(args.checkpoint)
     tok_path = Path(args.tokenizer)
     model = load_imc(str(ckpt_path), device=device).eval()
@@ -862,6 +907,7 @@ def run_cli_suite(args: argparse.Namespace) -> dict:
         "model_name": args.model_name,
         "param_count": model.param_count(),
         "device": device,
+        "machine": machine,
         "elapsed_seconds": round(time.perf_counter() - t0, 3),
         "input_sha256": input_hashes,
         "p8_multiple_choice": p8_results,
@@ -890,6 +936,8 @@ def build_parser() -> argparse.ArgumentParser:
     ap.add_argument("--max-items", type=int, default=0, help="optional cap per benchmark for smoke testing")
     ap.add_argument("--seed", type=int, default=20261206)
     ap.add_argument("--device", default="auto")
+    ap.add_argument("--machine-label", default=None,
+                    help=f"where the run is (default: ILARIA_MACHINE_LABEL), one of {sorted(EVAL_MACHINES)}")
     ap.add_argument("--out", required=True)
     return ap
 
