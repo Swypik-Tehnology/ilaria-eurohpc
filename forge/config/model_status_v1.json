@@ -1,0 +1,32 @@
+{
+  "format": "ilaria-model-status-v1",
+  "note": "Checkpoints whose use waits for an owner decision (PENDING) or was refused by the owner (REJECTED). While a checkpoint is PENDING or REJECTED, no EuroHPC launch may start from it (paths.init_from, training.init_from_sha256) or distil from it (paths.kd_teacher, training.kd.teacher_sha256): forge/eurohpc/launch.py refuses it by SHA-256 and by the directory names listed here. Nothing here approves, releases or publishes a model; only the owner changes a status.",
+  "models": [
+    {
+      "name": "mn5-trunk-1t-8k-chat-v8-swyp-rft",
+      "job": "50321737",
+      "sha256": "3c5d0f0e03a047ddc0af7bcfe9894deb9436317741a68b0ce35d7f90d61017ec",
+      "path_names": [
+        "mn5-p6-trunk-1t-8k-chat-v8-swyp-rft",
+        "mn5-trunk-1t-8k-chat-v8-swyp-rft"
+      ],
+      "status": "REJECTED",
+      "decision": "owner_decisions_20261227.json#D59",
+      "question": "docs/records/owner-questions-20261222.md, question 6",
+      "reason": "The Swyp RFT checkpoint of the Chat SFT v8 step (job 50321737). On 2026-12-27 (owner_decisions_20261227.json#D59), the owner rejected the 94 agent-typed conversations of pack sft_v8_skills and ruled that no training or distillation starts from chat-v8."
+    },
+    {
+      "name": "mn5-trunk-1t-8k-chat-v8",
+      "job": "50321737",
+      "sha256": null,
+      "path_names": [
+        "mn5-p6-trunk-1t-8k-chat-v8-swyp-rft",
+        "mn5-trunk-1t-8k-chat-v8"
+      ],
+      "status": "REJECTED",
+      "decision": "owner_decisions_20261227.json#D59",
+      "question": "docs/records/owner-questions-20261222.md, question 6",
+      "reason": "The SFT checkpoint of the same step (<run>/sft/imc.pt), rejected as a parent or KD teacher on 2026-12-27 (owner_decisions_20261227.json#D59)."
+    }
+  ]
+}

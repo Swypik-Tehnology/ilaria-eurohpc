@@ -142,8 +142,10 @@
     "scope": "per-language"
   },
   "pii": {
-    "types": ["email", "ipv6", "ipv4", "iban", "pl_account", "ro_cnp", "credit_card", "phone", "phone_nanp", "phone_labeled"],
+    "types": ["private_key", "access_token", "url_password", "secret_value",
+              "email", "ipv6", "ipv4", "iban", "pl_account", "ro_cnp", "credit_card", "phone", "phone_nanp", "phone_labeled"],
     "replacements": {
+      "private_key": "[SECRET]", "access_token": "[SECRET]", "url_password": "[SECRET]", "secret_value": "[SECRET]",
       "email": "[EMAIL]", "ipv4": "[IP]", "ipv6": "[IP]", "iban": "[IBAN]", "pl_account": "[IBAN]",
       "credit_card": "[CARD]", "ro_cnp": "[CNP]", "phone": "[PHONE]", "phone_nanp": "[PHONE]", "phone_labeled": "[PHONE]"
     }
@@ -205,10 +207,10 @@
       {"name": "hellaswag", "path": "benchmarks/pretrain_v2_evals/hellaswag.jsonl", "group": "english"},
       {"name": "math", "path": "benchmarks/pretrain_v2_evals/math.jsonl", "group": "english"},
       {"name": "mbpp", "path": "benchmarks/pretrain_v2_evals/mbpp.jsonl", "group": "english"},
-      {"name": "device-obd-v1", "path": "benchmarks/devicecortex-eval-v2/device-obd-v1.jsonl", "group": "devicecortex"},
-      {"name": "device-can-dbc-v1", "path": "benchmarks/devicecortex-eval-v2/device-can-dbc-v1.jsonl", "group": "devicecortex"},
-      {"name": "device-os-v2", "path": "benchmarks/devicecortex-eval-v2/device-os-v2.jsonl", "group": "devicecortex"},
-      {"name": "device-swyp-v1", "path": "benchmarks/devicecortex-eval-v2/device-swyp-v1.json", "group": "devicecortex"}
+      {"name": "device-obd-v1", "path": "benchmarks/devicecortex-eval-v2/device-obd-v1.jsonl", "group": "frozen"},
+      {"name": "device-can-dbc-v1", "path": "benchmarks/devicecortex-eval-v2/device-can-dbc-v1.jsonl", "group": "frozen"},
+      {"name": "device-os-v2", "path": "benchmarks/devicecortex-eval-v2/device-os-v2.jsonl", "group": "frozen"},
+      {"name": "device-swyp-v1", "path": "benchmarks/devicecortex-eval-v2/device-swyp-v1.json", "group": "frozen"}
     ]
   },
   "split": {

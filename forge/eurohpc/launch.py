@@ -28,7 +28,9 @@ receipt, a production shard-layout dataset manifest that
 freeze file that are exactly the ones it binds, only sources the config's export
 policy admits (optional ``data_policy`` = ``{export_tiers, owner_decision}``,
 ``dataset_manifest.resolve_export_policy``: absent means rights tiers A/B; a tier
-beyond A/B needs an explicit site-scoped dataset policy authorization),
+beyond A/B needs an explicit site-scoped dataset policy authorization; an MN5
+training config names the EuroHPC ``allocation`` it charges, and an allocation in
+``TIER_AB_ONLY_ALLOCATIONS`` admits rights tiers A/B only, whatever the policy says),
 a bound train exposure ledger, a token target of exactly one
 pass of the packed shards (it must reach through the main and anneal phases and
 must not exceed one pass + one step: the exposure ledger counts one pass),
@@ -95,7 +97,7 @@ REQUIRED_CODE = ("train_ilaria.py", "imc_model.py", "training_state.py", "shard_
                  "dataset_manifest.py", "tokenizer_freeze.py", "atomic_io.py", "data_contract.py", "model_lineage.py",
                  "eurohpc/launch.py", "eurohpc/qualify.py", "eurohpc/stage.py", "eurohpc/preflight.py",
                  "eurohpc/bounded_log.py")
-PRESETS = ("imc-125m", "imc-250m", "imc-500m", "imc-1b")
+PRESETS = ("imc-125m", "imc-250m", "imc-500m", "imc-1b", "imc-3b", "imc-7b")
 MN5_ACC_GPUS_PER_NODE = 4  # MN5 ACC node: 4x H100 64 GB
 
 # Optional config key ``site``; absent means MN5 ACC, so earlier configs keep their identity.
@@ -134,6 +136,15 @@ SITES = {
                "accounting": "LUMI accounting (lumi-workspaces GPU-hours, 8 GCDs/node) is the authority"},
 }
 DEFAULT_SITE = "mn5-acc"
+# A EuroHPC allocation id as the access portal writes it. Two allocations share MareNostrum 5 ACC
+# (EHPC-AIF-2026FL01-1157 until 2027-01-02, EHPC-AIF-2026LS21-082 from 2026-12-27), so a training config for
+# that site names the allocation it charges (``allocation``); elsewhere the key is optional.
+ALLOCATION_ID = r"EHPC-[A-Z]{2,4}-\d{4}[A-Z]{2}\d{2}-\d{2,4}"
+# Allocations whose runs train on rights tiers A/B only, whatever ``data_policy`` says, with the site each one
+# is on (review finding I4-04). LS21-082 trains the base model planned for a public release on Tier-A/B
+# Corpus v4 only (section 3, ER-01b, of the 2026-12-21 EuroHPC alignment record, still PENDING the owner's
+# confirmation). A tier beyond A/B there needs the owner's recorded decision and a change of this table.
+TIER_AB_ONLY_ALLOCATIONS = {"EHPC-AIF-2026LS21-082": "mn5-acc"}
 
 
 def site_of(config: dict) -> dict:
@@ -173,6 +184,16 @@ QUALIFY_MIN_ACCUM = 2           # the no_sync/_NoSyncForward path only runs with
 # min(its value, the new start), re-render and resubmit; the resumed run is DONE at the new end with a
 # complete cooldown. Moving the start alone lengthens the cooldown and saves no compute.
 SCHEDULE_KEYS = ("lr_schedule", "decay_start_frac", "decay_end_frac", "wd_zero_frac", "weight_decay")
+OPTIONAL_PATH_KEYS = ("init_from", "init_data_manifest", "kd_teacher")
+OPTIONAL_TRAINING_KEYS = ("attn_ternary", "init_from_sha256", "rope_theta", "extend_context",
+                          "allow_context_ext_parent_ledger", "sharding", "hsdp_shard_size", "moe", "kd")
+QUALIFIED_OPTIONAL_KEYS = ("attn_ternary", "sharding", "hsdp_shard_size", "moe")
+SHARDING_MODES = ("ddp", "hsdp")
+DEFAULT_DDP = {"bucket_mb": 0, "static_graph": False, "graph_split": "buckets",
+               "compile_scope": "ddp", "grad_reduce": "fp32"}
+MOE_KEYS = {"experts", "top_k", "gate", "aux_loss_coef"}
+KD_REQUIRED_KEYS = {"teacher_sha256", "alpha", "k", "temp", "tail_bucket", "chunk_tokens", "packed_u32"}
+KD_OPTIONAL_KEYS = ("attn_alpha", "attn_heads", "attn_window", "attn_layers")
 LR_SCHEDULES = ("cosine", "wsd")
 MAIL_TYPES = "END,FAIL,TIME_LIMIT"
 
@@ -261,7 +282,7 @@ def validate_launch_config(config: dict) -> dict:
     """Strict structure; raises on the first structural error (after resolution)."""
     # ``data_policy`` is optional: absent, the export policy is the default (rights tiers A/B).
     site = site_of(config)
-    exact({k: v for k, v in config.items() if k not in ("data_policy", "site")},
+    exact({k: v for k, v in config.items() if k not in ("data_policy", "site", "allocation")},
           {"format", "run_id", "kind", "scheduler", "software", "paths", "code_pins", "staging",
            "network", "training", "gates", "budget", "limits"}, "config")
     if config["format"] != LAUNCH_FORMAT:
@@ -325,8 +346,9 @@ def validate_launch_config(config: dict) -> dict:
         posix_path(bind)
 
     p = config["paths"]
-    exact(p, {"project_root", "config", "code_dir", "run_dir", "log_dir", "hf_home", "data_index", "val_index",
-              "tokenizer", "dataset_manifest", "tokenizer_freeze", "first_party_root"}, "paths")
+    exact({k: v for k, v in p.items() if k not in OPTIONAL_PATH_KEYS} if isinstance(p, dict) else p,
+          {"project_root", "config", "code_dir", "run_dir", "log_dir", "hf_home", "data_index", "val_index",
+           "tokenizer", "dataset_manifest", "tokenizer_freeze", "first_party_root"}, "paths")
     for key in ("project_root", "config", "code_dir", "run_dir", "log_dir", "hf_home"):
         posix_path(p[key])
     root = PurePosixPath(p["project_root"])
@@ -334,14 +356,17 @@ def validate_launch_config(config: dict) -> dict:
         if not PurePosixPath(p[key]).is_relative_to(root) or p[key] == p["project_root"]:
             raise ValueError(f"paths.{key} must lie below project_root")
     data_keys = ("data_index", "val_index", "tokenizer", "dataset_manifest", "tokenizer_freeze")
-    for key in data_keys + ("first_party_root",):
+    for key in data_keys + ("first_party_root",) + tuple(k for k in OPTIONAL_PATH_KEYS if k in p):
         _optional_path(p[key], f"paths.{key}")
     if train and any(p[key] is None for key in data_keys):
         raise ValueError("train launches require data_index, val_index, tokenizer, dataset_manifest and "
                          "tokenizer_freeze paths")
+    if p.get("init_data_manifest") is not None and p.get("init_from") is None:
+        raise ValueError("paths.init_data_manifest requires paths.init_from")
     if not p["config"].endswith(".json"):
         raise ValueError("paths.config must be the JSON config file staged on GPFS")
-    for bind_target in [p["project_root"]] + [p[k] for k in data_keys if p[k]]:
+    opt_targets = [p[k] for k in OPTIONAL_PATH_KEYS if p.get(k)]
+    for bind_target in [p["project_root"]] + [p[k] for k in data_keys if p[k]] + opt_targets:
         if not any(PurePosixPath(bind_target).is_relative_to(b) for b in sw["binds"]):
             raise ValueError(f"{bind_target} is not inside any container bind")
 
@@ -370,7 +395,8 @@ def validate_launch_config(config: dict) -> dict:
             raise ValueError(f"nccl_env {key} has an unsafe value")
 
     t = config["training"]
-    exact({k: v for k, v in t.items() if k not in SCHEDULE_KEYS} if isinstance(t, dict) else t,
+    allowed_opt = set(SCHEDULE_KEYS) | set(OPTIONAL_TRAINING_KEYS)
+    exact({k: v for k, v in t.items() if k not in allowed_opt} if isinstance(t, dict) else t,
           {"preset", "ternary", "ffn_act", "seed", "ctx", "micro_batch",
            "global_batch_tokens", "target_tokens", "lr", "min_lr", "warmup",
            "eval_every", "eval_iters", "checkpoint_every_minutes", "compile",
@@ -432,6 +458,79 @@ def validate_launch_config(config: dict) -> dict:
     for source, path in fpa.items():
         token(source, "first-party source")
         posix_path(path)
+    if t.get("attn_ternary") is not None:
+        _bool(t["attn_ternary"], "training.attn_ternary")
+    init_sha = t.get("init_from_sha256")
+    if init_sha is not None:
+        sha(init_sha)
+    if train and bool(p.get("init_from")) != (init_sha is not None):
+        raise ValueError("paths.init_from and training.init_from_sha256 must be set together for train launches")
+    if not train and init_sha is not None and p.get("init_from") is None:
+        raise ValueError("training.init_from_sha256 requires paths.init_from")
+    if t.get("rope_theta") is not None:
+        _number(t["rope_theta"], "training.rope_theta", positive=True)
+    ext_ctx = t.get("extend_context", False)
+    if "extend_context" in t:
+        _bool(ext_ctx, "training.extend_context")
+    if ext_ctx and p.get("init_from") is None:
+        raise ValueError("training.extend_context requires paths.init_from")
+    allow_ext_ledger = t.get("allow_context_ext_parent_ledger", False)
+    if "allow_context_ext_parent_ledger" in t:
+        _bool(allow_ext_ledger, "training.allow_context_ext_parent_ledger")
+    if allow_ext_ledger and not ext_ctx:
+        raise ValueError("training.allow_context_ext_parent_ledger requires training.extend_context")
+    sharding = t.get("sharding", "ddp")
+    if sharding not in SHARDING_MODES:
+        raise ValueError(f"training.sharding must be one of {SHARDING_MODES}")
+    hsdp_shard = t.get("hsdp_shard_size", 0)
+    integer(hsdp_shard, 0, 1024, "training.hsdp_shard_size")
+    if sharding != "hsdp" and hsdp_shard:
+        raise ValueError("training.hsdp_shard_size requires training.sharding == 'hsdp'")
+    if sharding == "hsdp":
+        world = s["nodes"] * s["gpus_per_node"]
+        eff_shard = hsdp_shard or s["gpus_per_node"]
+        if world < 2 or world % eff_shard:
+            raise ValueError(f"training.sharding 'hsdp' requires world={world} >= 2 divisible by shard={eff_shard}")
+        if ddp != DEFAULT_DDP:
+            raise ValueError("training.sharding 'hsdp' requires default training.ddp "
+                             "(bucket_mb=0, static_graph=false, graph_split='buckets', "
+                             "compile_scope='ddp', grad_reduce='fp32')")
+    if t.get("moe") is not None:
+        moe = exact(t["moe"], MOE_KEYS, "training.moe")
+        integer(moe["experts"], 2, 256, "training.moe.experts")
+        integer(moe["top_k"], 1, moe["experts"], "training.moe.top_k")
+        if moe["gate"] not in ("renormalized", "softmax"):
+            raise ValueError("training.moe.gate must be renormalized or softmax")
+        _number(moe["aux_loss_coef"], "training.moe.aux_loss_coef")
+    kd_cfg = t.get("kd")
+    if bool(p.get("kd_teacher")) != (kd_cfg is not None):
+        raise ValueError("paths.kd_teacher and training.kd must be set together")
+    if kd_cfg is not None:
+        if not isinstance(kd_cfg, dict):
+            raise ValueError("training.kd must be an object")
+        exact({k: v for k, v in kd_cfg.items() if k not in KD_OPTIONAL_KEYS}, KD_REQUIRED_KEYS, "training.kd")
+        sha(kd_cfg["teacher_sha256"])
+        attn_alpha = float(_number(kd_cfg.get("attn_alpha", 0.0), "training.kd.attn_alpha"))
+        if attn_alpha > 10.0:
+            raise ValueError("training.kd.attn_alpha must lie in [0, 10]")
+        alpha = float(_number(kd_cfg["alpha"], "training.kd.alpha", positive=(attn_alpha == 0.0)))
+        if alpha > 1.0:
+            raise ValueError("training.kd.alpha must lie in (0, 1] (or [0, 1] when attn_alpha > 0)")
+        integer(kd_cfg["k"], 1, 65536, "training.kd.k")
+        _number(kd_cfg["temp"], "training.kd.temp", positive=True)
+        _bool(kd_cfg["tail_bucket"], "training.kd.tail_bucket")
+        integer(kd_cfg["chunk_tokens"], 1, 65536, "training.kd.chunk_tokens")
+        _bool(kd_cfg["packed_u32"], "training.kd.packed_u32")
+        if attn_alpha > 0.0 and kd_cfg["packed_u32"]:
+            raise ValueError("training.kd.attn_alpha > 0 requires packed_u32=false (full IMC teacher blocks)")
+        if "attn_heads" in kd_cfg:
+            integer(kd_cfg["attn_heads"], 1, 64, "training.kd.attn_heads")
+        if "attn_window" in kd_cfg:
+            integer(kd_cfg["attn_window"], 16, 65536, "training.kd.attn_window")
+        if "attn_layers" in kd_cfg:
+            integer(kd_cfg["attn_layers"], 1, 64, "training.kd.attn_layers")
+        if train and attn_alpha > 0.0 and "kd_attention.py" not in pins:
+            raise ValueError("training.kd.attn_alpha > 0 requires 'kd_attention.py' in code_pins")
 
     g = exact(config["gates"], {"preflight_receipt", "qualification_receipt", "contamination_clearance",
                                 "max_evidence_age_seconds", "min_allreduce_busbw_gbps"}, "gates")
@@ -459,7 +558,85 @@ def validate_launch_config(config: dict) -> dict:
             resolve_export_policy(config["data_policy"])
         except ValueError as exc:
             raise ValueError(f"data_policy: {exc}") from exc
+    _validate_allocation(config, train)
+    _validate_parent_models(config)
     return config
+
+
+def _validate_allocation(config: dict, train: bool) -> None:
+    """``allocation`` (the EuroHPC allocation id): required for MN5 training, and an allocation in
+    ``TIER_AB_ONLY_ALLOCATIONS`` admits only its site and rights tiers A/B (review finding I4-04)."""
+    import re
+    from dataset_manifest import DEFAULT_EXPORT_TIERS
+
+    site = config.get("site", DEFAULT_SITE)
+    allocation = config.get("allocation")
+    if allocation is None:
+        if train and site == "mn5-acc":
+            raise ValueError("allocation: an MN5 training config names the EuroHPC allocation it charges "
+                             "(two allocations share MareNostrum 5 ACC)")
+        return
+    token(allocation, "allocation")
+    if not re.fullmatch(ALLOCATION_ID, allocation):
+        raise ValueError("allocation: a EuroHPC allocation id such as EHPC-AIF-2026LS21-082 required")
+    if allocation not in TIER_AB_ONLY_ALLOCATIONS:
+        return
+    if site != TIER_AB_ONLY_ALLOCATIONS[allocation]:
+        raise ValueError(f"allocation: {allocation} is on site {TIER_AB_ONLY_ALLOCATIONS[allocation]}, not {site}")
+    tiers = (config.get("data_policy") or {}).get("export_tiers") or list(DEFAULT_EXPORT_TIERS)
+    beyond = sorted(set(tiers) - set(DEFAULT_EXPORT_TIERS))
+    if beyond:
+        raise ValueError(f"data_policy: allocation {allocation} trains on rights tiers "
+                         f"{'/'.join(DEFAULT_EXPORT_TIERS)} only (review finding I4-04); tiers {beyond} are refused "
+                         "until the owner records a decision for this allocation and the launcher's table changes")
+
+
+MODEL_STATUS = Path(_FORGE) / "config" / "model_status_v1.json"
+MODEL_STATUS_FORMAT = "ilaria-model-status-v1"
+
+
+def pending_models(path: Path | None = None) -> list[dict]:
+    """The checkpoints of ``config/model_status_v1.json`` whose use is blocked (``PENDING`` or ``REJECTED``)."""
+    import re
+
+    doc = loads((path or MODEL_STATUS).read_bytes())
+    if doc.get("format") != MODEL_STATUS_FORMAT or not isinstance(doc.get("models"), list):
+        raise ValueError(f"model status: expected {MODEL_STATUS_FORMAT} with a list of models")
+    blocked = []
+    for model in doc["models"]:
+        if model.get("status") not in ("PENDING", "DECIDED", "REJECTED"):
+            raise ValueError(f"model status: {model.get('name')!r} must be PENDING, DECIDED or REJECTED")
+        digest, names = model.get("sha256"), model.get("path_names")
+        if digest is not None and not re.fullmatch(r"[0-9a-f]{64}", str(digest)):
+            raise ValueError(f"model status: {model.get('name')!r} sha256 must be 64 lowercase hex digits or null")
+        if not isinstance(names, list) or not names or not all(isinstance(n, str) and n for n in names):
+            raise ValueError(f"model status: {model.get('name')!r} needs the directory names it is refused by")
+        if model["status"] in ("PENDING", "REJECTED"):
+            blocked.append(model)
+    return blocked
+
+
+def _validate_parent_models(config: dict) -> None:
+    """No launch starts from, or distils from, a checkpoint that is PENDING or REJECTED
+    (``config/model_status_v1.json``): refused by SHA-256 and by the directory names of its run."""
+    paths, training = config.get("paths") or {}, config.get("training") or {}
+    kd = training.get("kd") if isinstance(training.get("kd"), dict) else {}
+    digests = {"training.init_from_sha256": training.get("init_from_sha256"),
+               "training.kd.teacher_sha256": kd.get("teacher_sha256")}
+    files = {"paths.init_from": paths.get("init_from"), "paths.kd_teacher": paths.get("kd_teacher")}
+    for model in pending_models():
+        if model["status"] == "REJECTED":
+            why = (f"is {model['name']} (job {model['job']}), REJECTED as a parent or teacher under "
+                   f"{model.get('decision') or model['question']}")
+        else:
+            why = (f"is {model['name']} (job {model['job']}), whose use waits for the owner's answer to "
+                   f"{model['question']}")
+        for key, value in digests.items():
+            if value and model.get("sha256") and value == model["sha256"]:
+                raise ValueError(f"{key} {why}")
+        for key, value in files.items():
+            if value and set(PurePosixPath(str(value).replace("\\", "/")).parts) & set(model["path_names"]):
+                raise ValueError(f"{key} {why}")
 
 
 # ----------------------------------------------------------------------- gates
@@ -560,10 +737,11 @@ def _gate_qualification(config, now, in_job, blockers, checks, *, shape_config=N
     differing = sorted(name for name in REQUIRED_CODE if qualified_code.get(name) != config["code_pins"].get(name))
     if differing:
         blockers.append(f"qualification:qualified code differs from the code pins: {differing}")
-    # The exact production training shape (DDP graph split, buckets, accumulation, flags).
+    # The exact production training shape (DDP/HSDP graph, buckets, accumulation, flags).
     shape = qualified_training_shape(shape_config or config)
     qualified_shape = receipt.get("training") if isinstance(receipt.get("training"), dict) else {}
-    differing = sorted(key for key in shape if qualified_shape.get(key) != shape[key])
+    compare_keys = set(shape) | (set(qualified_shape) & set(QUALIFIED_OPTIONAL_KEYS))
+    differing = sorted(key for key in compare_keys if qualified_shape.get(key) != shape.get(key))
     if differing:
         blockers.append(f"qualification:qualified training shape differs from the config: {differing}")
     if not (receipt.get("parity") or {}).get("passed"):
@@ -594,6 +772,14 @@ def qualified_training_shape(config: dict, *, accum: int | None = None) -> dict:
     t = config["training"]
     shape = {key: copy.deepcopy(t[key]) for key in QUALIFIED_TRAINING_KEYS}
     shape["accum"] = production_accum(config) if accum is None else accum
+    if t.get("attn_ternary") is not None:
+        shape["attn_ternary"] = t["attn_ternary"]
+    if t.get("sharding", "ddp") != "ddp":
+        shape["sharding"] = t["sharding"]
+        if t.get("hsdp_shard_size", 0):
+            shape["hsdp_shard_size"] = t["hsdp_shard_size"]
+    if t.get("moe") is not None:
+        shape["moe"] = copy.deepcopy(t["moe"])
     return shape
 
 
@@ -678,6 +864,7 @@ def _gate_data(config, blockers, checks, *, proxy=False):
         blockers.append(f"rights:export policy invalid: {exc}")
         return
     checks["export_policy"] = policy
+    checks["allocation"] = config.get("allocation")
     sources = manifest.get("sources")
     if not isinstance(sources, dict) or not sources:
         blockers.append("rights:dataset manifest names no sources")
@@ -762,6 +949,29 @@ def _gate_data(config, blockers, checks, *, proxy=False):
                       "validation_tokens": val["total_tokens"], "dataset_manifest_sha256": declared,
                       "tokenizer_freeze_sha256": freeze_declared, "phase_tokens": phase_tokens,
                       "target_epochs": round(target / train["total_tokens"], 3)}
+    if p.get("init_from"):
+        try:
+            actual_init = _file_sha256(Path(p["init_from"]))
+            if actual_init != t.get("init_from_sha256"):
+                blockers.append("init:paths.init_from SHA-256 differs from training.init_from_sha256")
+            else:
+                checks["init_from"] = {"path": p["init_from"], "sha256": actual_init}
+        except OSError as exc:
+            blockers.append(f"init:paths.init_from unreadable:{type(exc).__name__}")
+    if p.get("init_data_manifest"):
+        try:
+            _read_json(p["init_data_manifest"])
+        except (OSError, ValueError) as exc:
+            blockers.append(f"init:paths.init_data_manifest unreadable:{type(exc).__name__}")
+    if p.get("kd_teacher") and isinstance(t.get("kd"), dict):
+        try:
+            actual_teacher = _file_sha256(Path(p["kd_teacher"]))
+            if actual_teacher != t["kd"]["teacher_sha256"]:
+                blockers.append("kd:paths.kd_teacher SHA-256 differs from training.kd.teacher_sha256")
+            else:
+                checks["kd_teacher"] = {"path": p["kd_teacher"], "sha256": actual_teacher}
+        except OSError as exc:
+            blockers.append(f"kd:paths.kd_teacher unreadable:{type(exc).__name__}")
 
 
 def evaluate_gates(config: dict, *, now=None, in_job=False, proxy_of: dict | None = None) -> dict:
@@ -853,6 +1063,45 @@ def schedule_argv(t: dict) -> list[str]:
     return argv
 
 
+def sharding_argv(t: dict) -> list[str]:
+    if t.get("sharding", "ddp") == "ddp":
+        return []
+    argv = ["--sharding", t["sharding"]]
+    if t.get("hsdp_shard_size", 0):
+        argv += ["--hsdp-shard-size", str(t["hsdp_shard_size"])]
+    return argv
+
+
+def model_variant_argv(t: dict) -> list[str]:
+    """Optional hybrid-precision and MoE flags shared by training and qualification."""
+    argv = []
+    if t.get("attn_ternary") is not None:
+        argv.append("--attn-ternary" if t["attn_ternary"] else "--no-attn-ternary")
+    moe = t.get("moe")
+    if isinstance(moe, dict):
+        argv += ["--moe-experts", str(moe["experts"]), "--moe-top-k", str(moe["top_k"]),
+                 "--moe-gate", moe["gate"], "--moe-aux-loss-coef", repr(float(moe["aux_loss_coef"]))]
+    return argv
+
+
+def kd_argv(p: dict, t: dict) -> list[str]:
+    kd = t.get("kd")
+    if not p.get("kd_teacher") or not isinstance(kd, dict):
+        return []
+    argv = ["--kd-teacher", p["kd_teacher"], "--kd-alpha", repr(float(kd["alpha"])),
+            "--kd-k", str(kd["k"]), "--kd-temp", repr(float(kd["temp"])),
+            "--kd-tail-bucket" if kd["tail_bucket"] else "--no-kd-tail-bucket",
+            "--kd-chunk-tokens", str(kd["chunk_tokens"]),
+            "--kd-packed-u32" if kd["packed_u32"] else "--no-kd-packed-u32"]
+    attn_alpha = float(kd.get("attn_alpha", 0.0))
+    if attn_alpha > 0.0:
+        argv += ["--kd-attn-alpha", repr(attn_alpha),
+                 "--kd-attn-heads", str(kd.get("attn_heads", 8)),
+                 "--kd-attn-window", str(kd.get("attn_window", 256)),
+                 "--kd-attn-layers", str(kd.get("attn_layers", 4))]
+    return argv
+
+
 def trainer_argv(config: dict, *, data_root: str | None = None) -> list[str]:
     t, p = config["training"], config["paths"]
     argv = ["python", f"{p['code_dir']}/train_ilaria.py", "--dist-env", "slurm",
@@ -874,7 +1123,22 @@ def trainer_argv(config: dict, *, data_root: str | None = None) -> list[str]:
                           ("--fused-adamw", t["fused_adamw"])):
         if enabled:
             argv.append(flag)
-    argv += ddp_argv(t["ddp"])
+    argv += model_variant_argv(t)
+    if t.get("rope_theta") is not None:
+        argv += ["--rope-theta", repr(float(t["rope_theta"]))]
+    if p.get("init_from"):
+        argv += ["--init-from", p["init_from"]]
+    if p.get("init_data_manifest"):
+        argv += ["--init-data-manifest", p["init_data_manifest"]]
+    if t.get("extend_context"):
+        argv.append("--extend-context")
+    if t.get("allow_context_ext_parent_ledger"):
+        argv.append("--allow-context-ext-parent-ledger")
+    if t.get("sharding", "ddp") == "hsdp":
+        argv += sharding_argv(t)
+    else:
+        argv += ddp_argv(t["ddp"])
+    argv += kd_argv(p, t)
     argv += retention_argv(t["retention"])
     for source, path in sorted(t["first_party_attestations"].items()):
         argv += ["--first-party-attestation", f"{source}={path}"]
@@ -1025,12 +1289,22 @@ def render_qualify(config: dict) -> str:
                           ("--fused-adamw", t["fused_adamw"])):
         if enabled:
             smoke.append(flag)
+    smoke += model_variant_argv(t)
     base = " ".join(_q(a) for a in smoke)
-    ddp = " ".join(_q(a) for a in ddp_argv(t["ddp"]))
-    # Reference without DDPOptimizer graph cuts (REPORT 12.3: the wrong-gradient defect
-    # depended on where the cuts fell); without --compile there are no cuts to remove.
-    unsplit = (" ".join(_q(a) for a in ddp_argv({**t["ddp"], "graph_split": "none", "static_graph": False}))
-               if t["compile"] else ddp)
+    is_hsdp = t.get("sharding", "ddp") == "hsdp"
+    if is_hsdp:
+        ddp = " ".join(_q(a) for a in sharding_argv(t))
+        unsplit_base = " ".join(_q(a) for a in smoke if a != "--compile")
+        unsplit = ddp
+        collectives_arg = " --collectives all_reduce,all_gather,reduce_scatter"
+    else:
+        unsplit_base = base
+        ddp = " ".join(_q(a) for a in ddp_argv(t["ddp"]))
+        # Reference without DDPOptimizer graph cuts (REPORT 12.3: the wrong-gradient defect
+        # depended on where the cuts fell); without --compile there are no cuts to remove.
+        unsplit = (" ".join(_q(a) for a in ddp_argv({**t["ddp"], "graph_split": "none", "static_graph": False}))
+                   if t["compile"] else ddp)
+        collectives_arg = ""
     node_batch = f"--global-batch-tokens {per_rank_step * gpn}"
     job_batch = f"--global-batch-tokens {per_rank_step * gpn * nodes}"
     # Q3 runs both legs with deterministic kernels (REPORT section 6: compiled run-to-run is then
@@ -1070,7 +1344,7 @@ def render_qualify(config: dict) -> str:
               "> >(blog qualification-smoke.log) 2>&1 || true",
               "# Q1b: same global batch without graph cuts, and on one GPU: step-0 loss/gradient-norm parity.",
               f"export MASTER_PORT={port + 5}",
-              f"{one_node} {base} {node_batch} {unsplit} --steps 12 --out \"$QDIR/ref-unsplit\" "
+              f"{one_node} {unsplit_base} {node_batch} {unsplit} --steps 12 --out \"$QDIR/ref-unsplit\" "
               "> >(blog qualification-ref-unsplit.log) 2>&1 || true",
               f"export MASTER_PORT={port + 6}",
               f"srun --nodes=1 --ntasks=1 --ntasks-per-node=1 {pin} --kill-on-bad-exit=1 \"${{CONTAINER[@]}}\" "
@@ -1078,7 +1352,8 @@ def render_qualify(config: dict) -> str:
               "> >(blog qualification-ref-1gpu.log) 2>&1 || true",
               "# Q2: all-reduce bus bandwidth across every node (NCCL over InfiniBand).",
               f"export MASTER_PORT={port + 1}",
-              "srun --kill-on-bad-exit=1 \"${CONTAINER[@]}\" python -m eurohpc.qualify allreduce "
+              "srun --kill-on-bad-exit=1 \"${CONTAINER[@]}\" python -m eurohpc.qualify allreduce"
+              f"{collectives_arg} "
               "--out \"$QDIR/allreduce.json\" > >(blog qualification-allreduce.log) 2>&1 || true",
               "# Q3: uninterrupted reference, then the same run paused by SIGTERM on every node and auto-resumed to",
               "# completion; the report compares the two trajectories. scancel without --batch/--full signals the",

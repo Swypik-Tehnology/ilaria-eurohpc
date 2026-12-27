@@ -219,6 +219,23 @@ def test_pii_scrub_9lang_recall_and_precheck_equivalence(
     assert counts_fast == {expected_kind: 1}
 
 
+def test_pii_scrub_preserves_code_and_math_and_scrubs_secrets() -> None:
+    from pii_scrub import scrub
+
+    cfg = json.loads((FORGE / "config/pretrain_pipeline_v2.json").read_text(encoding="utf-8"))["pii"]
+    code_math = "std::cout << i64::from(x) << 998244353 << 536870912 << std::endl;"
+    masked_cm, counts_cm = scrub(code_math, cfg, precheck=True)
+    assert masked_cm == code_math and counts_cm == {}
+
+    fake_hf = "hf_" + ("aB1" * 12)
+    secret_text = f"connect postgres://admin:Sup3rS3cr3t9!@db.internal:5432/app and token {fake_hf}"
+    masked_sec, counts_sec = scrub(secret_text, cfg, precheck=True)
+    assert "Sup3rS3cr3t9!" not in masked_sec
+    assert fake_hf not in masked_sec
+    assert "[SECRET]" in masked_sec
+    assert counts_sec.get("url_password") == 1 and counts_sec.get("access_token") == 1
+
+
 def test_general_suite_truthfulqa_shuffle_tiefail_and_sealed_bootstrap_gate(tmp_path: Path) -> None:
     import general_suite as gs
 
